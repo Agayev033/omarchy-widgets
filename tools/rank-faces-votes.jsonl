@@ -425,3 +425,13 @@
 {"a": "simonschubert/timberline", "b": "simonschubert/control", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 21, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
 {"a": "simonschubert/timberline", "b": "simonschubert/minimal", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 21, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
 {"a": "simonschubert/timberline", "b": "simonschubert/ukiyo-e", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 21, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
+{"a": "edevsiv/ai-management-center", "b": "omnium8/voice-full", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 22, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "edevsiv/ai-management-center", "b": "rystedtcreative/rivian", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 22, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
+{"a": "edevsiv/ai-management-center", "b": "aikudev/music-notification", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 22, "model": "claude-sonnet", "looks": 0.5, "useful": 0.0}
+{"a": "edevsiv/ai-management-center", "b": "satwikgawand/rules", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 22, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
+{"a": "edevsiv/ai-management-center", "b": "xtalia/empty", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "B"}, "round": 22, "model": "claude-sonnet", "looks": 0.0, "useful": 0.5}
+{"a": "edevsiv/ai-management-center", "b": "eduardorodaroca/dash", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 22, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
+{"a": "edevsiv/ai-management-center", "b": "thecloudranger/muslim-panel", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 22, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
+{"a": "edevsiv/ai-management-center", "b": "madness807/servers", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 22, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "edevsiv/ai-management-center", "b": "s0ulx3/categorias", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 22, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
+{"a": "edevsiv/ai-management-center", "b": "simonschubert/ukiyo-e", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 22, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
