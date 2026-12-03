@@ -1,7 +1,7 @@
 widget "Zvuk" {
   size: 6x3
   minSize: 3x2
-  meta { description: "A remote for Zvuk: cover, progress, play/pause, skip, seek, volume, a sleep timer and the app's own buttons. Tap to open Zvuk"; version: "1.5"; license: "MIT"; category: "media"; owl: 23 }
+  meta { description: "A remote for Zvuk: cover, progress, play/pause, skip, seek, volume, a sleep timer and the app's own buttons. Tap to open Zvuk"; version: "1.6"; license: "MIT"; category: "media"; owl: 23 }
   fps: show && m.playing == true ? 10 : 0
 
   strings {
@@ -434,7 +434,7 @@ widget "Zvuk" {
             color: accent
             track: alpha(muted, 0.2)
             weight: 1
-            onChange: { if value > 0 && vol != null && vol.muted == true { volume("unmute") }; volume(round(value)) }
+            onChange: { if value > 0 && vol != null && vol.muted == true { volume("toggle") }; volume(round(value)) }
           }
           Text { text: vol == null ? "" : (vol.muted == true ? "0" : "${vol.level ?? 0}"); style: label; color: muted; width: 32; align: end }
         }
