@@ -2,7 +2,7 @@ widget "cymatics" {
   meta {
     owl: 22
     description: "A Chladni plate in 3D: hundreds of grains wander downhill until they settle on the nodal lines of a real square-plate mode, a new figure for every track"
-    version: "1.0"
+    version: "1.1"
     license: "MIT"
     category: "media"
   }
@@ -12,7 +12,7 @@ widget "cymatics" {
   padding: 0
   // 30 frames is smooth enough for grains this small, and 10 is plenty when the
   // phone is trying to save its battery
-  fps: modes.saver ? 10 : 30
+  fps: modes.saver ? 10 : (media.available && media.playing ? 30 : 20)
 
   source modes = android.modes
   source media = android.media
@@ -167,6 +167,7 @@ widget "cymatics" {
         }
       }
 
+      rect(0, height - 36, width, 36, fill: linear(0, height - 36, 0, height, [transparent, alpha(background, 0.85)]))
       // how far through this figure's ten seconds
       rect(0, height - 2, width * formed, 2, fill: alpha(hsl(hue, 0.7, 0.6), 0.75))
 
