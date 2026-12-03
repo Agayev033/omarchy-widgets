@@ -5,11 +5,15 @@ face "letterpress" {
   // weather and the moon, the battery as a cell of red bars, the signal as a row of bars with the carrier, and six
   // ways out: call, message, the web, your photos, the camera and the store. The paper is the theme's background, the
   // ink its foreground and the second ink its red, so it prints in every theme.
+  //
+  // After the home screen u/Every_Comparison_992 set up in Paper Launcher (by u/ngbaohung) and shared on
+  // r/AndroidHomescreen: https://www.reddit.com/r/AndroidHomescreen/comments/1y8cn4t/my_current_favorite_launcher/
+  // Every section in a frame of its own, all the same small gap apart, as on the screenshots there.
 
   meta {
     owl: 23
-    description: "A two-ink poster: the time in black and red, the day on its end, an engraving of mountains with the seconds behind the peaks, music, weather, battery, signal and six apps in ruled boxes"
-    version: "1.0"
+    description: "A two-ink poster after u/Every_Comparison_992's Paper Launcher setup: time in black and red, the day on its end, mountains with the seconds behind the peaks, music, weather, battery and apps"
+    version: "1.1"
     license: "MIT"
     category: "time"
   }
@@ -170,10 +174,12 @@ face "letterpress" {
   let W = tileWidth ?? 412
   let H = tileHeight ?? 900
   let wide = W > H
-  let mg = 10
+  let mg = 8
+  // The gap between frames, everywhere on the page.
+  let G = 4
   let PW = wide ? floor((W - 3 * mg) * 0.5) : W - 2 * mg
   let BW = wide ? W - 3 * mg - PW : PW
-  let CW = PW - 3
+  let CW = PW
 
   // The top block's four columns: the time, the date and a motto, the day on its end, two more mottos.
   let fs = floor(min((CW * 0.35 - 10) / 0.99, H * 0.12))
@@ -418,37 +424,37 @@ face "letterpress" {
       onTap: { if clockApp != null { androidApp(clockApp.key) } }
       // The figures' ink spans 1.79 fs from the hour's top to the minutes' foot (measured on the phone), centred in the
       // block so the space above the hour matches the space below the minutes.
+      // Four frames, G apart: the time, the date, the day, the mottos.
+      for b in [[0, ca - G / 2], [ca + G / 2, ca + cb - G / 2], [ca + cb + G / 2, ca + cb + cc - G / 2], [ca + cb + cc + G / 2, CW]] {
+        rect(b[0] + 0.75, 0.75, b[1] - b[0] - 1.5, T - 1.5, stroke: ink, width: 1.5)
+      }
       let y1 = (T - fs * 1.79) / 2 + fs * 0.447
       let y2 = y1 + fs * 0.93
       text(fmtTime(now, "HH"), 6, y1, size: fs, font: anton, color: ink)
       text(fmtTime(now, "mm"), 6, y2, size: fs, font: anton, color: red2)
 
       // The date, three lines, a rule, and the first motto.
-      let bx = ca + 2
-      let dz = min(22, cb / 3.2)
+      let bx = ca + G / 2 + 8
+      let dz = min(22, (cb - G - 8) / 3)
       text(upper(fmtTime(now, "MMM")), bx, 8 + dz * 0.55, size: dz, font: oswald, fontWeight: 700, color: ink)
       text(fmtTime(now, "d"), bx, 8 + dz * 1.65, size: dz, font: oswald, fontWeight: 700, color: ink)
       text(fmtTime(now, "yyyy"), bx, 8 + dz * 2.75, size: dz, font: oswald, fontWeight: 700, color: ink)
       line(bx, 12 + dz * 3.5, bx + cb * 0.6, 12 + dz * 3.5, stroke: ink, width: 1.5)
       let m0 = mottos[0]
-      let fz0 = min(10, (cb - 8) / (longest[0] * 0.82))
+      let fz0 = min(10, (cb - G - 16) / (longest[0] * 0.82))
       for wd, i in m0 {
         text(wd, bx, 22 + dz * 3.5 + fz0 * 0.6 + i * fz0 * 1.6, size: fz0, font: mono, letterSpacing: fz0 * 0.25, color: ink)
       }
       rect(bx, 22 + dz * 3.5 + fz0 * 0.6 + len(m0) * fz0 * 1.6 - fz0 * 0.2, cb * 0.36, 2.6, fill: red2)
 
-      // The rules either side of the day.
-      line(ca + cb - 2, 0, ca + cb - 2, T, stroke: ink, width: 1.5)
-      line(ca + cb + cc, 0, ca + cb + cc, T, stroke: ink, width: 1.5)
-
       // The day, on its end, as tall as the block allows.
-      let dcx = ca + cb - 1 + cc / 2
-      let ds = min(cc * 1.12, (T - 14) / (max(len(day), 3) * 0.5))
+      let dcx = ca + cb + cc / 2
+      let ds = min((cc - G) * 1.15, (T - 16) / (max(len(day), 3) * 0.5))
       rotate(-90, dcx, T / 2) { text(day, dcx, T / 2, size: ds, font: anton, color: ink, align: center) }
 
       // Two mottos on the right, each under a red bar.
-      let rx = ca + cb + cc + 7
-      let rw = cd - 9
+      let rx = ca + cb + cc + G / 2 + 8
+      let rw = cd - G / 2 - 14
       let fz1 = min(9.5, rw / (max(longest[1], longest[2]) * 0.82))
       let st1 = fz1 * 1.55
       for wd, i in mottos[1] { text(wd, rx, 10 + fz1 * 0.6 + i * st1, size: fz1, font: mono, letterSpacing: fz1 * 0.22, color: ink) }
@@ -473,7 +479,7 @@ face "letterpress" {
       Shader {
         fill: true
         fallback: alpha(paper, 0)
-        uniforms: { paper: paper, ink: ink, red: red2, dpw: CW, snow: snow ? 1 : 0 }
+        uniforms: { paper: paper, ink: ink, red: red2, dpw: CW - 6, snow: snow ? 1 : 0 }
         code: plate
       }
       Canvas {
@@ -641,7 +647,7 @@ face "letterpress" {
       }
       Box { width: 1; fill: height; background: ink }
       // Sized so its longest word fits the room the box leaves it, never broken.
-      let wz = min(7.5, ((BW - 6) / 2 - 16 - 36 - 64 - 1 - 24 - 2) / (longest[5] * 0.77))
+      let wz = min(7.5, ((BW - G) / 2 - 16 - 36 - 64 - 1 - 24 - 2) / (longest[5] * 0.77))
       Text { text: join(mottos[5], "\n"); font: mono; fontSize: wz; letterSpacing: wz * 0.15; color: ink; weight: 1; maxLines: 5 }
     }
   }
@@ -719,6 +725,8 @@ face "letterpress" {
       gap: 5
       align: center
       justify: center
+      border: 1.5
+      borderColor: ink
       onTap: {
         haptic()
         let a = icon == "call" ? phoneApp : icon == "message" ? msgApp : icon == "web" ? webApp : icon == "photos" ? photoApp : icon == "camera" ? camApp : storeApp
@@ -781,28 +789,21 @@ face "letterpress" {
     Column {
       fill: width
       height: min(136, floor(H * 0.15))
-      gap: 0
-      border: 1.5
-      borderColor: ink
+      gap: G
       Row {
         weight: 1
         fill: width
-        gap: 0
+        gap: G
         Way { icon: "call"; label: str.call; badge: missed }
-        Box { width: 1; fill: height; background: ink }
         Way { icon: "message"; label: str.message; badge: unread }
-        Box { width: 1; fill: height; background: ink }
         Way { icon: "web"; label: str.web }
       }
-      Box { height: 1; fill: width; background: ink }
       Row {
         weight: 1
         fill: width
-        gap: 0
+        gap: G
         Way { icon: "photos"; label: str.photos }
-        Box { width: 1; fill: height; background: ink }
         Way { icon: "camera"; label: str.camera }
-        Box { width: 1; fill: height; background: ink }
         Way { icon: "store"; label: str.store }
       }
     }
@@ -811,22 +812,19 @@ face "letterpress" {
   // The poster's head: the top block over the engraving, in one frame.
   component Poster() {
     Column {
-      gap: 0
-      border: 1.5
-      borderColor: ink
+      gap: G
       Top {}
-      Box { height: 1.5; fill: width; background: ink }
-      Scene { weight: 1 }
+      Box { fill: width; weight: 1; border: 1.5; borderColor: ink; padding: 1.5; Scene { fill: true } }
     }
   }
 
   component Boxes() {
     Column {
-      gap: 6
+      gap: G
       Music {}
       Row {
         fill: width
-        gap: 6
+        gap: G
         Weather { weight: 1 }
         Battery { weight: 1 }
       }
@@ -852,7 +850,7 @@ face "letterpress" {
   } else {
     Column {
       fill: true
-      gap: 6
+      gap: G
       padding: [mg, screenTop + 6, mg, 0]
       Poster { fill: width; weight: 1 }
       Boxes { fill: width }
