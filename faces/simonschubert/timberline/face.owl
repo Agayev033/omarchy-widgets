@@ -1,30 +1,30 @@
 face "timberline" {
   // A page at the edge of a misty pine forest: firs grow out of the right side of the screen, their tips pointing into
-  // the mist, the far ones pale and the near ones dark. On the clear paper to their left, a greeting for the time of
-  // day, the time, the day and the date, and your most used apps as a list of line icons and names. The paper is the
+  // the mist, the far ones pale and the near ones dark. On the clear paper to their left, the time, the day and the
+  // date, and your most used apps as a list of line icons and names. The paper is the
   // theme's background, the firs its foreground, so the forest stands in every theme.
 
   meta {
     owl: 24
-    description: "The edge of a misty pine forest: a greeting, the time, day and date, and your most used apps as line icons"
-    version: "1.0"
+    description: "The edge of a misty pine forest: the time, day and date, and your most used apps as line icons"
+    version: "1.1"
     license: "MIT"
     category: "time"
   }
 
   strings {
-    en { morning: "good morning"; day: "hello"; evening: "good evening"; night: "good night"; search: "all apps" }
-    de { morning: "guten morgen"; day: "hallo"; evening: "guten abend"; night: "gute nacht"; search: "alle apps" }
-    es { morning: "buenos días"; day: "hola"; evening: "buenas tardes"; night: "buenas noches"; search: "todas las apps" }
-    fr { morning: "bonjour"; day: "salut"; evening: "bonsoir"; night: "bonne nuit"; search: "toutes les apps" }
-    it { morning: "buongiorno"; day: "ciao"; evening: "buonasera"; night: "buonanotte"; search: "tutte le app" }
-    pt { morning: "bom dia"; day: "olá"; evening: "boa tarde"; night: "boa noite"; search: "todos os apps" }
-    id { morning: "selamat pagi"; day: "halo"; evening: "selamat sore"; night: "selamat malam"; search: "semua aplikasi" }
-    tr { morning: "günaydın"; day: "merhaba"; evening: "iyi akşamlar"; night: "iyi geceler"; search: "tüm uygulamalar" }
-    ru { morning: "доброе утро"; day: "привет"; evening: "добрый вечер"; night: "доброй ночи"; search: "все приложения" }
-    uk { morning: "добрий ранок"; day: "привіт"; evening: "добрий вечір"; night: "на добраніч"; search: "усі застосунки" }
-    zh { morning: "早上好"; day: "你好"; evening: "晚上好"; night: "晚安"; search: "所有应用" }
-    ja { morning: "おはよう"; day: "こんにちは"; evening: "こんばんは"; night: "おやすみ"; search: "すべてのアプリ" }
+    en { search: "all apps" }
+    de { search: "alle apps" }
+    es { search: "todas las apps" }
+    fr { search: "toutes les apps" }
+    it { search: "tutte le app" }
+    pt { search: "todos os apps" }
+    id { search: "semua aplikasi" }
+    tr { search: "tüm uygulamalar" }
+    ru { search: "все приложения" }
+    uk { search: "усі застосунки" }
+    zh { search: "所有应用" }
+    ja { search: "すべてのアプリ" }
   }
 
   statusBar: false
@@ -35,11 +35,8 @@ face "timberline" {
   source now = clock every 1m
   source d = android.drawer
 
-  // Rye for the greeting, Oswald for the time and day, Josefin Sans for the apps. Rye has no Cyrillic, so Russian and
-  // Ukrainian greet in Ruslan Display.
-  let cyr = contains(["ru", "uk", "be", "bg", "sr", "mk", "kk"], lang())
+  // Oswald for the time and day, Josefin Sans for the apps.
   let oswald = "https://raw.githubusercontent.com/google/fonts/main/ofl/oswald/Oswald%5Bwght%5D.ttf"
-  let rye = cyr ? "https://raw.githubusercontent.com/google/fonts/main/ofl/ruslandisplay/RuslanDisplay-Regular.ttf" : "https://raw.githubusercontent.com/google/fonts/main/ofl/rye/Rye-Regular.ttf"
   let josefin = "https://raw.githubusercontent.com/google/fonts/main/ofl/josefinsans/JosefinSans%5Bwght%5D.ttf"
 
   let paper = background
@@ -51,9 +48,6 @@ face "timberline" {
   // How far across the forest begins: past the middle in portrait, further right on a wide screen.
   let forestAt = wide ? 0.6 : 0.5
   let colW = W * forestAt - W * 0.1 - 16
-
-  let hour = num(fmtTime(now, "H"))
-  let greet = hour < 5 ? str.night : hour < 12 ? str.morning : hour < 18 ? str.day : hour < 22 ? str.evening : str.night
 
   // The day's name sized to fill the column: a long one smaller, a short one larger.
   let dayName = upper(fmtTime(now, "EEEE"))
@@ -140,8 +134,6 @@ face "timberline" {
     Column {
       gap: 0
       fill: width
-      Text { text: upper(greet); font: rye; fontSize: clamp(W * 0.05, 16, 26); color: ink; maxLines: 1 }
-      Spacer { height: 14 }
       When { }
     }
   }
