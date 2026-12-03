@@ -4,7 +4,7 @@ widget "OmaZap" {
   // `time` animates the widget while the page is shown; 15 frames per second already time
   // 0.35 s comfortably, and use less battery than the stock 60.
   fps: 15
-  meta { description: "Unread WhatsApp chats in a tile: reply, open with two taps, dismiss, hide previews. / Conversas não lidas do WhatsApp: responda no tile, abra com dois toques, dispense e oculte as prévias."; version: "1.4"; license: "MIT"; category: "productivity"; owl: 19 }
+  meta { description: "Unread WhatsApp chats in a tile: reply, open with two taps, dismiss, hide previews. / Conversas não lidas do WhatsApp: responda no tile, abra com dois toques, dispense e oculte as prévias."; version: "1.4.1"; license: "MIT"; category: "productivity"; owl: 19 }
 
   // The text a person reads, in the phone's language.
   strings {
@@ -172,7 +172,7 @@ widget "OmaZap" {
           Column {
             align: end
             gap: 3
-            width: 40
+            width: yesterday ? 72 : 40
             Text { text: today ? fmtTime(i.time, "HH:mm") : yesterday ? str.yesterday : fmtTime(i.time, "dd/MM"); style: label; color: soft; align: end; maxLines: 1 }
             Box { size: 7; radius: 3.5; background: accent }
           }
