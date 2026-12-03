@@ -25,13 +25,14 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-widget "VS Code Pets" {
+widget "forest pets" {
   size: 9x4
   padding: 0
   requires { pacman: [] }
   minSize: 3x2
-  fps: 45
-  meta { owl: 22; description: "Forest companions. Tap or swipe to launch the ball. Open the gear to choose pets."; version: "1.0"; license: "MIT"; category: "fun" }
+  fps: ball.ttl > 0 || finger != null || catchTime > 0 ? 45 : modes.saver ? 5 : 20
+  source modes = android.modes
+  meta { owl: 22; description: "Forest companions. Tap or swipe to launch the ball. Open the gear to choose pets."; version: "1.1"; license: "MIT (dog sprites CC BY-ND 4.0)"; category: "fun" }
   strings {
     en {
       settings: "Pets"
@@ -350,7 +351,7 @@ widget "VS Code Pets" {
           gap: 12
           padding: 6
           radius: 8
-          background: enabled[index] ? "#423d55" : "#22202c"
+          background: enabled[index] ? alpha(accent, 0.25) : alpha(foreground, 0.06)
           onTap: selected = enabled.map((value, slot) => slot == index ? !value : value)
           Image { src: species[index].idle[0]; width: 44; height: 40; fit: contain }
           Text { text: species[index].name; weight: 1 }
