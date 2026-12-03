@@ -1,5 +1,5 @@
 widget "spider" {
-  meta { owl: 21; description: "A pet jumping spider: it wanders a scrolling meadow, grooms, looks around, courts, blinks, and pounces on a fly you drop with a tap. Left alone, it falls asleep and wakes on a double tap."; version: "1.4"; license: "MIT"; category: "fun" }
+  meta { owl: 21; description: "A pet jumping spider: it wanders a scrolling meadow, grooms, looks around, courts, blinks, and pounces on a fly you drop with a tap. Left alone, it falls asleep and wakes on a double tap."; version: "1.4.1"; license: "MIT"; category: "fun" }
   size: 6x2
   minSize: 3x2
   padding: 0
@@ -597,7 +597,7 @@ widget "spider" {
       maxLines: 1
       // Sleep comes first, so the hint says how to wake it; a narrow tile still gets the short version.
       text: asleep ? (wakeHint ? str.wake : str.sleep)
-        : (cols ?? 6) < 4 ? (flyOn ? str.hunt : str.hint)
+        : (tileWidth ?? 540) < 280 ?(flyOn ? str.hunt : str.hint)
         : mode == "eat" ? str.eat
         : mode == "jump" && jumpKind == "fly" ? str.pounce
         : mode == "jump" && jumpKind == "flee" ? str.flee
