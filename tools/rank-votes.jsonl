@@ -4407,3 +4407,13 @@
 {"a": "4upacabra/rat-house", "b": "aypex-agent/cataclysm", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 47, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
 {"a": "4upacabra/rat-house", "b": "simonschubert/free-games", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 47, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
 {"a": "4upacabra/rat-house", "b": "simonschubert/today", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 47, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
+{"a": "hdelo0204-crypto/shoebill", "b": "tarikyolak/penguin", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 48, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "hdelo0204-crypto/shoebill", "b": "asphyksia/companion", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 48, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "hdelo0204-crypto/shoebill", "b": "4upacabra/rat-house", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 48, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "hdelo0204-crypto/shoebill", "b": "aikudev/beach-octopus", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 48, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "hdelo0204-crypto/shoebill", "b": "aikudev/cat", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 48, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "hdelo0204-crypto/shoebill", "b": "hdelo0204-crypto/crocodile", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "B"}, "round": 48, "model": "claude-sonnet", "looks": 1.0, "useful": 0.5}
+{"a": "hdelo0204-crypto/shoebill", "b": "hdelo0204-crypto/tiger", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 48, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
+{"a": "hdelo0204-crypto/shoebill", "b": "aypex-agent/cataclysm", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 48, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "hdelo0204-crypto/shoebill", "b": "iosue-iulianus/vice-tracker", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 48, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
+{"a": "hdelo0204-crypto/shoebill", "b": "mind-in-chaos/lcd-desk", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 48, "model": "claude-sonnet", "looks": 0.5, "useful": 0.0}
