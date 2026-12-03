@@ -3,20 +3,21 @@ face "Central de Gerenciamento de IA" {
 
   meta {
     owl: 27
-    description: "Dashboard moderno e real de agentes, sessões, modelos, ferramentas e consumo do Omalauncher"
-    version: "2.1"
+    description: "Dashboard moderno e real de agentes, sessões, modelos, ferramentas e consumo do OpenCode"
+    version: "2.1.1"
     license: "MIT"
     category: "productivity"
   }
 
   requires { pacman: ["jq", "sqlite", "python"] }
 
-  source now = clock every 1s
+  source now = clock every 1m
   source agents = android.agents
   source sys = android.system every 10s
   source dev = android.device
   source liveState = file("~/.cache/ai-agent-center/state.json") json
   source directLive = cmd("""
+    [ -r "$HOME/.local/state/opencode/service.json" ] || { echo '{"ok":false}'; exit 0; }
     python3 - <<'PY'
     import base64
     import json
@@ -89,7 +90,7 @@ face "Central de Gerenciamento de IA" {
     except Exception as error:
         print(json.dumps({'ok': False, 'source': 'opencode-api', 'error': type(error).__name__}))
     PY
-  """) every 10s json timeout 10s optional
+  """) every 30s json timeout 10s optional
   source telemetry = cmd("""
     db="$HOME/.local/share/opencode/opencode.db"
     state="$HOME/.cache/ai-agent-center/state.json"
@@ -102,7 +103,7 @@ face "Central de Gerenciamento de IA" {
       daily=$(sqlite3 -json "$db" "select strftime('%Y-%m-%d',time_created/1000,'unixepoch','localtime') as day,coalesce(sum(tokens_input+tokens_output+tokens_reasoning),0) as tokens,coalesce(sum(cost),0) as cost,count(*) as sessions from session_v2 group by day order by day desc limit 14;" 2>/dev/null || printf '[]')
     fi
     snapshot='{}'
-    if [ -r "$state" ]; then snapshot=$(cat "$state" 2>/dev/null || printf '{}'); fi
+    if [ -r "$state" ]; then snapshot=$(jq -c . "$state" 2>/dev/null || printf '{}'); fi
     jq -cn --argjson raw "$sessions" --argjson totals "$totals" --argjson daily "$daily" --argjson snapshot "$snapshot" '
       ($raw | map(. as $row |
         (($row.modelRaw | try fromjson catch {}) as $m |
@@ -141,7 +142,7 @@ face "Central de Gerenciamento de IA" {
           activeCount: ($snapshot.counts.active // 0)
         }
       }'
-  """) every 10s json timeout 30s
+  """) every 60s json timeout 30s
 
   state tab = 0 persist
   state spendModel = "" persist
@@ -221,7 +222,7 @@ face "Central de Gerenciamento de IA" {
         Text { text: "DASHBOARD IA"; style: title; color: accent; maxLines: 1 }
         Text { text: "${live ? '● sistema conectado' : '○ integração indisponível'}  ·  ${sys.theme ?? 'tema do sistema'}"; style: small; color: live ? green : yellow; maxLines: 1 }
       }
-      Column { align: end; gap: 1; Text { text: fmtTime(now, "HH:mm"); style: label; color: foreground }; Text { text: "atualização 10s"; style: small; color: muted } }
+      Column { align: end; gap: 1; Text { text: fmtTime(now, "HH:mm"); style: label; color: foreground }; Text { text: "atualização 60s"; style: small; color: muted } }
     }
 
     Row {
