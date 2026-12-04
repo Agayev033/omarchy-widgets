@@ -1,5 +1,5 @@
 face "хронометраж выезда" {
-  meta { owl: 18; description: "Полноэкранный хронометраж выезда пожарного подразделения с картой OpenStreetMap"; version: "1.1"; license: "MIT"; category: "productivity" }
+  meta { owl: 18; description: "Полноэкранный хронометраж выезда пожарного подразделения с экспортом в текстовый файл"; version: "1.1.1"; license: "MIT"; category: "productivity" }
   statusBar: false
   background: alpha(background, 0.92)
 
