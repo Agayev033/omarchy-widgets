@@ -2,14 +2,10 @@ widget "Температура" {
   meta {
     owl: 27
     description: "Маленький виджет температуры батареи с настройками на русском языке"
-    version: "1.0.0"
+    version: "1.0.1"
     license: "MIT"
     category: "system"
   }
-
-  // Единственная команда файла — `omalauncher battery`. `omalauncher` ставит сам launcher
-  // в /usr/local/bin (не пакет pacman); ему нужны только базовые bash + coreutils.
-  requires { pacman: ["bash", "coreutils"] }
 
   size: 2x2
   minSize: 1x1
@@ -18,10 +14,6 @@ widget "Температура" {
 
   // Температура батареи от Android. В этом launcher нет отдельного источника CPU/корпуса.
   source bat = android.battery
-
-  // Если Linux доступен, дополнительно опрашиваем ту же команду каждую секунду.
-  // Показанное значение всё равно обновляется только с выбранным интервалом.
-  source polledBat = cmd("omalauncher battery") json every 1s optional
 
   // Часы нужны для настраиваемого интервала: OWL требует constant для every у source.
   source now = clock every 1s
@@ -34,7 +26,7 @@ widget "Температура" {
   state nextUpdateAt = 0
   state shownTempC = null
 
-  let liveTempC = polledBat.temp ?? bat.temp
+  let liveTempC = bat.temp
   let sizeScale = sizePercent / 100
 
   let temperatureChoices = [
