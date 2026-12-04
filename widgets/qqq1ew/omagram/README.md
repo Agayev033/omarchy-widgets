@@ -8,10 +8,10 @@ It is not made, endorsed or supported by Telegram. It uses the public Telegram A
 https://my.telegram.org/apps: there are no built-in keys, and sign-in is blocked until you add yours. You are
 responsible for your keys and account and for following Telegram's API terms.
 
-- The helper, `tgmini.py`, is in `widget.owl` as plain text and is copied to `~/.cache/omagram` on the first run.
+- The helper, `omagram.py`, is in `widget.owl` as plain text and is copied to `~/.cache/omagram` on the first run.
 - Telethon 1.46.0 is installed there with pip, with its sha256 pinned (`--require-hashes`); its dependencies
   come from pacman.
-- Session, chat cache and proxy secret are stored encrypted in `~/.config/tgmini` (keys in `~/.local/state/tgmini`).
+- Session, chat cache and proxy secret are stored encrypted in `~/.config/omagram` (keys in `~/.local/state/omagram`).
 - No daemon: each update is a short process that prints JSON. The chat list, feed and status update once a
   minute; the open chat updates only while it's on screen.
 - Downloaded files go to `/sdcard/Download`, where other Android apps can read them.

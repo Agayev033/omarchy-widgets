@@ -1,9 +1,9 @@
 widget "OmaGram Widget" {
   // Мини-клиент Telegram: вход по номеру и коду, папки, чаты, чтение и
-  // отправка. Вся работа — в ~/.local/share/omagram (Telethon): каждая
+  // отправка. Вся работа — в ~/.cache/omagram и ~/.config/omagram (Telethon): каждая
   // команда это короткий процесс, который печатает JSON. Это не exteraGram
   // и не web.telegram.org, поэтому прокси настраиваются здесь же.
-  meta { owl: 24; description: "Unofficial Telegram client with your own API keys: folders, chats, channel feed, media, reactions, proxy, QR login"; version: "0.5"; license: "MIT"; category: "productivity" }
+  meta { owl: 24; description: "Unofficial Telegram client with your own API keys: folders, chats, channel feed, media, reactions, proxy, QR login"; version: "0.5.1"; license: "MIT"; category: "productivity" }
   requires { pacman: ["python", "python-cryptography", "python-qrcode", "python-pypng", "python-python-socks", "python-rsa", "python-pyaes", "python-pyasn1", "iputils", "iproute2"] }
   size: 6x7
   minSize: 4x2
@@ -92,7 +92,7 @@ widget "OmaGram Widget" {
   // python-pyaes, come from pacman (see requires). The session, keys and cache
   // stay in ~/.config/omagram, never in the cache folder.
   source pk1 = cmd("""
-[ "$(cat ~/.cache/omagram/tag 2>/dev/null)" != "57748060d8b1" ] || { echo '{"ok": true}'; exit 0; }
+[ "$(cat ~/.cache/omagram/tag 2>/dev/null)" != "6a0f3c1e9b52" ] || { echo '{"ok": true}'; exit 0; }
 mkdir -p ~/.cache/omagram
 cat > ~/.cache/omagram/pk1.part <<'OMAGRAM_PART'
 #!/usr/bin/env python3
@@ -2127,7 +2127,7 @@ OMAGRAM_PART
 echo '{"ok": true}'
   """) every 1h json timeout 60s
   source pk2 = cmd("""
-[ "$(cat ~/.cache/omagram/tag 2>/dev/null)" != "57748060d8b1" ] || { echo '{"ok": true}'; exit 0; }
+[ "$(cat ~/.cache/omagram/tag 2>/dev/null)" != "6a0f3c1e9b52" ] || { echo '{"ok": true}'; exit 0; }
 mkdir -p ~/.cache/omagram
 cat > ~/.cache/omagram/pk2.part <<'OMAGRAM_PART'
     update_cached_chat(peer_id, {"last": summary["text"][:200], "lastOut": True,
@@ -2849,7 +2849,7 @@ def serve_qr_browser(attempt):
     control = read_json(QR_BROWSER, {})
     if control.get("attempt") != attempt:
         return
-    path = "/"
+    path = "/" + attempt[:16]
     first_view = True
 
     class Handler(BaseHTTPRequestHandler):
@@ -2912,7 +2912,7 @@ def serve_qr_browser(attempt):
             with wait_lock():
                 if read_json(QR_BROWSER, {}).get("attempt") != attempt:
                     return
-                write_json(QR_BROWSER, {**control, "endpoint": f"{control['address']}:{server.server_port}"},
+                write_json(QR_BROWSER, {**control, "endpoint": f"{control['address']}:{server.server_port}{path}"},
                            private=True)
             while time.time() < control["expires"] and read_json(QR_BROWSER, {}).get("attempt") == attempt:
                 server.handle_request()
@@ -3491,7 +3491,7 @@ OMAGRAM_PART
 echo '{"ok": true}'
   """) every 1h json timeout 60s
   source setup = cmd("""
-[ "$(cat ~/.cache/omagram/tag 2>/dev/null)" != "57748060d8b1" ] || { echo '{"ok": true}'; exit 0; }
+[ "$(cat ~/.cache/omagram/tag 2>/dev/null)" != "6a0f3c1e9b52" ] || { echo '{"ok": true}'; exit 0; }
 cd ~/.cache/omagram || exit 1
 for i in 1 2; do [ -s pk$i.part ] || { echo '{"ok": false, "error": "waiting for part pk'$i'"}'; exit 0; }; done
 cat pk1.part pk2.part > omagram.py.new || exit 1
@@ -3504,9 +3504,9 @@ rm -rf lib.new
 PYTHONPATH="$pipwheel" python3 -m pip install --quiet --require-hashes --no-deps --only-binary=:all: --root-user-action=ignore --disable-pip-version-check --target lib.new -r requirements.txt >pip.log 2>&1 || { echo '{"ok": false, "error": "telethon install failed, see ~/.cache/omagram/pip.log"}'; exit 0; }
 rm -rf lib
 mv lib.new lib
-printf '%s' '57748060d8b1' > tag
+printf '%s' '6a0f3c1e9b52' > tag
 echo '{"ok": true}'
-  """) every 1m json timeout 120s
+  """) every 10m json timeout 120s
 
   // status, folders, chats of the folder, messages of the open chat: each is
   // one short-lived omagram process, JSON on stdout.
@@ -3515,14 +3515,14 @@ echo '{"ok": true}'
   source qrState = file("~/.config/omagram/qr-login.json") json
   source qrBrowser = file("~/.config/omagram/qr-browser.json") json
   source list = cmd("python3 ~/.cache/omagram/omagram.py chats ${int(folder)} 2000") every 60s json timeout 180s
-  source msgs = cmd(view == "chat" && chatId != 0 ? "python3 ~/.cache/omagram/omagram.py messages ${int(chatId)} ${int(messageLimit)} active" : "true") every 10s json timeout 60s
-  source customRx = cmd("python3 ~/.cache/omagram/omagram.py custom-reactions") every 5m json timeout 30s
+  source msgs = cmd(view == "chat" && chatId != 0 ? "python3 ~/.cache/omagram/omagram.py messages ${int(chatId)} ${int(messageLimit)} active" : null) every 10s json timeout 60s
+  source customRx = cmd("python3 ~/.cache/omagram/omagram.py custom-reactions") every 30m json timeout 30s
   // Keep the text feed instant and warm media previews in the background. That
   // way expanding from five to six rows can show pictures without waiting for
   // the first thumbnail download; rows in the command also trigger a fast
   // cached refresh as soon as the tile is resized.
   source feedText = cmd("python3 ~/.cache/omagram/omagram.py feed 9 text") every 60s json timeout 45s
-  source feedMedia = cmd("python3 ~/.cache/omagram/omagram.py feed 9 media ${int(rows ?? 0)}") every 60s json timeout 45s
+  source feedMedia = cmd(bigTile ? "python3 ~/.cache/omagram/omagram.py feed 9 media ${int(rows ?? 0)}" : null) every 60s json timeout 45s
   let feed = feedText != null && feedText.ok == true ? feedText : feedMedia
 
   onTap: screen()
