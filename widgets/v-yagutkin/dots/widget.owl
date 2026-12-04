@@ -1,8 +1,8 @@
 widget "Dots" {
   meta {
     owl: 23
-    description: "Surround opposing dots on a grid. Play the local bot or choose a supported AI agent installed on your device."
-    version: "1.2.1"
+    description: "Surround opposing dots on a grid. Play the built-in bot, or the Antigravity or Codex CLI if installed (the board is sent to that agent's service)."
+    version: "1.2.2"
     license: "MIT"
     category: "games"
   }
@@ -814,7 +814,7 @@ widget "Dots" {
       perl "$dir/engine.pl" init 9 >/dev/null
     fi
     perl "$dir/engine.pl" providers
-  """) json
+  """) every 1h json
   state pending = null
   state cmdOut = ""
   state opponentMenu = ""
@@ -839,6 +839,9 @@ widget "Dots" {
 
   let pColor = "#4ea8ff"
   let aiColor = "#ff5c77"
+  // Text in the dot colours, pulled toward the theme's text colour so it reads on light themes too
+  let pText = mix(pColor, foreground, 0.35)
+  let aiText = mix(aiColor, foreground, 0.35)
   let stars = N == 11 ? [[2, 2], [8, 2], [5, 5], [2, 8], [8, 8]] : [[2, 2], [6, 2], [4, 4], [2, 6], [6, 6]]
 
   let tW = tileWidth ?? 320
@@ -981,11 +984,11 @@ widget "Dots" {
         gap: 6
         align: center
         weight: 1
-        Text { text: "● ${s1}"; bold: true; color: pColor }
+        Text { text: "● ${s1}"; bold: true; color: pText }
         Text { text: ":"; color: muted }
-        Text { text: "${s2} ●"; bold: true; color: aiColor }
+        Text { text: "${s2} ●"; bold: true; color: aiText }
         if thinking {
-          Text { text: (en ? "Thinking…" : "Думает…"); style: small; color: aiColor }
+          Text { text: (en ? "Thinking…" : "Думает…"); style: small; color: aiText }
         } else if over {
           Text { text: s1 > s2 ? (en ? "Won" : "Победа") : s2 > s1 ? (en ? "Lost" : "Проигрыш") : (en ? "Draw" : "Ничья"); style: small; color: accent }
         }
@@ -1026,7 +1029,7 @@ widget "Dots" {
     Text {
       text: comment
       style: small
-      color: thinking ? aiColor : muted
+      color: thinking ? aiText : muted
       maxLines: 2
       fill: width
     }
@@ -1062,8 +1065,8 @@ widget "Dots" {
         Column {
           gap: 2
           weight: 1
-          Text { text: (en ? "You (blue)" : "Вы (синие)"); style: small; color: pColor }
-          Text { text: "${s1}"; style: title; color: pColor }
+          Text { text: (en ? "You (blue)" : "Вы (синие)"); style: small; color: pText }
+          Text { text: "${s1}"; style: title; color: pText }
         }
 
         Column {
@@ -1074,7 +1077,7 @@ widget "Dots" {
             text: over ? (s1 > s2 ? (en ? "You win" : "Победа") : s2 > s1 ? (en ? "Opponent wins" : "Победа соперника") : (en ? "Draw" : "Ничья")) : (thinking ? (en ? "Thinking…" : "Думает…") : (en ? "Your turn" : "Ваш ход"))
             style: small
             bold: true
-            color: over ? accent : (thinking ? aiColor : foreground)
+            color: over ? accent : (thinking ? aiText : foreground)
           }
         }
 
@@ -1082,8 +1085,8 @@ widget "Dots" {
           gap: 2
           align: end
           weight: 1
-          Text { text: opponent; style: small; color: aiColor; align: end }
-          Text { text: "${s2}"; style: title; color: aiColor; align: end }
+          Text { text: opponent; style: small; color: aiText; align: end }
+          Text { text: "${s2}"; style: title; color: aiText; align: end }
         }
       }
 
@@ -1112,7 +1115,7 @@ widget "Dots" {
 
         if moves == 0 && !thinking && !over {
           Button {
-            text: "Соперник ходит первым"
+            text: (en ? "Opponent moves first" : "Соперник ходит первым")
             onTap: { cmdOut = run("DOTS_LANG=${sh(locale)} perl ~/.config/omalauncher/widgets/.dots-game/engine.pl ai_first") }
           }
         } else if thinking {
@@ -1148,14 +1151,14 @@ widget "Dots" {
         borderColor: alpha(border, 0.6)
         radius: 10 * corners
 
-        Text { text: comment; color: thinking ? aiColor : foreground; bold: true }
+        Text { text: comment; color: thinking ? aiText : foreground; bold: true }
         if len(log) > 0 {
           Spacer { height: 2 }
           for item in log {
             Row {
               gap: 6
               fill: width
-              Text { text: "#${item.move} (${item.x},${item.y})"; style: small; color: aiColor; width: 68 }
+              Text { text: "#${item.move} (${item.x},${item.y})"; style: small; color: aiText; width: 68 }
               Text { text: item.comment; style: small; color: muted; weight: 1 }
             }
           }
