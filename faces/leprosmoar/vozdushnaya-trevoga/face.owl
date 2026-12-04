@@ -3,7 +3,7 @@ face "Воздушная тревога" {
   meta {
     owl: 24
     description: "Радар воздушной тревоги по городам Украины: статус, тип и направление угрозы, примерное подлётное время и сводка Воздушных Сил. Данные: siren.pp.ua, @kpszsu"
-    version: "1.0.1"
+    version: "1.0.2"
     license: "MIT"
     category: "news"
   }
@@ -662,7 +662,7 @@ face "Воздушная тревога" {
         }
         MetricBox {
           weight: 1
-          label: "ПОДЛЁТ (оценка)"
+          label: "ПОДЛЁТ ≈"
           val: heroEtaLabel
           tint: curState.active ? red : cyan
           sub: heroEtaSub
