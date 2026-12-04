@@ -2,8 +2,8 @@ face "Воздушная тревога" {
   page: -6
   meta {
     owl: 24
-    description: "Интерактивный радар воздушной тревоги по городам Украины: статус, тип и направление угрозы, расчёт подлётного времени и живая сводка Воздушных Сил"
-    version: "1.0"
+    description: "Радар воздушной тревоги по городам Украины: статус, тип и направление угрозы, примерное подлётное время и сводка Воздушных Сил. Данные: siren.pp.ua, @kpszsu"
+    version: "1.0.1"
     license: "MIT"
     category: "news"
   }
@@ -28,9 +28,9 @@ face "Воздушная тревога" {
   source sirenSlow = http(liveMode ? null : "https://siren.pp.ua/api/v3/alerts") every 300s timeout 10s json status
   source oblastsSlow = http(liveMode ? null : "https://ubilling.net.ua/aerialalerts/") every 300s timeout 10s json status
   source psSlow = http(liveMode ? null : "https://t.me/s/kpszsu") every 300s timeout 10s status
-  source sirenLive = http(liveMode ? "https://siren.pp.ua/api/v3/alerts" : null) every 15s timeout 10s json status
+  source sirenLive = http(liveMode ? "https://siren.pp.ua/api/v3/alerts" : null) every 30s timeout 10s json status
   source oblastsLive = http(liveMode ? "https://ubilling.net.ua/aerialalerts/" : null) every 60s timeout 10s json status
-  source psLive = http(liveMode ? "https://t.me/s/kpszsu" : null) every 25s timeout 10s status
+  source psLive = http(liveMode ? "https://t.me/s/kpszsu" : null) every 60s timeout 10s status
 
   let siren = liveMode ? (sirenLive ?? sirenSlow) : (sirenSlow ?? sirenLive)
   let oblasts = liveMode ? (oblastsLive ?? oblastsSlow) : (oblastsSlow ?? oblastsLive)
@@ -350,10 +350,14 @@ face "Воздушная тревога" {
     { id: "shahed", name: "БпЛА «Шахед»", speed: 185, color: yellow, note: "ударный дрон", sec: round(selectedCorridor.distKm / 185 * 3600), maxRange: 2000 }
   ]
 
-  // Главный статус, цвет и длительность тревоги
-  let alertColor = curState.level == "red" ? red : curState.level == "yellow" ? yellow : green
-  let alertHeadline = curState.level == "red" ? "ВОЗДУШНАЯ ТРЕВОГА" : curState.level == "yellow" ? "УГРОЗА БпЛА" : "НЕТ ТРЕВОГИ"
-  let alertBadge = curState.level == "red" ? "КРАСНЫЙ" : curState.level == "yellow" ? "ЖЁЛТЫЙ" : "ЧИСТО"
+  // Главный статус, цвет и длительность тревоги (без данных — не «чисто»)
+  // Карта всегда на тёмной подложке, поэтому её подписи светлые в любой теме
+  let mapFg = "#e6e6e6"
+  let mapMuted = "#9aa0a6"
+  let mapLand = "#2a2e35"
+  let alertColor = !dataLoaded ? muted : curState.level == "red" ? red : curState.level == "yellow" ? yellow : green
+  let alertHeadline = !dataLoaded ? (onlineErr ? "НЕТ ДАННЫХ" : "ЗАГРУЗКА…") : curState.level == "red" ? "ВОЗДУШНАЯ ТРЕВОГА" : curState.level == "yellow" ? "УГРОЗА БпЛА" : "НЕТ ТРЕВОГИ"
+  let alertBadge = !dataLoaded ? "—" : curState.level == "red" ? "КРАСНЫЙ" : curState.level == "yellow" ? "ЖЁЛТЫЙ" : "ЧИСТО"
   let durationSec = curState.since != null ? floor(max(0, now - curState.since)) : null
   let durH = durationSec != null ? floor(durationSec / 3600) : 0
   let durM = durationSec != null ? floor((durationSec % 3600) / 60) : 0
@@ -367,7 +371,7 @@ face "Воздушная тревога" {
       ? "Артиллерия"
       : primaryThreat != null
         ? primaryThreat.kindLabel
-        : curState.level == "yellow" ? "Ударные БпЛА" : "Ракетная угроза"
+        : curState.level == "yellow" ? "Ударные БпЛА" : "Тип не уточнён"
   let heroDirection = primaryThreat != null
     ? primaryThreat.dirText
     : "${selectedCorridor.sector} · ${selectedCorridor.short}"
@@ -376,12 +380,14 @@ face "Воздушная тревога" {
     : "азимут ${selectedCorridor.bearing}°"
   let heroEtaSec = primaryThreat != null && primaryThreat.etaRemainSec != null && primaryThreat.etaRemainSec > 0
     ? primaryThreat.etaRemainSec
-    : (curState.level == "yellow" ? round(selectedCorridor.distKm / 185 * 3600) : round(selectedCorridor.distKm / 7200 * 3600))
-  let heroEtaLabel = !curState.active && primaryThreat == null
-    ? (heroEtaSec < 60 ? "~${heroEtaSec} сек" : "~${round(heroEtaSec / 60)} мин")
+    : null
+  let heroEtaLabel = primaryThreat == null || (heroEtaSec == null && primaryThreat.etaRemainSec != 0)
+    ? "—"
     : (primaryThreat != null && primaryThreat.etaRemainSec != null && primaryThreat.etaRemainSec == 0 && primaryThreat.ageSec < 900
       ? "В зоне цели"
-      : heroEtaSec < 60
+      : heroEtaSec == null
+        ? "—"
+        : heroEtaSec < 60
         ? "< 1 мин"
         : heroEtaSec < 3600
           ? "~${round(heroEtaSec / 60)} мин"
@@ -427,7 +433,7 @@ face "Воздушная тревога" {
   let nextSyncM = nextSyncSec != null ? floor(nextSyncSec / 60) : 0
   let nextSyncS = nextSyncSec != null ? floor(nextSyncSec % 60) : 0
   let syncStatusText = liveMode
-    ? "ОНЛАЙН · 15–25с"
+    ? "ОНЛАЙН · 30–60с"
     : (nextSyncSec != null ? "АВТО 300с · след. ${nextSyncM}:${pad(nextSyncS, 2, "0")}" : "АВТО 300с · раз в 5 мин")
 
   // Адаптивная геометрия и FPS (экономия батареи)
@@ -446,11 +452,11 @@ face "Воздушная тревога" {
   on oblastsSlow first { if value != null && value.ok { lastSyncAt = now } }
   on oblastsLive first { if value != null && value.ok { lastSyncAt = now } }
   every 300s { if !liveMode && dataLoaded { lastSyncAt = now } }
-  every 15s { if liveMode && dataLoaded { lastSyncAt = now } }
+  every 30s { if liveMode && dataLoaded { lastSyncAt = now } }
 
   // Уведомление при включении/отбое тревоги в выбранном городе
   on curState.active {
-    if notifyOn {
+    if notifyOn && dataLoaded {
       if value {
         notify("Тревога: ${city.name}", "${heroThreatType} · ${heroDirection}")
       } else {
@@ -656,7 +662,7 @@ face "Воздушная тревога" {
         }
         MetricBox {
           weight: 1
-          label: "ПОДЛЁТ"
+          label: "ПОДЛЁТ (оценка)"
           val: heroEtaLabel
           tint: curState.active ? red : cyan
           sub: heroEtaSub
@@ -849,10 +855,10 @@ face "Воздушная тревога" {
             let rFar = clamp(ringFarKm / kmPerDp, 76, min(width, height) * 0.47)
             circle(cx, cy, rNear, stroke: alpha(alertColor, 0.45), width: 1.1)
             circle(cx, cy, rFar, stroke: alpha(alertColor, 0.28), width: 1)
-            line(cx - rFar, cy, cx + rFar, cy, stroke: alpha(foreground, 0.12), width: 1)
-            line(cx, cy - rFar, cx, cy + rFar, stroke: alpha(foreground, 0.12), width: 1)
-            text("${ringNearKm} км", cx + 4, cy - rNear + 8, size: 9, align: start, color: alpha(foreground, 0.72))
-            text("${ringFarKm} км", cx + 4, cy - rFar + 8, size: 9, align: start, color: alpha(foreground, 0.65))
+            line(cx - rFar, cy, cx + rFar, cy, stroke: alpha(mapFg, 0.12), width: 1)
+            line(cx, cy - rFar, cx, cy + rFar, stroke: alpha(mapFg, 0.12), width: 1)
+            text("${ringNearKm} км", cx + 4, cy - rNear + 8, size: 9, align: start, color: alpha(mapFg, 0.72))
+            text("${ringFarKm} км", cx + 4, cy - rFar + 8, size: 9, align: start, color: alpha(mapFg, 0.65))
 
             // Вращающийся луч радара
             let sweepA = (time * (curState.active ? 76 : 28)) % 360
@@ -863,8 +869,8 @@ face "Воздушная тревога" {
             let baseLen = min(width, height) * 0.46
             let bx = cx + cos(baseAng) * baseLen
             let by = cy + sin(baseAng) * baseLen
-            line(bx, by, cx, cy, stroke: alpha(muted, 0.35), width: 1.1)
-            circle(bx, by, 2.8, fill: alpha(muted, 0.65))
+            line(bx, by, cx, cy, stroke: alpha(mapMuted, 0.35), width: 1.1)
+            circle(bx, by, 2.8, fill: alpha(mapMuted, 0.65))
 
             // Живые траектории угроз, направленные к городу
             let edgeR = min(width * 0.45, height * 0.44)
@@ -941,32 +947,32 @@ face "Воздушная тревога" {
             // Перекрестье и маяк центра выбранного города
             circle(cx, cy, 8 + pulse * 6, stroke: alpha(alertColor, 0.85 - pulse * 0.45), width: 1.8)
             circle(cx, cy, 5, fill: alertColor, stroke: dark_background, width: 1.5)
-            line(cx - 12, cy, cx - 6, cy, stroke: foreground, width: 1.2)
-            line(cx + 6, cy, cx + 12, cy, stroke: foreground, width: 1.2)
-            line(cx, cy - 12, cx, cy - 6, stroke: foreground, width: 1.2)
-            line(cx, cy + 6, cx, cy + 12, stroke: foreground, width: 1.2)
+            line(cx - 12, cy, cx - 6, cy, stroke: mapFg, width: 1.2)
+            line(cx + 6, cy, cx + 12, cy, stroke: mapFg, width: 1.2)
+            line(cx, cy - 12, cx, cy - 6, stroke: mapFg, width: 1.2)
+            line(cx, cy + 6, cx, cy + 12, stroke: mapFg, width: 1.2)
 
             // Стороны света и подписи статуса в углах
-            text("С", cx, 11, size: 9, bold: true, align: center, color: alpha(foreground, 0.7))
-            text("Ю", cx, height - 10, size: 9, bold: true, align: center, color: alpha(foreground, 0.7))
-            text("З", 10, cy, size: 9, bold: true, align: center, color: alpha(foreground, 0.7))
-            text("В", width - 10, cy, size: 9, bold: true, align: center, color: alpha(foreground, 0.7))
-            text("${fixed(city.lat, 2)}°N ${fixed(city.lon, 2)}°E", 10, 12, size: 9, align: start, color: alpha(muted, 0.9))
-            text(len(mapTrajectories) > 0 ? "траекторий: ${len(mapTrajectories)}" : "рубеж ${selectedCorridor.sector}: ${selectedCorridor.distKm}км", width - 10, 12, size: 9, align: end, color: len(mapTrajectories) > 0 ? alertColor : alpha(muted, 0.9))
-            text("± масштаб", 10, height - 10, size: 9, align: start, color: alpha(muted, 0.85))
-            text("рубеж ${selectedCorridor.sector} · ${selectedCorridor.distKm}км", width - 10, height - 10, size: 9, align: end, color: alpha(muted, 0.85))
+            text("С", cx, 11, size: 9, bold: true, align: center, color: alpha(mapFg, 0.7))
+            text("Ю", cx, height - 10, size: 9, bold: true, align: center, color: alpha(mapFg, 0.7))
+            text("З", 10, cy, size: 9, bold: true, align: center, color: alpha(mapFg, 0.7))
+            text("В", width - 10, cy, size: 9, bold: true, align: center, color: alpha(mapFg, 0.7))
+            text("${fixed(city.lat, 2)}°N ${fixed(city.lon, 2)}°E", 10, 12, size: 9, align: start, color: alpha(mapMuted, 0.9))
+            text(len(mapTrajectories) > 0 ? "траекторий: ${len(mapTrajectories)}" : "рубеж ${selectedCorridor.sector}: ${selectedCorridor.distKm}км", width - 10, 12, size: 9, align: end, color: len(mapTrajectories) > 0 ? alertColor : alpha(mapMuted, 0.9))
+            text("© Esri, HERE, Garmin, OSM", 10, height - 10, size: 9, align: start, color: alpha(mapMuted, 0.85))
+            text("рубеж ${selectedCorridor.sector} · ${selectedCorridor.distKm}км", width - 10, height - 10, size: 9, align: end, color: alpha(mapMuted, 0.85))
           } else {
             // Сетка координат (режим: карта всей Украины)
             for gx in range(1, 6) {
-              line(padX + drawW * gx / 6, 0, padX + drawW * gx / 6, height, stroke: alpha(muted, 0.1), width: 1)
+              line(padX + drawW * gx / 6, 0, padX + drawW * gx / 6, height, stroke: alpha(mapMuted, 0.1), width: 1)
             }
             for gy in range(1, 4) {
-              line(0, padY + drawH * gy / 4, width, padY + drawH * gy / 4, stroke: alpha(muted, 0.1), width: 1)
+              line(0, padY + drawH * gy / 4, width, padY + drawH * gy / 4, stroke: alpha(mapMuted, 0.1), width: 1)
             }
 
             // Контур Украины и Днепр
             let uaPts = uaOutline.map(p => [padX + (p[0] - 21.6) / 19.2 * drawW, padY + (52.8 - p[1]) / 8.9 * drawH])
-            path(uaPts, closed: true, fill: alpha(surface, 0.55), stroke: alpha(foreground, 0.32), width: 1.3)
+            path(uaPts, closed: true, fill: alpha(mapLand, 0.55), stroke: alpha(mapFg, 0.32), width: 1.3)
             let rivPts = dniproRiver.map(p => [padX + (p[0] - 21.6) / 19.2 * drawW, padY + (52.8 - p[1]) / 8.9 * drawH])
             path(rivPts, stroke: alpha(cyan, 0.25), width: 1.5, cap: round)
 
@@ -1004,7 +1010,7 @@ face "Воздушная тревога" {
             for s in cityStates {
               let cx = padX + (s.lon - 21.6) / 19.2 * drawW
               let cy = padY + (52.8 - s.lat) / 8.9 * drawH
-              let dotCol = s.level == "red" ? red : s.level == "yellow" ? yellow : alpha(muted, 0.55)
+              let dotCol = s.level == "red" ? red : s.level == "yellow" ? yellow : alpha(mapMuted, 0.55)
               if s.active {
                 circle(cx, cy, 8 + pulse * 4, fill: alpha(dotCol, 0.18))
                 circle(cx, cy, 4.2, fill: dotCol)
@@ -1015,23 +1021,23 @@ face "Воздушная тревога" {
 
             // Маркер выбранного города + перекрестье
             circle(selX, selY, 7 + pulse * 6, stroke: alpha(alertColor, 0.75 - pulse * 0.4), width: 1.6)
-            circle(selX, selY, 4.8, fill: alertColor, stroke: background, width: 1.4)
-            line(selX - 10, selY, selX - 5, selY, stroke: foreground, width: 1)
-            line(selX + 5, selY, selX + 10, selY, stroke: foreground, width: 1)
-            line(selX, selY - 10, selX, selY - 5, stroke: foreground, width: 1)
-            line(selX, selY + 5, selX, selY + 10, stroke: foreground, width: 1)
+            circle(selX, selY, 4.8, fill: alertColor, stroke: dark_background, width: 1.4)
+            line(selX - 10, selY, selX - 5, selY, stroke: mapFg, width: 1)
+            line(selX + 5, selY, selX + 10, selY, stroke: mapFg, width: 1)
+            line(selX, selY - 10, selX, selY - 5, stroke: mapFg, width: 1)
+            line(selX, selY + 5, selX, selY + 10, stroke: mapFg, width: 1)
             let labelAlign = selX > width * 0.74 ? "end" : "start"
             let labelX = selX > width * 0.74 ? selX - 10 : selX + 10
-            text(city.name, labelX, selY - 10, size: 11, bold: true, align: labelAlign, color: foreground)
+            text(city.name, labelX, selY - 10, size: 11, bold: true, align: labelAlign, color: mapFg)
 
             // Легенда в углах с цветными точками
-            text("нажмите на город — открыть его карту", 10, height - 9, size: 9, align: start, color: alpha(muted, 0.85))
+            text("нажмите на город — открыть его карту", 10, height - 9, size: 9, align: start, color: alpha(mapMuted, 0.85))
             circle(width - 134, height - 9, 3, fill: red)
-            text("ракета", width - 128, height - 9, size: 9, align: start, color: alpha(muted, 0.9))
+            text("ракета", width - 128, height - 9, size: 9, align: start, color: alpha(mapMuted, 0.9))
             circle(width - 82, height - 9, 3, fill: yellow)
-            text("БпЛА", width - 76, height - 9, size: 9, align: start, color: alpha(muted, 0.9))
-            circle(width - 42, height - 9, 3, fill: alpha(muted, 0.7))
-            text("чисто", width - 36, height - 9, size: 9, align: start, color: alpha(muted, 0.9))
+            text("БпЛА", width - 76, height - 9, size: 9, align: start, color: alpha(mapMuted, 0.9))
+            circle(width - 42, height - 9, 3, fill: alpha(mapMuted, 0.7))
+            text("чисто", width - 36, height - 9, size: 9, align: start, color: alpha(mapMuted, 0.9))
           }
         }
       }
@@ -1215,6 +1221,7 @@ face "Воздушная тревога" {
         Text { text: "ПОДЛЁТНОЕ ВРЕМЯ · ${upper(city.name)}"; style: label; color: accent; weight: 1; maxLines: 1 }
         Text { text: "${selectedCorridor.distKm} км · ${selectedCorridor.sector} (${selectedCorridor.bearing}°)"; style: label; color: muted; maxLines: 1 }
       }
+      Text { text: "Грубая оценка по прямой и средней скорости, не официальные данные. Действуйте по сигналу тревоги."; fontSize: 10; color: muted }
 
       // Выбор направления/рубежа пуска
       Row {
