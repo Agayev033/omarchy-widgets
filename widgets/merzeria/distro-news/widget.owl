@@ -1,8 +1,8 @@
-widget "distrowatch" {
+widget "distro news" {
   size: 3x4
   requires { pacman: ["curl", "findutils"] }
   minSize: 3x2
-  meta { description: "The newest posts on DistroWatch's front page, each linked to the distribution it's about. Tap it for summaries and the latest releases"; version: "1.4"; license: "MIT"; category: "news"; owl: 19 }
+  meta { description: "The newest posts on DistroWatch's front page, each linked to the distribution it's about. Tap it for summaries and the latest releases"; version: "1.4.1"; license: "MIT"; category: "news"; owl: 19 }
 
   // DistroWatch's own feeds, the ones it offers to programs: the front page's news, and the latest releases.
   source news = http("https://distrowatch.com/news/dw.xml") every 30m timeout 20s status
@@ -75,7 +75,7 @@ widget "distrowatch" {
     Row {
       align: center
       gap: 6
-      Text { text: "distrowatch"; style: label; color: muted; weight: 1; maxLines: 1 }
+      Text { text: "distro news"; style: label; color: muted; weight: 1; maxLines: 1 }
       Text { text: "${len(posts)} posts"; style: small; color: muted; visible: len(posts) > 0 }
     }
     if len(posts) == 0 {
@@ -105,7 +105,7 @@ widget "distrowatch" {
   }
 
   screen {
-    title: "DistroWatch"
+    title: "distro news"
     Column {
       scroll: true
       onPull: refresh()
