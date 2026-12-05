@@ -1,10 +1,10 @@
-face "Central de Gerenciamento de IA" {
+face "AI Management Center" {
   page: -1
 
   meta {
     owl: 27
     description: "Privacy-first OpenCode dashboard with opt-in session, usage, and system telemetry"
-    version: "2.4.5"
+    version: "2.4.6"
     license: "MIT"
     category: "productivity"
   }

@@ -1,0 +1,103 @@
+{
+  "widgets": {
+    "edevsiv/artico-agentes": {
+      "name": "ártico · agentes",
+      "description": "Ecossistema ártico em pixel art: uma raposa por sessão ativa do Codex ou OpenCode, vida silvestre permanente, clima e luz conforme o UTC",
+      "source": {
+        "name": "arctic · agents",
+        "description": "A pixel-art arctic ecosystem: a fox for each active Codex or OpenCode session, wildlife that stays, and weather and light by UTC"
+      }
+    },
+    "edevsiv/omagent-simple-visualizer": {
+      "description": "Rosto ASCII em pixel art dos agentes em execução, com olhinhos para cada subagent; animado e carente de carinho",
+      "source": {
+        "description": "A pixel-art ASCII face for the running agents, with little eyes for each subagent; animated, and it wants some affection"
+      }
+    },
+    "edevsiv/omazap": {
+      "description": "Conversas não lidas do WhatsApp: responda no tile, abra com dois toques, dispense e oculte as prévias.",
+      "source": {
+        "description": "Unread WhatsApp chats in a tile: reply, open with two taps, dismiss, hide previews."
+      }
+    },
+    "edevsiv/weather-pixel": {
+      "description": "Tile de clima pixel: condição atual, previsões de 24 h/3 dias, sol e lua.",
+      "source": {
+        "description": "Pixel weather tile: current conditions, 24h/3-day forecasts, sun and moon."
+      }
+    },
+    "simple-rail/biblia": {
+      "name": "bíblia",
+      "description": "Versículos de incentivo e fé, um novo a cada 5 minutos: Almeida (ACF) em português ou King James (KJV) em inglês, conforme o idioma. Toque para ler o capítulo, navegar e sortear outro",
+      "source": {
+        "name": "bible",
+        "description": "Verses of encouragement and faith, a new one every 5 minutes: Almeida (ACF) in Portuguese or King James (KJV) in English, by the phone's language. Tap to read the chapter, browse or draw another"
+      }
+    },
+    "simple-rail/cronometro": {
+      "name": "cronômetro",
+      "description": "Cronômetro de produtividade: mede o tempo por tarefa, soma o dia contra uma meta, lembra de fazer pausas e guarda o histórico da semana",
+      "source": {
+        "name": "stopwatch",
+        "description": "Productivity stopwatch: times each task, adds up the day against a goal, reminds you to take breaks and keeps the week's history. In Portuguese"
+      }
+    },
+    "simple-rail/falar": {
+      "name": "falar",
+      "description": "Prancha de comunicação: toque nas figuras, monte a frase e dê play. Voz feminina do Google Tradutor (envia a frase ao Google, precisa de internet); masculina (espeak-ng) funciona offline.",
+      "source": {
+        "name": "speak",
+        "description": "Communication board: tap the pictures, build the sentence and press play. A female voice from Google Translate (sends the sentence to Google, online) or a male one (espeak-ng, offline). In Portuguese"
+      }
+    },
+    "simple-rail/fita-k7": {
+      "name": "fita k7",
+      "description": "O que está tocando no celular como uma fita cassete: cada música ganha seu modelo de fita, com os rolos girando e a fita passando de um carretel ao outro. Toque para tocar ou pausar",
+      "source": {
+        "name": "cassette",
+        "description": "What's playing on the phone as a cassette tape: every song gets its own tape, with the reels turning and the tape running from one spool to the other. Tap to play or pause"
+      }
+    },
+    "simple-rail/led-falante": {
+      "name": "led falante",
+      "description": "Painel de LED estilo relógio digital: digite letras, números, palavras ou frases; aparece em LED e fala em voz alta; a voz vem do Google Tradutor (precisa de internet, o texto é enviado ao Google)",
+      "source": {
+        "name": "talking led",
+        "description": "An LED panel like a digital clock's: type letters, numbers, words or sentences; they show in LEDs and are read aloud by Google Translate's voice (needs internet, the text is sent to Google)"
+      }
+    },
+    "simple-rail/letreiro": {
+      "name": "letreiro",
+      "description": "Letreiro digital de LEDs: texto rolando em pixels, com emojis, cores, tamanho, velocidade e pisca-pisca. Toque para editar. 🔊 fala o texto via Google Tradutor (envia o texto ao Google)",
+      "source": {
+        "name": "led sign",
+        "description": "A digital LED sign: text scrolling in pixels, with emoji, colors, size, speed and blinking. Tap to edit. 🔊 reads the text aloud with Google Translate (sends the text to Google)"
+      }
+    },
+    "simple-rail/toca-discos": {
+      "name": "toca-discos",
+      "description": "O que está tocando no celular num toca-discos: a cada música o disco sai do encarte, desce no prato, o braço leva a agulha até o sulco e o disco gira. Toque no toca-discos para tocar ou pausar",
+      "source": {
+        "name": "record player",
+        "description": "What's playing on the phone on a record player: for each song the record slides out of its sleeve onto the platter, the arm lowers the needle into the groove and it spins. Tap it to play or pause"
+      }
+    },
+    "virrann/hourly-weather": {
+      "name": "Tempo por hora",
+      "description": "Previsão por hora em uma faixa adaptável",
+      "source": {
+        "name": "Hourly weather",
+        "description": "Hourly forecast in a strip that fits the tile. In Portuguese"
+      }
+    }
+  },
+  "apps": {},
+  "faces": {
+    "edevsiv/ai-management-center": {
+      "name": "Central de Gerenciamento de IA",
+      "source": {
+        "name": "AI Management Center"
+      }
+    }
+  }
+}

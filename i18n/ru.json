@@ -1,0 +1,58 @@
+{
+  "widgets": {
+    "goroh88-ai/battery-temperature": {
+      "name": "Температура",
+      "description": "Маленький виджет температуры батареи с настройками на русском языке",
+      "source": {
+        "name": "Temperature",
+        "description": "A small battery temperature widget, with its settings in Russian"
+      }
+    },
+    "mind-in-chaos/lcd-desk": {
+      "description": "Ретро-настольные ЖК-часы, форк часов Madmasx. Призраки, затемнение, солнце, погода, отсчёты.",
+      "source": {
+        "description": "Retro LCD desk clock, fork of Madmasx's LCD Digital Clock. Ghosts, night dim, sun, weather, countdowns."
+      }
+    },
+    "roman-prizrakjj/codex-limits": {
+      "name": "Лимиты Codex",
+      "source": {
+        "name": "Codex limits"
+      }
+    }
+  },
+  "apps": {
+    "xonars/owl-guide": {
+      "name": "OWL справочник",
+      "description": "Русский справочник OWL: основы, примеры, шаблоны, версии и советы",
+      "source": {
+        "name": "OWL guide",
+        "description": "An OWL guide in Russian: the basics, examples, templates, versions and tips"
+      }
+    }
+  },
+  "faces": {
+    "daniil43ru/digital-eye": {
+      "description": "Большой глаз из цифр в цифровом дожде: следит за пальцем, моргает, оглядывается",
+      "source": {
+        "description": "A big eye made of digits in a digital rain: it follows your finger, blinks and looks around"
+      }
+    },
+    "fullmetallcoyote-code/khronometrazh-vyezda": {
+      "name": "хронометраж выезда",
+      "description": "Полноэкранный хронометраж выезда пожарного подразделения с экспортом в текстовый файл",
+      "source": {
+        "name": "call-out timer",
+        "description": "Full-screen timing of a fire crew's call-out, step by step, with export to a text file. In Russian"
+      }
+    },
+    "leprosmoar/vozdushnaya-trevoga": {
+      "name": "Воздушная тревога",
+      "description": "Радар воздушной тревоги по городам Украины: статус, тип и направление угрозы, примерное подлётное время и сводка Воздушных Сил. Данные: siren.pp.ua, @kpszsu",
+      "source": {
+        "name": "air raid alert",
+        "description": "Air raid alerts by city across Ukraine: status, type and direction of the threat, a rough arrival time and the Air Force's summary. Data: siren.pp.ua, @kpszsu. In Russian"
+      }
+    }
+  }
+}

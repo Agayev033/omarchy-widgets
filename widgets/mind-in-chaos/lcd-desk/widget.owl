@@ -5,8 +5,8 @@ widget "LCD-Desk" {
 
   meta {
     owl: 9
-    description: "Retro LCD desk clock, fork of Madmasx's LCD Digital Clock. Ghosts, night dim, sun, weather, countdowns. / Ретро-настольные ЖК-часы, форк часов Madmasx. Призраки, затемнение, солнце, погода, отсчёты."
-    version: "3.1"
+    description: "Retro LCD desk clock, fork of Madmasx's LCD Digital Clock. Ghosts, night dim, sun, weather, countdowns."
+    version: "3.1.1"
     author: "Mind-in-Chaos"
     license: "MIT"
     category: "time"

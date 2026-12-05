@@ -1,0 +1,84 @@
+{
+  "widgets": {
+    "afrokam/afterburner-panel": {
+      "description": "Monitor de rendimiento: CPU, memoria, disco, temperatura, batería y brillo",
+      "source": {
+        "description": "Performance monitor: CPU, memory, disk, temperature, battery and brightness"
+      }
+    },
+    "br1bit/tarjeta": {
+      "name": "tarjeta",
+      "description": "Tu tarjeta de presentacion en el mosaico, con un QR vCard que cualquiera escanea para guardarte en sus contactos.",
+      "source": {
+        "name": "business card",
+        "description": "Your business card on a tile, with a vCard QR code anyone can scan to save you to their contacts. In Spanish"
+      }
+    },
+    "darkjarod/futbol": {
+      "name": "fútbol",
+      "source": {
+        "name": "football"
+      }
+    },
+    "madmasx/duolingo": {
+      "description": "La llama de Duolingo se enciende cuando cumples la tarea del día, con la semana marcada: días hechos, congelados y perdidos. Toca para configurar tu usuario y ver el detalle; «abrir duo» abre la app.",
+      "source": {
+        "description": "The Duolingo flame lights up when you finish the day's lesson, with the week marked: days done, frozen and missed. Tap to set your user and see the details; “open duo” opens the app."
+      }
+    },
+    "madmasx/ruso": {
+      "name": "ruso",
+      "description": "215 frases en ruso con pronunciación para hispanohablantes y su traducción al español, rotando cada 15 minutos. Toca para ver todas y escucharlas con espeak-ng",
+      "source": {
+        "name": "russian phrases",
+        "description": "215 Russian phrases with pronunciation for Spanish speakers and their Spanish translation, changing every 15 minutes. Tap to see them all and hear them with espeak-ng"
+      }
+    },
+    "netjabellan/fusion-4096": {
+      "name": "Fusión 4096",
+      "source": {
+        "name": "Fusion 4096"
+      }
+    },
+    "nicomaure/radar-mendoza": {
+      "description": "Radar de tormentas y granizo en vivo de la DACC (Mendoza) por zona, sobre mapa con localidades, avisos de tormenta fuerte cerca, animación y viento.",
+      "source": {
+        "description": "Live storm and hail radar from the DACC (Mendoza) by zone, on a map with towns: warnings of strong storms nearby, animation and wind. In Spanish"
+      }
+    },
+    "nicomaure/red": {
+      "name": "red",
+      "description": "IP local, IP externa y nombre de la red. Toca una IP para copiarla; abre la pantalla para ver más y poner el nombre de la red.",
+      "source": {
+        "name": "network",
+        "description": "Local IP, public IP and the network's name. Tap an IP to copy it; open the screen for more and to name the network. In Spanish"
+      }
+    },
+    "nicomaure/sintonizador": {
+      "name": "sintonizador",
+      "description": "Control remoto de cliamp: radios del mundo por país con un dial para sintonizar, favoritas y búsqueda en YouTube",
+      "source": {
+        "name": "tuner",
+        "description": "A remote for cliamp: the world's radio stations by country, with a dial to tune them, favorites and YouTube search"
+      }
+    }
+  },
+  "apps": {
+    "alqtest/miami-night-call": {
+      "description": "Juego cenital con un solo nivel de motel, neón y disparo automático configurable. Código y mapa editables para que cada persona lo modifique como quiera. Requiere Python y Pygame.",
+      "source": {
+        "description": "A top-down shooter with a single motel level, neon and configurable auto-fire. Its code and map are made to be edited, so anyone can change it. Needs Python and Pygame. In Spanish"
+      }
+    }
+  },
+  "faces": {
+    "s0ulx3/categorias": {
+      "name": "Categorías",
+      "description": "Las apps que elijas, como carpetas grandes: categorías que creas y ordenas tú, cada una con su cuadrícula y plegable, un abecedario para filtrar por letra y el menú de cada app al mantenerla",
+      "source": {
+        "name": "Categories",
+        "description": "The apps you pick as big folders: categories you create and order, each with its own collapsible grid, an alphabet to filter by letter, and each app's menu on a long press. In Spanish"
+      }
+    }
+  }
+}

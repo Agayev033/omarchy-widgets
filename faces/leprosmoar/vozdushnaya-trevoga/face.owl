@@ -1,9 +1,9 @@
-face "Воздушная тревога" {
+face "air raid alert" {
   page: -6
   meta {
     owl: 24
-    description: "Радар воздушной тревоги по городам Украины: статус, тип и направление угрозы, примерное подлётное время и сводка Воздушных Сил. Данные: siren.pp.ua, @kpszsu"
-    version: "1.0.2"
+    description: "Air raid alerts by city across Ukraine: status, type and direction of the threat, a rough arrival time and the Air Force's summary. Data: siren.pp.ua, @kpszsu. In Russian"
+    version: "1.0.3"
     license: "MIT"
     category: "news"
   }

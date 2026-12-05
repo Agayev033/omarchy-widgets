@@ -1,0 +1,12 @@
+{
+  "widgets": {
+    "paradagon768/super-lig": {
+      "description": "Trendyol Süper Lig puan durumu, canlı skorlar ve fikstür; dokun, tam tabloyu ve haftanın maçlarını gör.",
+      "source": {
+        "description": "Trendyol Süper Lig table, live scores and fixtures; tap for the full table and the week's matches."
+      }
+    }
+  },
+  "apps": {},
+  "faces": {}
+}

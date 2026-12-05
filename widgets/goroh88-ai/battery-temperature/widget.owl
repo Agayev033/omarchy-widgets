@@ -1,8 +1,8 @@
-widget "Температура" {
+widget "Temperature" {
   meta {
     owl: 27
-    description: "Маленький виджет температуры батареи с настройками на русском языке"
-    version: "1.0.1"
+    description: "A small battery temperature widget, with its settings in Russian"
+    version: "1.0.2"
     license: "MIT"
     category: "system"
   }

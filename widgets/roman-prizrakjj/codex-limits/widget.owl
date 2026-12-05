@@ -1,5 +1,5 @@
-widget "Лимиты Codex" {
-  meta { owl: 16; description: "Shows remaining Codex usage and reset times for your signed-in account."; version: "1.0"; license: "MIT"; category: "dev" }
+widget "Codex limits" {
+  meta { owl: 16; description: "Shows remaining Codex usage and reset times for your signed-in account."; version: "1.0.1"; license: "MIT"; category: "dev" }
   requires { pacman: ["python"] }
   size: 3x3
   minSize: 3x3

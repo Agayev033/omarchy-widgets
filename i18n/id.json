@@ -1,0 +1,44 @@
+{
+  "widgets": {
+    "bagusnusantara/liga-indonesia": {
+      "description": "Klub favoritmu (default Persik Kediri) di Super League Indonesia: posisi, form, laga berikutnya dan klasemen, dari FotMob",
+      "source": {
+        "description": "Your favorite club (Persik Kediri by default) in Indonesia's Super League: position, form, next match and the table, from FotMob. In Indonesian"
+      }
+    },
+    "idamaprexx-sys/kipas-angin": {
+      "name": "kipas angin",
+      "description": "Kipas angin 1x1 yang berputar: makin panas perangkat, makin kencang putarannya.",
+      "source": {
+        "name": "fan",
+        "description": "A spinning 1x1 fan: the hotter the device, the faster it spins."
+      }
+    },
+    "itutu-media/imasa": {
+      "description": "IMASA: jam sistem, kalender KHGT, jadwal shalat Muhammadiyah dengan cache dan notifikasi",
+      "source": {
+        "description": "IMASA: system clock, the KHGT Hijri calendar and Muhammadiyah prayer times, with a cache and notifications. In Indonesian"
+      }
+    },
+    "zyanmd/currency": {
+      "description": "Kurs mata uang & perbandingan forex global dengan grafik live transparan",
+      "source": {
+        "description": "Exchange rates and global forex comparisons with a live, see-through chart. In Indonesian"
+      }
+    },
+    "zyanmd/photo": {
+      "description": "Widget foto dinamis home-screen dengan slideshow transisi fade, galeri storage, dan input URL web.",
+      "source": {
+        "description": "A home-screen photo widget: a slideshow with fade transitions, photos from storage, or a web URL. In Indonesian"
+      }
+    },
+    "zyanmd/pixel-thoughts": {
+      "description": "Catatan pikiran spontan memanjang dengan latar belakang animasi langit pixel adaptif tema.",
+      "source": {
+        "description": "Spontaneous thoughts that grow as you write, over an animated pixel sky in your theme's colors. In Indonesian"
+      }
+    }
+  },
+  "apps": {},
+  "faces": {}
+}
