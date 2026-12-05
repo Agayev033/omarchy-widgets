@@ -2,8 +2,7 @@ widget "fizzy" {
   // Your open Fizzy cards (fizzy.do, by 37signals), latest activity first.
   // Token: Fizzy > your profile > API > Personal access tokens (read + write, to close and add cards).
   // It's typed in on the phone and kept encrypted, never in this file.
-  meta { description: "Your open Fizzy cards by board and column: golden and stalled views, search, close with undo, quick add, and a demo to try it first"; version: "2.0"; license: "MIT"; category: "dev"; owl: 17 }
-  page: 1
+  meta { description: "Your open Fizzy cards by board and column: golden and stalled views, search, close with undo, quick add, and a demo to try it first"; version: "2.0.1"; license: "MIT"; category: "dev"; owl: 17 }
   size: 6x5
   minSize: 3x3
 
@@ -67,7 +66,7 @@ widget "fizzy" {
   // every board's chip can show its count. Fizzy hands cards out in pages (the
   // first ones short), so the next page is asked for while the last one had any.
   let byMe = mine && uid != null
-  source feed = http(acct == null ? null : "https://app.fizzy.do/${enc(acct)}/cards?indexed_by=${enc(index)}${byMe ? '&assignee_ids%5B%5D=' + enc(uid) : ''}&page=1", {Authorization: "Bearer ${token}", Accept: "application/json"}) every 2m json status
+  source feed = http(acct == null ? null : "https://app.fizzy.do/${enc(acct)}/cards?indexed_by=${enc(index)}${byMe ? '&assignee_ids%5B%5D=' + enc(uid) : ''}&page=1", {Authorization: "Bearer ${token}", Accept: "application/json"}) every 5m json status
   source p2 = http(acct == null || feed == null || !feed.ok || len(feed.out ?? []) == 0 ? null : "https://app.fizzy.do/${enc(acct)}/cards?indexed_by=${enc(index)}${byMe ? '&assignee_ids%5B%5D=' + enc(uid) : ''}&page=2", {Authorization: "Bearer ${token}", Accept: "application/json"}) json status
   source p3 = http(acct == null || p2 == null || !p2.ok || len(p2.out ?? []) == 0 ? null : "https://app.fizzy.do/${enc(acct)}/cards?indexed_by=${enc(index)}${byMe ? '&assignee_ids%5B%5D=' + enc(uid) : ''}&page=3", {Authorization: "Bearer ${token}", Accept: "application/json"}) json status
   source p4 = http(acct == null || p3 == null || !p3.ok || len(p3.out ?? []) == 0 ? null : "https://app.fizzy.do/${enc(acct)}/cards?indexed_by=${enc(index)}${byMe ? '&assignee_ids%5B%5D=' + enc(uid) : ''}&page=4", {Authorization: "Bearer ${token}", Accept: "application/json"}) json status
