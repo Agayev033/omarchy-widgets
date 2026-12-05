@@ -1560,6 +1560,14 @@
         "description": "A pixel otter floating on its back in a pond, holding its favourite stone. Pet, tickle, scritch and feed it, splash the water; it naps at night and shelters from the rain (weather from wttr.in)"
       }
     },
+    "merzeria/distro-news": {
+      "name": "noticias de distros",
+      "description": "Las últimas publicaciones de la portada de DistroWatch, cada una enlazada a su distribución. Tócalo para ver resúmenes y las últimas versiones",
+      "source": {
+        "name": "distro news",
+        "description": "The newest posts on DistroWatch's front page, each linked to the distribution it's about. Tap it for summaries and the latest releases"
+      }
+    },
     "mhmdaqrammarzuki/quran-verse": {
       "name": "versículo del corán",
       "description": "Un versículo del día del Corán, en árabe y en tu idioma",
@@ -1832,6 +1840,14 @@
         "description": "Spotify player with a compact home tile and a full-screen local favorites list."
       }
     },
+    "palvenok/app-folder": {
+      "name": "carpeta de apps",
+      "description": "Organiza las apps que elijas en una carpeta de la pantalla de inicio, personalizable y con búsqueda.",
+      "source": {
+        "name": "app folder",
+        "description": "Organize selected apps in a customizable, searchable home-screen folder."
+      }
+    },
     "paradagon768/super-lig": {
       "name": "süper lig",
       "description": "Tabla de la Trendyol Süper Lig, marcadores en vivo y calendario; toca para ver la tabla completa y los partidos de la semana.",
@@ -2038,6 +2054,14 @@
       "source": {
         "name": "storage",
         "description": "A treemap of your Linux folders and what fills them, phone storage free and used, and caches that are safe to clean, per item or all at once."
+      }
+    },
+    "rene007ry/neon-radio": {
+      "name": "radio neón",
+      "description": "Un reproductor de música con estilo de atardecer neón, como una emisora de los 80: carátula, datos de la pista, progreso y controles",
+      "source": {
+        "name": "neon radio",
+        "description": "A music player in a neon sunset style, like an 80s radio station: album art, track info, progress and playback controls"
       }
     },
     "reymarch995/cava-visualizer": {
@@ -2920,12 +2944,36 @@
         "description": "Your contact details as a QR code, to share on the fly. Tap for a full-screen code, or edit the details in place."
       }
     },
+    "tuchnyak/claude-rings": {
+      "name": "anillos de claude",
+      "description": "Los límites de uso de 5 horas y semanal de Claude Code como anillos de píxeles, con la hora de reinicio del de 5 horas. Usa la sesión de Claude Code en el Linux del teléfono",
+      "source": {
+        "name": "claude rings",
+        "description": "Claude Code's 5-hour and weekly usage limits as pixel rings, with the 5-hour reset time. Uses the Claude Code login on this phone's Linux"
+      }
+    },
+    "tuchnyak/disk-bars": {
+      "name": "barras de disco",
+      "description": "El almacenamiento del teléfono dividido entre Android y Linux, con el espacio libre, como barras o anillos de píxeles que se adaptan a la forma del mosaico",
+      "source": {
+        "name": "disk bars",
+        "description": "Phone storage split into Android and Linux, with what is free, as pixel-art bars or rings that fit the tile's shape"
+      }
+    },
     "tuchnyak/globe": {
       "name": "globo",
       "description": "Una Tierra de 8 bits con día y noche en vivo, luces de ciudades, nubes y estrellas. Eventos al azar: aurora, asteroides, ovni, cohete, ISS, una paloma de la paz y Ded Moroz en Año Nuevo.",
       "source": {
         "name": "globe",
         "description": "An 8-bit Earth with live day and night, city lights, clouds and stars. Random events: aurora, asteroids, UFO, rocket, ISS, a dove of peace, and Ded Moroz at New Year."
+      }
+    },
+    "tuchnyak/yerevan-air-quality": {
+      "name": "calidad del aire de ereván",
+      "description": "La calidad del aire de Ereván desde airquality.am como una luz de píxeles del color del AQI. Tócalo para ver PM2.5, PM10 y un distrito de la ciudad",
+      "source": {
+        "name": "yerevan air quality",
+        "description": "Yerevan's air quality from airquality.am as a pixel light in the AQI's color. Tap it for PM2.5, PM10 and a district of the city"
       }
     },
     "tusshar2000/ppt-maker": {
@@ -3264,6 +3312,14 @@
       "source": {
         "name": "Color Relay",
         "description": "A beach-themed solo card game. Find the one color or number match in ten hands, with a relaxed soundtrack or three timed challenges."
+      }
+    },
+    "dgtwt/orbit-pulse": {
+      "name": "Orbit Pulse",
+      "description": "Esquiva al ritmo de tu propia música. Pasa entre muros giratorios y recoge chispas para cargar tu escudo. La arena late con la música de las apps Linux de OmaLauncher.",
+      "source": {
+        "name": "Orbit Pulse",
+        "description": "Dodge to the beat of your own music. Slip through rotating walls and grab sparks to charge your shield. The arena pulses to music played in OmaLauncher Linux apps."
       }
     },
     "dgtwt/peg-pop-color-blindness-test": {
@@ -3794,6 +3850,14 @@
         "description": "A Readeck client for a server or an export: lists, labels, search, a reader with pictures, notes and bulk changes. Summary and tidy-up use Claude Code, which sends the text to Anthropic"
       }
     },
+    "tuchnyak/disk-usage": {
+      "name": "uso del disco",
+      "description": "Mira qué llena el almacenamiento: un mapa de árbol y una lista de carpetas, para Linux y para las carpetas del teléfono compartidas con él",
+      "source": {
+        "name": "disk usage",
+        "description": "See what fills the storage: a treemap and a list of folders, for Linux and for the phone folders shared with it"
+      }
+    },
     "vanyapoker/corsair": {
       "name": "corsario",
       "description": "Un survivors-like pirata: mejora tu barco, navega por cinco biomas, consigue cuatro reliquias y derrota al Rey del Mar.",
@@ -3946,6 +4010,14 @@
       "source": {
         "name": "arcade",
         "description": "An arcade on your home screen: your games on a 16-bit demo screen in the theme's colours, with copper bars, a sine scroller and a checkerboard floor."
+      }
+    },
+    "hermes-os/atelier": {
+      "name": "atelier",
+      "description": "Tu día de un vistazo en tarjetas de papel: tiempo, calendario, mensajes, alarmas. Seis páginas más: una IA con la que hablar, borradores de respuesta, viajes, música y ajustes rápidos.",
+      "source": {
+        "name": "atelier",
+        "description": "Your day at a glance on paper cards: weather, calendar, messages, alarms. Six more pages: an AI you talk to, reply drafts, trips, music and quick switches."
       }
     },
     "hermes-os/console": {

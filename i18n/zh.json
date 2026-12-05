@@ -1560,6 +1560,14 @@
         "description": "A pixel otter floating on its back in a pond, holding its favourite stone. Pet, tickle, scritch and feed it, splash the water; it naps at night and shelters from the rain (weather from wttr.in)"
       }
     },
+    "merzeria/distro-news": {
+      "name": "发行版新闻",
+      "description": "DistroWatch 首页的最新文章，每篇都链接到相关发行版。点按查看摘要和最新发布",
+      "source": {
+        "name": "distro news",
+        "description": "The newest posts on DistroWatch's front page, each linked to the distribution it's about. Tap it for summaries and the latest releases"
+      }
+    },
     "mhmdaqrammarzuki/quran-verse": {
       "name": "古兰经每日经文",
       "description": "每日一节古兰经经文，阿拉伯原文配你的语言译文",
@@ -1832,6 +1840,14 @@
         "description": "Spotify player with a compact home tile and a full-screen local favorites list."
       }
     },
+    "palvenok/app-folder": {
+      "name": "应用文件夹",
+      "description": "把选中的应用放进主屏幕上可自定义、可搜索的文件夹。",
+      "source": {
+        "name": "app folder",
+        "description": "Organize selected apps in a customizable, searchable home-screen folder."
+      }
+    },
     "paradagon768/super-lig": {
       "name": "süper lig",
       "description": "Trendyol Süper Lig 积分榜、实时比分和赛程；轻点查看完整积分榜和本周比赛。",
@@ -2038,6 +2054,14 @@
       "source": {
         "name": "storage",
         "description": "A treemap of your Linux folders and what fills them, phone storage free and used, and caches that are safe to clean, per item or all at once."
+      }
+    },
+    "rene007ry/neon-radio": {
+      "name": "霓虹电台",
+      "description": "霓虹日落风格的音乐播放器，像 80 年代电台：专辑封面、曲目信息、进度和播放控制",
+      "source": {
+        "name": "neon radio",
+        "description": "A music player in a neon sunset style, like an 80s radio station: album art, track info, progress and playback controls"
       }
     },
     "reymarch995/cava-visualizer": {
@@ -2920,12 +2944,36 @@
         "description": "Your contact details as a QR code, to share on the fly. Tap for a full-screen code, or edit the details in place."
       }
     },
+    "tuchnyak/claude-rings": {
+      "name": "claude 圆环",
+      "description": "以像素圆环显示 Claude Code 的 5 小时和每周用量限额，并显示 5 小时限额的重置时间。使用手机 Linux 中的 Claude Code 登录",
+      "source": {
+        "name": "claude rings",
+        "description": "Claude Code's 5-hour and weekly usage limits as pixel rings, with the 5-hour reset time. Uses the Claude Code login on this phone's Linux"
+      }
+    },
+    "tuchnyak/disk-bars": {
+      "name": "磁盘条",
+      "description": "手机存储按 Android 和 Linux 划分，并显示剩余空间，以适应磁贴形状的像素条或圆环呈现",
+      "source": {
+        "name": "disk bars",
+        "description": "Phone storage split into Android and Linux, with what is free, as pixel-art bars or rings that fit the tile's shape"
+      }
+    },
     "tuchnyak/globe": {
       "name": "地球",
       "description": "一个 8-bit 地球，带实时昼夜、城市灯光、云层和星空。随机事件：极光、小行星、UFO、火箭、国际空间站、和平鸽，以及新年时的严寒老人。",
       "source": {
         "name": "globe",
         "description": "An 8-bit Earth with live day and night, city lights, clouds and stars. Random events: aurora, asteroids, UFO, rocket, ISS, a dove of peace, and Ded Moroz at New Year."
+      }
+    },
+    "tuchnyak/yerevan-air-quality": {
+      "name": "埃里温空气质量",
+      "description": "来自 airquality.am 的埃里温空气质量，以 AQI 颜色的像素灯显示。点按查看 PM2.5、PM10 和城区",
+      "source": {
+        "name": "yerevan air quality",
+        "description": "Yerevan's air quality from airquality.am as a pixel light in the AQI's color. Tap it for PM2.5, PM10 and a district of the city"
       }
     },
     "tusshar2000/ppt-maker": {
@@ -3264,6 +3312,14 @@
       "source": {
         "name": "Color Relay",
         "description": "A beach-themed solo card game. Find the one color or number match in ten hands, with a relaxed soundtrack or three timed challenges."
+      }
+    },
+    "dgtwt/orbit-pulse": {
+      "name": "Orbit Pulse",
+      "description": "随着你自己的音乐节拍闪避。穿过旋转的墙壁，收集火花为护盾充能。竞技场随 OmaLauncher Linux 应用播放的音乐律动。",
+      "source": {
+        "name": "Orbit Pulse",
+        "description": "Dodge to the beat of your own music. Slip through rotating walls and grab sparks to charge your shield. The arena pulses to music played in OmaLauncher Linux apps."
       }
     },
     "dgtwt/peg-pop-color-blindness-test": {
@@ -3794,6 +3850,14 @@
         "description": "A Readeck client for a server or an export: lists, labels, search, a reader with pictures, notes and bulk changes. Summary and tidy-up use Claude Code, which sends the text to Anthropic"
       }
     },
+    "tuchnyak/disk-usage": {
+      "name": "磁盘用量",
+      "description": "查看是什么占满了存储：Linux 以及与其共享的手机文件夹的矩形树图和文件夹列表",
+      "source": {
+        "name": "disk usage",
+        "description": "See what fills the storage: a treemap and a list of folders, for Linux and for the phone folders shared with it"
+      }
+    },
     "vanyapoker/corsair": {
       "name": "corsair",
       "description": "海盗题材的类幸存者游戏：升级你的船，航行五个生态区，夺取四件圣物，击败海王。",
@@ -3946,6 +4010,14 @@
       "source": {
         "name": "arcade",
         "description": "An arcade on your home screen: your games on a 16-bit demo screen in the theme's colours, with copper bars, a sine scroller and a checkerboard floor."
+      }
+    },
+    "hermes-os/atelier": {
+      "name": "atelier",
+      "description": "用纸质卡片一览你的一天：天气、日历、消息、闹钟。另外六页：可对话的 AI、回复草稿、行程、音乐和快捷开关。",
+      "source": {
+        "name": "atelier",
+        "description": "Your day at a glance on paper cards: weather, calendar, messages, alarms. Six more pages: an AI you talk to, reply drafts, trips, music and quick switches."
       }
     },
     "hermes-os/console": {

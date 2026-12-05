@@ -1560,6 +1560,14 @@
         "description": "A pixel otter floating on its back in a pond, holding its favourite stone. Pet, tickle, scritch and feed it, splash the water; it naps at night and shelters from the rain (weather from wttr.in)"
       }
     },
+    "merzeria/distro-news": {
+      "name": "dağıtım haberleri",
+      "description": "DistroWatch ana sayfasındaki en yeni yazılar, her biri ilgili dağıtıma bağlantılı. Özetler ve son sürümler için dokunun",
+      "source": {
+        "name": "distro news",
+        "description": "The newest posts on DistroWatch's front page, each linked to the distribution it's about. Tap it for summaries and the latest releases"
+      }
+    },
     "mhmdaqrammarzuki/quran-verse": {
       "name": "kuran-ayeti",
       "description": "Kuran'dan günün ayeti, Arapça ve senin dilinde",
@@ -1832,6 +1840,14 @@
         "description": "Spotify player with a compact home tile and a full-screen local favorites list."
       }
     },
+    "palvenok/app-folder": {
+      "name": "uygulama klasörü",
+      "description": "Seçtiğiniz uygulamaları ana ekranda özelleştirilebilir, aranabilir bir klasörde toplayın.",
+      "source": {
+        "name": "app folder",
+        "description": "Organize selected apps in a customizable, searchable home-screen folder."
+      }
+    },
     "paradagon768/super-lig": {
       "name": "süper lig",
       "description": "Trendyol Süper Lig puan durumu, canlı skorlar ve fikstür; dokun, tam tabloyu ve haftanın maçlarını gör.",
@@ -2038,6 +2054,14 @@
       "source": {
         "name": "storage",
         "description": "A treemap of your Linux folders and what fills them, phone storage free and used, and caches that are safe to clean, per item or all at once."
+      }
+    },
+    "rene007ry/neon-radio": {
+      "name": "neon radyo",
+      "description": "80'lerin radyo istasyonu gibi neon gün batımı tarzında bir müzik çalar: albüm kapağı, parça bilgisi, ilerleme ve kontroller",
+      "source": {
+        "name": "neon radio",
+        "description": "A music player in a neon sunset style, like an 80s radio station: album art, track info, progress and playback controls"
       }
     },
     "reymarch995/cava-visualizer": {
@@ -2920,12 +2944,36 @@
         "description": "Your contact details as a QR code, to share on the fly. Tap for a full-screen code, or edit the details in place."
       }
     },
+    "tuchnyak/claude-rings": {
+      "name": "claude halkaları",
+      "description": "Claude Code'un 5 saatlik ve haftalık kullanım sınırları piksel halkalar olarak, 5 saatlik sınırın sıfırlanma saatiyle. Telefonun Linux'undaki Claude Code girişini kullanır",
+      "source": {
+        "name": "claude rings",
+        "description": "Claude Code's 5-hour and weekly usage limits as pixel rings, with the 5-hour reset time. Uses the Claude Code login on this phone's Linux"
+      }
+    },
+    "tuchnyak/disk-bars": {
+      "name": "disk çubukları",
+      "description": "Telefon depolaması Android ve Linux olarak ayrılmış, boş alanla birlikte, kutucuğun şekline uyan piksel çubuklar veya halkalar halinde",
+      "source": {
+        "name": "disk bars",
+        "description": "Phone storage split into Android and Linux, with what is free, as pixel-art bars or rings that fit the tile's shape"
+      }
+    },
     "tuchnyak/globe": {
       "name": "küre",
       "description": "Canlı gece ve gündüz, şehir ışıkları, bulutlar ve yıldızlarla 8-bit bir Dünya. Rastgele olaylar: kutup ışıkları, asteroitler, UFO, roket, ISS, bir barış güvercini ve yılbaşında Ded Moroz.",
       "source": {
         "name": "globe",
         "description": "An 8-bit Earth with live day and night, city lights, clouds and stars. Random events: aurora, asteroids, UFO, rocket, ISS, a dove of peace, and Ded Moroz at New Year."
+      }
+    },
+    "tuchnyak/yerevan-air-quality": {
+      "name": "erivan hava kalitesi",
+      "description": "Erivan'ın hava kalitesi airquality.am'den, AQI renginde bir piksel ışık olarak. PM2.5, PM10 ve bir semt için dokunun",
+      "source": {
+        "name": "yerevan air quality",
+        "description": "Yerevan's air quality from airquality.am as a pixel light in the AQI's color. Tap it for PM2.5, PM10 and a district of the city"
       }
     },
     "tusshar2000/ppt-maker": {
@@ -3264,6 +3312,14 @@
       "source": {
         "name": "Color Relay",
         "description": "A beach-themed solo card game. Find the one color or number match in ten hands, with a relaxed soundtrack or three timed challenges."
+      }
+    },
+    "dgtwt/orbit-pulse": {
+      "name": "Orbit Pulse",
+      "description": "Kendi müziğinin ritmine göre kaç. Dönen duvarların arasından geç ve kalkanını doldurmak için kıvılcımları topla. Arena, OmaLauncher Linux uygulamalarında çalan müzikle atar.",
+      "source": {
+        "name": "Orbit Pulse",
+        "description": "Dodge to the beat of your own music. Slip through rotating walls and grab sparks to charge your shield. The arena pulses to music played in OmaLauncher Linux apps."
       }
     },
     "dgtwt/peg-pop-color-blindness-test": {
@@ -3794,6 +3850,14 @@
         "description": "A Readeck client for a server or an export: lists, labels, search, a reader with pictures, notes and bulk changes. Summary and tidy-up use Claude Code, which sends the text to Anthropic"
       }
     },
+    "tuchnyak/disk-usage": {
+      "name": "disk kullanımı",
+      "description": "Depolamayı neyin doldurduğunu görün: Linux ve onunla paylaşılan telefon klasörleri için bir ağaç haritası ve klasör listesi",
+      "source": {
+        "name": "disk usage",
+        "description": "See what fills the storage: a treemap and a list of folders, for Linux and for the phone folders shared with it"
+      }
+    },
     "vanyapoker/corsair": {
       "name": "corsair",
       "description": "Korsan temalı bir survivors-like: gemini geliştir, beş biyomda yelken aç, dört kalıntıyı ele geçir ve Deniz Kralı'nı öldür.",
@@ -3946,6 +4010,14 @@
       "source": {
         "name": "arcade",
         "description": "An arcade on your home screen: your games on a 16-bit demo screen in the theme's colours, with copper bars, a sine scroller and a checkerboard floor."
+      }
+    },
+    "hermes-os/atelier": {
+      "name": "atelier",
+      "description": "Gününüz kâğıt kartlarda: hava durumu, takvim, mesajlar, alarmlar. Altı sayfa daha: konuşabileceğiniz bir yapay zekâ, yanıt taslakları, yolculuklar, müzik ve hızlı anahtarlar.",
+      "source": {
+        "name": "atelier",
+        "description": "Your day at a glance on paper cards: weather, calendar, messages, alarms. Six more pages: an AI you talk to, reply drafts, trips, music and quick switches."
       }
     },
     "hermes-os/console": {
