@@ -1,8 +1,9 @@
-widget "gta radio" {
+widget "neon radio" {
   size: 6x3
   minSize: 4x3
-  meta { description: "A music player widget in a GTA 6 inspired neon sunset style: album art, track info, progress and playback controls"; version: "1.0"; license: "MIT"; category: "media"; owl: 23 }
-  fps: modes.saver ? 15 : 30
+  meta { description: "A music player in a neon sunset style, like an 80s radio station: album art, track info, progress and playback controls"; version: "1.0.1"; license: "MIT"; category: "media"; owl: 23 }
+  // the level bars and progress move only while something plays
+  fps: has && m.playing == true ? (modes.saver ? 10 : 20) : 1
 
   source modes = android.modes
   source m = android.media
@@ -11,7 +12,7 @@ widget "gta radio" {
   let allowed = m == null || m.available != false
   let dur = num(m.duration, 0)
   let pos = dur > 0 ? clamp(num(m.position, 0), 0, dur) : num(m.position, 0)
-  let narrow = cols != null && cols < 5
+  let narrow = (tileWidth ?? 400) < 300
   let art = clamp((tileHeight ?? 180) - 28, 56, 150)
 
   let pink = "#ff2fa3"
@@ -21,19 +22,9 @@ widget "gta radio" {
   let ink = "#140a1f"
   let cream = "#fff6fb"
 
-  // Tapping opens Poweramp, or its player screen while it plays. Without
-  // notification access, media("open") shows the setting that grants it.
-  onTap: {
-    if !allowed {
-      media("open")
-    } else {
-      if has && m.package == "com.maxmpz.audioplayer" {
-        media("open")
-      } else {
-        androidApp("com.maxmpz.audioplayer")
-      }
-    }
-  }
+  // Tapping opens the player that's playing. Without notification access,
+  // media("open") shows the setting that grants it.
+  onTap: media("open")
 
   component Badge(text, tint) {
     Box {
@@ -139,7 +130,7 @@ widget "gta radio" {
       Row {
         align: center
         gap: 8
-        Badge { text: "vice city"; tint: peach }
+        Badge { text: "sunset"; tint: peach }
         if !narrow {
           Badge { text: "fm"; tint: aqua }
         }
