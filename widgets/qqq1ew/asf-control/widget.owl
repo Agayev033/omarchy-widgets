@@ -1,5 +1,5 @@
 widget "ASF Control" {
-  meta { owl: 24; description: "Unofficial ArchiSteamFarm controller: bots, farming, Steam Guard codes, games, items and the web interface"; version: "0.2"; license: "MIT"; category: "productivity" }
+  meta { owl: 24; description: "Unofficial ArchiSteamFarm controller: bots, farming, Steam Guard codes, games, items and the web interface"; version: "0.2.1"; license: "MIT"; category: "productivity" }
   size: 4x3
   minSize: 3x2
   padding: 0
@@ -2369,7 +2369,7 @@ widget "ASF Control" {
   // this widget's copy changes (the tag file). Every command is one short
   // process that prints JSON; ASF itself keeps running on its own.
   source helper = cmd("""
-if [ "$(cat ~/.cache/asf-control/tag 2>/dev/null)" = "fcfde4d5ae73b665" ] && [ -x ~/.cache/asf-control/asfmini ]; then echo '{"ok": true}'; exit 0; fi
+if [ "$(cat ~/.cache/asf-control/tag 2>/dev/null)" = "fcfde4d5ae73b666" ] && [ -x ~/.cache/asf-control/asfmini ]; then echo '{"ok": true}'; exit 0; fi
 mkdir -p ~/.cache/asf-control
 rm -f ~/.cache/asf-control/asfmini.part
 cat > ~/.cache/asf-control/asfmini.new <<'ASFMINI_PART'
@@ -2382,7 +2382,7 @@ this helper and keeps running while the Linux session lives.
 
 Commands (all print one JSON object):
   status                         ASF state and every bot, in one call
-  install                        download ASF (sha512 checked) into the data dir
+  install                        download ASF (sha256 checked) into the data dir
   start | stop | restart         run, stop or restart ASF
   update                         ask ASF to update itself
   ensure                         start ASF if it is installed, not running and auto-start is on
@@ -2390,7 +2390,7 @@ Commands (all print one JSON object):
   pickimport <bot>               pick a .maFile on the phone and import it; every copy is deleted
   import2fa <bot> <file>         import a .maFile as the bot's mobile authenticator
   pick                           let the user pick a file on the phone
-  autostart on|off               start ASF whenever the widget loads (default on)
+  autostart on|off               start ASF whenever the widget loads (default off)
   password set <value>           change the IPC password
   cmd <command...>               one ASF command, for example: pause main
   detail <bot>                   level, farming queue, blacklist and inventory
@@ -2555,8 +2555,10 @@ def install():
     if not asset:
         fail("no build for " + variant)
     digest = (asset.get("digest") or "").removeprefix("sha256:") if (asset.get("digest") or "").startswith("sha256:") else ""
+    if not digest:
+        fail("the release has no checksum to check the download against")
     blob = http_get(asset["browser_download_url"], timeout=300)
-    if digest and hashlib.sha256(blob).hexdigest() != digest:
+    if hashlib.sha256(blob).hexdigest() != digest:
         fail("checksum mismatch")
     DATA.mkdir(mode=0o700, parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(dir=DATA))
@@ -2622,7 +2624,7 @@ def ensure():
     state = read_state()
     if not app_dir():
         out({"ok": True, "action": "not installed"})
-    if state.get("autostart", True) is False:
+    if state.get("autostart", False) is not True:
         out({"ok": True, "action": "auto-start is off"})
     if running():
         out({"ok": True, "action": "already running"})
@@ -2733,7 +2735,7 @@ def status():
     state = read_state()
     base = {"installed": True, "password_set": bool(state.get("ipc_password")), "webkey_set": bool(state.get("web_api_key")),
             "password_asked": "ipc_password" in state, "version": version_on_disk(),
-            "autostart": state.get("autostart", True)}
+            "autostart": state.get("autostart", False)}
     code, asf = request("GET", "/Api/ASF", timeout=5)
     if code == 0:
         out({"ok": True, "running": False, "starting": process_alive(), **base, "bots": []})
@@ -3485,7 +3487,7 @@ if __name__ == "__main__":
 ASFMINI_PART
 chmod +x ~/.cache/asf-control/asfmini.new
 mv ~/.cache/asf-control/asfmini.new ~/.cache/asf-control/asfmini
-printf '%s' 'fcfde4d5ae73b665' > ~/.cache/asf-control/tag
+printf '%s' 'fcfde4d5ae73b666' > ~/.cache/asf-control/tag
 echo '{"ok": true}'
   """) every 1h json timeout 60s
   let helperReady = helper != null && helper.ok == true
@@ -3535,14 +3537,14 @@ echo '{"ok": true}'
   let tileUsed = headH + len(guardBots) * cardH + (len(guardBots) > 0 ? sepGap : 0) - 4
   let tileFree = max(0, floor(((tileHeight ?? 0) - tileUsed) / rowH))
   let tileRoom = min(len(others), tileFree)
-  let autoOn = info == null || info.autostart != false
+  let autoOn = info != null && info.autostart == true
   let money = head == null ? "" : head.money ?? fixed(head.balance / 100, 2)
 
   source det = cmd(helperReady && fb != null && tab == "farm" ? "~/.cache/asf-control/asfmini detail ${sh(fb.name)}" : "true") every 30s json timeout 60s
   source hist = cmd(helperReady && tab == "games" && kb != null ? "~/.cache/asf-control/asfmini keyshistory ${sh(kb.name)}" : "true") every 20s json timeout 15s
   source logs = cmd(helperReady && tab == "more" && showLog ? "~/.cache/asf-control/asfmini log 8" : "true") every 15s json timeout 15s
   source web = cmd(helperReady && installed && up && !locked && info != null && info.webkey_set == true && len(webFields) > 0 ? "~/.cache/asf-control/asfmini webapi" : "true") every 15m json timeout 90s
-  source conf = cmd(helperReady && installed && up && !locked ? "~/.cache/asf-control/asfmini confs" : "true") every 30s json timeout 60s
+  source conf = cmd(helperReady && installed && up && !locked ? "~/.cache/asf-control/asfmini confs" : "true") every 5m json timeout 60s
 
   component Logo(size = 38) {
     Box {
