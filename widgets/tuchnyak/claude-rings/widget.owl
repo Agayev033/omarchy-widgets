@@ -4,7 +4,7 @@ widget "claude rings" {
   padding: 0
   background: transparent              // the background and frost are on the Box below
 
-  meta { owl: 21; description: "Claude Code's 5-hour and weekly usage limits as pixel rings, with the 5-hour reset time. Uses the Claude Code login on this phone's Linux"; version: "1.0"; license: "MIT"; category: "dev" }
+  meta { owl: 21; description: "Claude Code's 5-hour and weekly usage limits as pixel rings, with the 5-hour reset time. Uses the Claude Code login on this phone's Linux"; version: "1.0.1"; license: "MIT"; category: "dev" }
   fps: wave >= 0 ? 30 : 1   // frames are only needed during the wave
 
   requires { pacman: ["jq", "curl"] }
@@ -13,10 +13,12 @@ widget "claude rings" {
   // with the OAuth token Claude Code keeps in ~/.claude/.credentials.json.
   source usage = cmd("""
     # when the API fails (a 429, say), show the last data it gave
-    cache=~/.cache/claude-limits.json
-    t=$(jq -r '.claudeAiOauth.accessToken // empty' ~/.claude/.credentials.json)
-    out=$(curl -sf -m 20 https://api.anthropic.com/api/oauth/usage \
-      -H "Authorization: Bearer $t" -H "anthropic-beta: oauth-2025-04-20" |
+    cache=~/.cache/claude-rings.json
+    t=$(jq -r '.claudeAiOauth.accessToken // empty' ~/.claude/.credentials.json 2>/dev/null)
+    # the token goes to curl on stdin, not on its command line, where other processes could read it
+    [ -n "$t" ] || { echo '{"login": false}'; exit 0; }
+    out=$(printf 'Authorization: Bearer %s\n' "$t" | curl -sf -m 20 https://api.anthropic.com/api/oauth/usage \
+      -H @- -H "anthropic-beta: oauth-2025-04-20" |
       jq -c '{h5: .five_hour.utilization, w: .seven_day.utilization,
               r5: (.five_hour.resets_at // null | if . then sub("\\.[0-9]+"; "") | sub("\\+00:00$"; "Z") | fromdate else null end)}')
     if [ -n "$out" ]; then mkdir -p ~/.cache && echo "$out" > "$cache"; echo "$out"; else cat "$cache" 2>/dev/null; fi
@@ -90,7 +92,7 @@ widget "claude rings" {
       text(label, c, c - fs * 0.45, size: fs, align: center, color: foreground, font: pixelFont)
       // when the 5-hour limit resets
       let ts = max(6, floor(fs * 0.6))
-      text(timer, c, c + fs * 0.75, size: ts, align: center, color: claude, font: pixelFont)
+      text(usage.login == false ? "SIGN IN" : timer, c, c + fs * 0.75, size: ts, align: center, color: claude, font: pixelFont)
       // the rings' labels on their tracks, just left of 12 o'clock, where the fill starts
       let ls = max(5, floor(3 * p))
       let lsh = max(1, round(ls / 8))
