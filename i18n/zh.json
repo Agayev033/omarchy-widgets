@@ -3810,6 +3810,14 @@
         "description": "A collectible card game in pixel art: summon minions, cast spells, beat eight foes on the ladder, open packs and build your deck; single player and offline"
       }
     },
+    "simonschubert/sandfall": {
+      "name": "sandfall",
+      "description": "落沙解谜：画出坡道，把彩色沙子倒进需要它的罐子，让沙子穿过彩色玻璃来改变颜色",
+      "source": {
+        "name": "sandfall",
+        "description": "A falling-sand puzzle: draw ramps to pour coloured sand into the jars that want it, and run it through tinted glass to change its colour"
+      }
+    },
     "simonschubert/sky-raid": {
       "name": "sky raid",
       "description": "像素风飞机射击游戏：飞越岛屿、丛林、沙漠、冰原和火山，击落战斗机、轰炸机、坦克和步兵，拾取强化道具，击败五个关卡各自的首领",

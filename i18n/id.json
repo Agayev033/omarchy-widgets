@@ -3810,6 +3810,14 @@
         "description": "A collectible card game in pixel art: summon minions, cast spells, beat eight foes on the ladder, open packs and build your deck; single player and offline"
       }
     },
+    "simonschubert/sandfall": {
+      "name": "sandfall",
+      "description": "Teka-teki pasir jatuh: gambar jalur miring untuk menuang pasir berwarna ke toples yang membutuhkannya, dan alirkan lewat kaca berwarna untuk mengubah warnanya",
+      "source": {
+        "name": "sandfall",
+        "description": "A falling-sand puzzle: draw ramps to pour coloured sand into the jars that want it, and run it through tinted glass to change its colour"
+      }
+    },
     "simonschubert/sky-raid": {
       "name": "sky raid",
       "description": "Penembak pesawat pixel-art: terbang di atas pulau, hutan, gurun, es, dan gunung api, tembak jatuh jet tempur, pengebom, tank, dan pasukan, ambil power-up, dan kalahkan bos di lima babak",

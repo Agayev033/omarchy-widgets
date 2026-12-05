@@ -3810,6 +3810,14 @@
         "description": "A collectible card game in pixel art: summon minions, cast spells, beat eight foes on the ladder, open packs and build your deck; single player and offline"
       }
     },
+    "simonschubert/sandfall": {
+      "name": "sandfall",
+      "description": "Головоломка с падающим песком: рисуй горки, чтобы направить цветной песок в нужные банки, и пропускай его через цветное стекло, чтобы сменить цвет",
+      "source": {
+        "name": "sandfall",
+        "description": "A falling-sand puzzle: draw ramps to pour coloured sand into the jars that want it, and run it through tinted glass to change its colour"
+      }
+    },
     "simonschubert/sky-raid": {
       "name": "sky raid",
       "description": "Пиксельный самолётный шутер: летите над островами, джунглями, пустыней, льдами и вулканами, уничтожайте истребители, бомбардировщики, танки и пехоту, берите бонусы и побеждайте боссов пяти уровней",
