@@ -2,9 +2,7 @@
 // Tap opens the folder full screen as a grid of apps; EDIT there renames it and adds or removes apps.
 // 1x1 shows just the folder with 4 icons; bigger tiles show up to 9 and the name.
 widget "folder" {
-  meta { owl: 13; description: "An 8-bit app folder: a pixel folder with its apps' icons; tap opens a grid to launch, rename, sort and edit them; [+] adds another folder"; version: "1.0"; license: "MIT"; category: "productivity" }
-  page: 1
-  order: 70
+  meta { owl: 13; description: "An 8-bit app folder: a pixel folder with its apps' icons; tap opens a grid to launch, rename, sort and edit them; [+] adds another folder"; version: "1.0.1"; license: "MIT"; category: "productivity" }
   size: 2x2
   minSize: 1x1
   padding: 0
@@ -602,7 +600,8 @@ widget "folder" {
       let fw = floor(min(areaW - 2 * p, (areaH - 2 * p) * 1.25) / p) * p
       let fh = floor(min(areaH - 2 * p, fw / 1.15) / p) * p
       let fx = floor((areaW - fw) / 2 / p) * p
-      let fy = floor((areaH - fh) / 2 / p) * p
+      // the folder and its name as one block, centered, so a tall tile has no gap between them
+      let fy = floor((areaH - fh - (labelH > 0 ? p : 0)) / 2 / p) * p
       let tabH = tiny ? 2 : 3
       let frontY = fy + (tiny ? 4 : 7) * p
       let tabW = round(fw * 0.42 / p) * p
@@ -666,7 +665,7 @@ widget "folder" {
       // the name: under the folder, or beside it on a wide tile
       if !tiny {
         let lx = wide ? areaW + (width - areaW) / 2 : width / 2
-        let ly = wide ? height / 2 : height - labelH / 2
+        let ly = wide ? height / 2 : fy + fh + p + labelH / 2
         let sh = max(1, round(fs / 8))
         // with the emblem before it, the name moves right by half the emblem and its gap
         let bq = fs * 1.2 / 12
