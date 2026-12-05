@@ -25,10 +25,10 @@ as plain text (`let aiCode`) and write it to that file unless the file is that t
 then runs `bash ~/.local/share/atelier/ai ...`. Read it there before you install.
 
 - It answers with **Claude Code** (`claude -p`, with no tools but web search for a spoken question, and none
-  at all for drafts and the day's suggestions), which has to be installed in Linux and signed in. Without it
+  at all for a brief, a question asked with notifications waiting, drafts and the day's suggestions), which has to be installed in Linux and signed in. Without it
   the pages say so and everything else carries on.
 - What it sends to Claude, through your own Claude Code: what you said; for a brief, the titles of the
-  notifications waiting (up to eight); for a draft, the message being answered; your calendar's next three
+  notifications waiting and up to 160 characters of their text (up to eight); for a draft, the message being answered; your calendar's next three
   days, the weather and the phone's rough location. Nothing else leaves the phone, and nothing is stored
   outside `~/.local/share/atelier`.
 - It needs jq, curl and python, and speaks with RHVoice through PulseAudio. Those packages are in

@@ -3,7 +3,7 @@
 // Brief me, which asks the AI to talk you through it and turns home to the AI page for the answer.
 // Swipe up on the cards for more.
 face "atelier" {
-  meta { owl: 23; description: "Your day at a glance on paper cards: weather, calendar, messages, alarms. Six more pages: an AI you talk to, reply drafts, trips, music and quick switches."; version: "3.0"; license: "MIT"; category: "home" }
+  meta { owl: 23; description: "Your day at a glance on paper cards: weather, calendar, messages, alarms. Six more pages: an AI you talk to, reply drafts, trips, music and quick switches."; version: "3.0.1"; license: "MIT"; category: "home" }
   edge: true
   statusBar: false
   padding: 0
@@ -597,16 +597,20 @@ TXT
 ASK_SCHEMA='{"type":"object","additionalProperties":false,"required":["say","detail"],"properties":{"say":{"type":"string","maxLength":40},"detail":{"type":"string","maxLength":900}}}'
 
 ask_work() {
-  local id="$1" q notes hist prompt so
+  local id="$1" q notes hist prompt so tools
   q="$(cat "$T/q.$id")"; notes="$(cat "$T/n.$id" 2>/dev/null || echo '[]')"
   hist="$(jq -r --argjson now "$(date +%s)" 'if (length > 0 and ($now - .[-1].at) < 1800) then .[-6:][] | "User: \(.q)\nAI: \(.say) \(.detail)" else empty end' "$D/history.json" 2>/dev/null)"
   prompt="$(context)"
+  # web search only for a plain question: notification text is written by others, so with it in the prompt
+  # there are no tools at all
+  tools=WebSearch
   if [ "$notes" != "[]" ] && [ -n "$notes" ]; then
+    tools=""
     prompt+=$'\n'"Notifications on the phone, newest first:"$'\n'"$(jq -r '.[] | "- \(.app): \(.title)\(if (.text // "") != "" then " — " + .text else "" end)"' <<<"$notes" 2>/dev/null)"
   fi
   [ -n "$hist" ] && prompt+=$'\n\n'"Earlier in this conversation:"$'\n'"$hist"
   prompt+=$'\n\n'"User said: $q"
-  if so="$(claude_json "$ASK_SYS" "$ASK_SCHEMA" "WebSearch WebFetch" "$prompt")" && jq -e '.say' <<<"$so" >/dev/null 2>&1; then
+  if so="$(claude_json "$ASK_SYS" "$ASK_SCHEMA" "$tools" "$prompt")" && jq -e '.say' <<<"$so" >/dev/null 2>&1; then
     put "$D/ask.json" "$(jq -c --arg id "$id" --arg q "$q" '{id: $id, status: "done", q: $q, at: (now | floor), say, detail}' <<<"$so")"
     local turn; turn="$(jq -c --arg q "$q" '{q: $q, say, detail, at: (now | floor)}' <<<"$so")"
     if jq -e 'type == "array"' "$D/history.json" >/dev/null 2>&1; then
@@ -726,7 +730,7 @@ case "${1:-}" in
   *) sed -n '2,20p' "$0"; exit 2 ;;
 esac
 """
-  source aiSetup = cmd("d=~/.local/share/atelier; [ \"$(cat $d/ai 2>/dev/null | sha256sum | cut -c1-16)\" = d18e8bfda24eeebb ] || { mkdir -p $d && printf '%s\n' ${sh(aiCode)} > $d/.ai.new && mv -f $d/.ai.new $d/ai; }") every 6h optional
+  source aiSetup = cmd("d=~/.local/share/atelier; [ \"$(cat $d/ai 2>/dev/null | sha256sum | cut -c1-16)\" = 80cbd4fbd9f91dcd ] || { mkdir -p $d && printf '%s\n' ${sh(aiCode)} > $d/.ai.new && mv -f $d/.ai.new $d/ai; }") every 6h optional
   let me = "today"
   // ---- Atelier's look: paper, clay and ink. One block for all seven pages (build.py puts it in each, where
   // the page names the look), so change it here and run build.py. A page says which it is before this block:
