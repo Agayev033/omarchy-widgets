@@ -1,14 +1,14 @@
-widget "дела" {
+widget "to-do list" {
   size: 3x4
   minSize: 2x3
   padding: 10
 
   meta {
     owl: 18
-    version: "1.0"
+    version: "1.0.1"
     license: "MIT"
     category: "productivity"
-    description: "Список дел: вводите задачи прямо на плитке, отмечайте выполненное и убирайте лишнее."
+    description: "A to-do list: type tasks straight on the tile, check off what's done and remove the rest"
   }
 
   // Список живёт в лаунчере и переживает перезапуск: [{id, text, done}]
