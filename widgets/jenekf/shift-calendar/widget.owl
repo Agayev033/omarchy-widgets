@@ -1,14 +1,14 @@
-widget "график работы" {
+widget "shift calendar" {
   size: 6x4
   minSize: 4x3
   padding: 10
 
   meta {
     owl: 18
-    version: "1.0"
+    version: "1.0.1"
     license: "MIT"
     category: "productivity"
-    description: "Календарь на весь месяц с повторяющимися рабочими сменами: настройте цикл, отметьте рабочие дни и время смены."
+    description: "A month calendar of repeating work shifts: set the cycle, mark the working days and the shift's hours"
   }
 
   source now = clock every 1m
@@ -38,7 +38,8 @@ widget "график работы" {
   let monthStart = parseTime(pad(mYear, 4, "0") + "-" + pad(mMonth, 2, "0") + "-01")
   let nextStart = parseTime(pad(floor((tm + 1) / 12), 4, "0") + "-" + pad((tm + 1) % 12 + 1, 2, "0") + "-01")
   let daysInMonth = round((nextStart - monthStart) / 86400)
-  let lead = int(fmtTime(monthStart, "e")) - 1
+  // Monday-first weekday, whatever the phone's language (in English the week starts on Sunday)
+  let lead = int(fmtTime(monthStart, "e", null, "ru")) - 1
   let weekRows = ceil((lead + daysInMonth) / 7)
   let monthLabel = capitalize(fmtTime(monthStart, "LLLL yyyy"))
   let monthPrefix = fmtTime(monthStart, "yyyy-MM") + "-"
@@ -240,7 +241,7 @@ widget "график работы" {
           align: center
           Text { text: "Начало цикла"; weight: 1; maxLines: 1 }
           Button { text: "сегодня"; onTap: anchor = todayKey }
-          Button { text: "Пн"; onTap: if todayKey != null { anchor = fmtTime(parseTime(todayKey) - (int(fmtTime(now, "e")) - 1) * 86400, "yyyy-MM-dd") } }
+          Button { text: "Пн"; onTap: if todayKey != null { anchor = fmtTime(parseTime(todayKey) - (int(fmtTime(now, "e", null, "ru")) - 1) * 86400, "yyyy-MM-dd") } }
         }
 
         Input {
