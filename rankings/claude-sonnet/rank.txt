@@ -24,7 +24,7 @@ rene007ry/neon-radio  # 1961
 simonschubert/sun-and-moon  # 1954
 travonted/apod  # 1952
 simonschubert/crypto  # 1946
-rystedtcreative/ipod  # 1941
+rystedtcreative/click-wheel  # 1941
 paulnero/vscode-pets  # 1941
 rystedtcreative/astrometrics  # 1934
 simonschubert/premier-league  # 1926

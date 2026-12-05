@@ -2152,7 +2152,7 @@
         "description": "LCARS moon phase and a heliocentric orrery of the solar system, computed from the clock."
       }
     },
-    "rystedtcreative/ipod": {
+    "rystedtcreative/click-wheel": {
       "name": "ipod",
       "description": "Что играет — в виде iPod: обложка на экране, колесо прокрутки переключает, запускает и ставит на паузу, а вращением меняет громкость. Корпус берёт цвет из обложки",
       "source": {

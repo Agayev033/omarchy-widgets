@@ -1,11 +1,11 @@
-widget "ipod" {
+widget "click wheel" {
   page: 1
   order: 1
   size: 3x5
   minSize: 3x4
   padding: 0
   requires { pacman: [] }
-  meta { description: "What's playing, as an iPod: click wheel for playback and volume, MENU for music apps, listening history, controls, speakers, and settings, plus a toggleable anodized dynamic shell."; version: "1.2"; license: "MIT"; category: "media"; owl: 23 }
+  meta { description: "What's playing, on a pocket player: a click wheel for playback and volume, MENU for music apps, listening history, controls, speakers and settings, and a shell that takes the album art's color"; version: "1.2.1"; license: "MIT"; category: "media"; owl: 23 }
 
   // {available, playing, title, artist, album, app, package, position, duration, art, canSeek, actions}
   source m = android.media
@@ -139,7 +139,7 @@ widget "ipod" {
   ])
   let rawItems = view == "menu" ? mainItems : view == "apps" ? appItems : view == "recent" ? recentItems : view == "controls" ? ctlItems : view == "settings" ? settingItems : []
   let items = len(rawItems) > 0 ? rawItems : [{label: view == "apps" ? "No music apps found" : view == "recent" ? "Nothing played yet" : "Nothing playing", kind: "none"}]
-  let viewTitle = view == "menu" ? "iPod" : view == "apps" ? "Music Apps" : view == "recent" ? "Recently Played" : view == "controls" ? "Controls" : view == "settings" ? "Settings" : "Now Playing"
+  let viewTitle = view == "menu" ? "Menu" : view == "apps" ? "Music Apps" : view == "recent" ? "Recently Played" : view == "controls" ? "Controls" : view == "settings" ? "Settings" : "Now Playing"
 
   // Rows in sight on the screen, below the title bar.
   let rowH = 21
