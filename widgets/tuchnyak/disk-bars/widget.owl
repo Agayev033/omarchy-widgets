@@ -4,13 +4,16 @@ widget "disk bars" {
   padding: 0
   background: transparent              // the background and frost are on the Box below
 
-  meta { owl: 21; description: "Phone storage split into Android and Linux, with what is free, as pixel-art bars or rings that fit the tile's shape"; version: "1.0"; license: "MIT"; category: "system" }
+  requires { pacman: ["util-linux"] }
+
+  meta { owl: 21; description: "Phone storage split into Android and Linux, with what is free, as pixel-art bars or rings that fit the tile's shape"; version: "1.0.1"; license: "MIT"; category: "system" }
 
   // The phone's storage in two parts: Android (everything but Linux) and Linux.
   // A wide tile shows horizontal bars, a tall one vertical bars,
   // a nearly square one two nested rings. A tap opens the disk usage app, if it's installed.
   source sys = android.system every 5m
-  source lx = cmd("du -xsB1 / 2>/dev/null | cut -f1") every 30m timeout 60s optional
+  // a full du reads every file of Linux, so it runs at idle priority, every 2 hours
+  source lx = cmd("nice -n19 ionice -c3 du -xsB1 / 2>/dev/null | cut -f1") every 2h timeout 120s optional
   source drawer = android.drawer
 
   let pixelFont = "https://raw.githubusercontent.com/google/fonts/main/ofl/pressstart2p/PressStart2P-Regular.ttf"
