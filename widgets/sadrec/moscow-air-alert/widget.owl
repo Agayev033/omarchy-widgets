@@ -1,11 +1,11 @@
-widget "Воздушная тревога · Москва" {
+widget "moscow air alert" {
   size: 6x3
   minSize: 4x2
 
   meta {
     owl: 12
-    description: "Воздушная тревога в Москве: статус, вид опасности, время начала и последняя тревога, по открытым данным errata.page"
-    version: "1.0"
+    description: "Air raid alerts for the city of Moscow: the current status, the kind of threat, when it began and the last alert, from errata.page's open data"
+    version: "1.0.1"
     license: "MIT"
     category: "news"
   }
