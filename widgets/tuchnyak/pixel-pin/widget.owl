@@ -1,15 +1,13 @@
-// Yandex Maps: 8-bit launcher button.
-// 1×1 — the red brand pin; bigger — the pin on a pixel night map
-// (blocks, parks, a river, a yellow avenue), and where there's room a «YANDEX MAPS» plate.
+// pixel pin: an 8-bit launcher button for Yandex Maps.
+// 1×1 — a red map pin; bigger — the pin on a pixel night map
+// (blocks, parks, a river, a yellow avenue), and where there's room a «MAPS» plate.
 // Tap opens the app (or its Play page when it isn't installed).
-widget "yandex maps" {
-  page: 1
-  order: 60
+widget "pixel pin" {
   size: 1x1
   minSize: 1x1
   padding: 0
   background: transparent
-  meta { owl: 11; description: "An 8-bit launcher for Yandex Maps: the red pin at 1x1, the pin on a pixel night map when bigger"; version: "1.0"; license: "MIT"; category: "world" }
+  meta { owl: 11; description: "An 8-bit map pin that opens Yandex Maps: the red pin at 1x1, the pin on a pixel night map when bigger"; version: "1.0.1"; license: "MIT"; category: "world" }
 
   source apps = android.apps
   let pkg = "ru.yandex.yandexmaps"
@@ -137,17 +135,14 @@ widget "yandex maps" {
             let fs = max(6, floor(min(p * 2.6, height * 0.15, (avail - 6 * p) / 5)))
             let lw = min(avail - 2 * p, fs * 4.5 + 6 * p)
             let lx = tipX + 9 * p + round((avail - 2 * p - lw) / 2 / p) * p
-            let lh = fs * 3.6
+            let lh = fs * 2.4
             let ly = (height - lh) / 2
             rect(lx - p, ly - p, lw + 2 * p, lh + 2 * p, color: INK)
             rect(lx, ly, lw, lh, color: alpha(background, 0.92))
             rect(lx, ly, p, lh, color: RED)
-            text("YANDEX", lx + p + (lw - p) / 2, ly + lh * 0.3, size: fs * 0.75, align: center, color: RED, font: pixelFont)
-            text("MAPS", lx + p + (lw - p) / 2 + max(1, fs / 8), ly + lh * 0.66 + max(1, fs / 8), size: fs, align: center, color: INK, font: pixelFont)
-            text("MAPS", lx + p + (lw - p) / 2, ly + lh * 0.66, size: fs, align: center, color: foreground, font: pixelFont)
+            text("MAPS", lx + p + (lw - p) / 2, ly + lh / 2, size: fs, align: center, color: foreground, font: pixelFont)
           } else if s >= 150 {
-            let full = (width - 6 * p) / 12 >= 7
-            let fs = max(6, floor(min(p * 2.2, (width - 6 * p) / (full ? 12 : 6))))
+            let fs = max(6, floor(min(p * 2.2, (width - 6 * p) / 6)))
             let lh = fs + 3 * p
             let lw = width - 4 * p
             let lx = 2 * p
@@ -155,7 +150,7 @@ widget "yandex maps" {
             rect(lx - p, ly - p, lw + 2 * p, lh + 2 * p, color: INK)
             rect(lx, ly, lw, lh, color: alpha(background, 0.92))
             rect(lx, ly, p, lh, color: RED)
-            text([{text: full ? "YANDEX " : "Y ", color: RED}, {text: "MAPS", color: foreground}], lx + p + (lw - p) / 2, ly + lh / 2, size: fs, align: center, font: pixelFont)
+            text("MAPS", lx + p + (lw - p) / 2, ly + lh / 2, size: fs, align: center, color: foreground, font: pixelFont)
           }
         }
       }
