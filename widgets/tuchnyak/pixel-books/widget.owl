@@ -1,16 +1,14 @@
-// Yandex Books: 8-bit launcher button.
+// pixel books: an 8-bit launcher button for Yandex Books.
 // 1×1 — an open book on a yellow cover, with a red ribbon bookmark;
-// bigger — muted bookshelves with one yellow «Yandex» book carrying a red band and ribbon,
-// and where there's room a «YANDEX BOOKS» plate.
+// bigger — muted bookshelves with one yellow book carrying a red band and ribbon,
+// and where there's room a «BOOKS» plate.
 // Tap opens the app (or its Play page when it isn't installed).
-widget "yandex books" {
-  page: 1
-  order: 63
+widget "pixel books" {
   size: 1x1
   minSize: 1x1
   padding: 0
   background: transparent
-  meta { owl: 11; description: "An 8-bit launcher for Yandex Books: an open book at 1x1, bookshelves with one yellow Yandex book when bigger"; version: "1.0"; license: "MIT"; category: "media" }
+  meta { owl: 11; description: "An 8-bit bookshelf that opens Yandex Books: an open book at 1x1, bookshelves with one yellow book when bigger"; version: "1.0.1"; license: "MIT"; category: "media" }
 
   source apps = android.apps
   let pkg = "ru.plus.bookmate"
@@ -71,8 +69,7 @@ widget "yandex books" {
         let big = !wide && s >= 150
         let unitH = 13 * p
         // a big tile keeps the bottom for the plate
-        let full = (width - 6 * p) / 13 >= 7
-        let bfs = max(6, floor(min(p * 2.2, (width - 6 * p) / (full ? 13 : 7))))
+        let bfs = max(6, floor(min(p * 2.2, (width - 6 * p) / 7)))
         let blh = bfs + 3 * p
         let shelfH = big ? height - blh - 3 * p : height
         // as many shelves as fit best, the books scaled so they fill the height
@@ -99,7 +96,7 @@ widget "yandex books" {
                 let c = hero ? YEL : mix(SPINES[floor(hash(sh, i, 3) * 8)], background, 0.25)
                 rect(bx, base - bh, bw, bh, color: c)
                 if hero {
-                  // the Yandex book: red bands and a ribbon out of the top
+                  // the yellow book: red bands and a ribbon out of the top
                   rect(bx, base - bh + 2 * q, bw, p, color: RED)
                   rect(bx, base - 3 * q, bw, p, color: RED)
                   rect(bx + p, base - bh - 2 * q, p, 2 * q, color: RED)
@@ -120,14 +117,12 @@ widget "yandex books" {
             let fs = max(6, floor(min(p * 2.6, height * 0.15, (avail - 6 * p) / 5.2)))
             let lw = min(avail - 2 * p, fs * 5 + 6 * p)
             let lx = lx0 + round((avail - 2 * p - lw) / 2 / p) * p
-            let lh = fs * 3.6
+            let lh = fs * 2.4
             let ly = round((height - lh) / 2 / p) * p
             rect(lx - p, ly - p, lw + 2 * p, lh + 2 * p, color: INK)
             rect(lx, ly, lw, lh, color: alpha(background, 0.94))
             rect(lx, ly, p, lh, color: YEL)
-            text("YANDEX", lx + p + (lw - p) / 2, ly + lh * 0.3, size: fs * 0.75, align: center, color: RED, font: pixelFont)
-            text("BOOKS", lx + p + (lw - p) / 2 + max(1, fs / 8), ly + lh * 0.66 + max(1, fs / 8), size: fs, align: center, color: INK, font: pixelFont)
-            text("BOOKS", lx + p + (lw - p) / 2, ly + lh * 0.66, size: fs, align: center, color: foreground, font: pixelFont)
+            text("BOOKS", lx + p + (lw - p) / 2, ly + lh / 2, size: fs, align: center, color: foreground, font: pixelFont)
           } else if big {
             let fs = bfs
             let lh = blh
@@ -137,7 +132,7 @@ widget "yandex books" {
             rect(lx - p, ly - p, lw + 2 * p, lh + 2 * p, color: INK)
             rect(lx, ly, lw, lh, color: alpha(background, 0.94))
             rect(lx, ly, p, lh, color: YEL)
-            text([{text: full ? "YANDEX " : "", color: RED}, {text: "BOOKS", color: foreground}], lx + p + (lw - p) / 2, ly + lh / 2, size: fs, align: center, font: pixelFont)
+            text("BOOKS", lx + p + (lw - p) / 2, ly + lh / 2, size: fs, align: center, color: foreground, font: pixelFont)
           }
         }
       }
