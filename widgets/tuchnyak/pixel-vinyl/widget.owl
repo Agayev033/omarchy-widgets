@@ -1,18 +1,16 @@
-// Yandex Music: 8-bit launcher and player.
+// pixel vinyl: an 8-bit launcher and player for Yandex Music.
 // 1×1 — a pixel vinyl record; its yellow-orange label spins while Yandex Music plays.
 // Bigger — the record with a tonearm (on the record while playing), a pixel equalizer that dances
 // while it plays (an imitation: Android doesn't share the sound itself), the track's title running
 // across a plate with its progress, and ⏮ ⏯ ⏭ buttons. Nothing animates while it's paused.
 // Tap opens the app (or its Play page). The play button starts Yandex Music when something else
 // has the player, and opens notification access when the launcher doesn't have it yet.
-widget "yandex music" {
-  page: 1
-  order: 62
+widget "pixel vinyl" {
   size: 1x1
   minSize: 1x1
   padding: 0
   background: transparent
-  meta { owl: 19; description: "An 8-bit launcher and player for Yandex Music: a vinyl that spins while it plays, with the track, an equalizer and controls when bigger"; version: "1.0"; license: "MIT"; category: "media" }
+  meta { owl: 19; description: "An 8-bit record player for Yandex Music: a vinyl that spins while it plays, with the track, an equalizer and controls when bigger"; version: "1.0.1"; license: "MIT"; category: "media" }
 
   source modes = android.modes
   source apps = android.apps
@@ -26,10 +24,11 @@ widget "yandex music" {
   let noAccess = m != null && m.available == false
   let dur = ym ? num(m.duration, 0) : 0
   let pos = ym ? clamp(num(m.position, 0), 0, max(dur, 0)) : 0
-  let title = ym ? m.title : "YANDEX MUSIC"
+  let title = ym ? m.title : "MUSIC"
   let artist = ym ? (m.artist ?? "") : noAccess ? "PRESS PLAY: ACCESS" : "PRESS PLAY"
 
-  fps: modes.saver ? 6 : 12
+  // the record, equalizer and title move only while it plays
+  fps: spin ? (modes.saver ? 6 : 12) : 1
 
   onTap: if app != null { open(app.key) } else { url("https://play.google.com/store/apps/details?id=${pkg}") }
 
@@ -184,7 +183,7 @@ widget "yandex music" {
           text(title, pad - off, ty, size: tfs, color: foreground, font: pixelFont)
           text(title, pad - off + tw + 3 * tfs, ty, size: tfs, color: foreground, font: pixelFont)
         } else {
-          text(title, pad, ty, size: tfs, color: ym ? foreground : YEL, font: pixelFont)
+          text(title, pad, ty, size: tfs, color: foreground, font: pixelFont)
         }
         text(artist, pad, height * 0.56, size: max(5, fs - 2), color: muted, font: pixelFont)
       }
@@ -256,6 +255,16 @@ widget "yandex music" {
           Box { fill: width; height: clamp(round(H * 0.3), 30, 44); Info { } }
           Row { fill: width; height: clamp(round(H * 0.24), 24, 36); gap: 3; Btn { kind: "previous" } Btn { kind: "toggle" } Btn { kind: "next" } }
         }
+      }
+    } else if mode == "square" && H > W * 1.5 {
+      // tall but too narrow for the big layout: the record on top, the equalizer, the plate and the buttons below
+      Column {
+        fill: true
+        gap: gap
+        Box { fill: width; height: W; Record { arm: true } }
+        Box { fill: width; weight: 1; Eq { } }
+        Box { fill: width; height: clamp(round(W * 0.34), 30, 44); Info { } }
+        Row { fill: width; height: clamp(round(W * 0.22), 22, 30); gap: 3; Btn { kind: "previous" } Btn { kind: "toggle" } Btn { kind: "next" } }
       }
     } else if mode == "square" {
       Column {
