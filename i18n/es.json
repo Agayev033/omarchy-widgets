@@ -650,10 +650,10 @@
     },
     "farzadhayat/fizzy": {
       "name": "fizzy",
-      "description": "Tarjetas abiertas de tus tableros de Fizzy, con un token de acceso personal guardado cifrado en el teléfono",
+      "description": "Tus tarjetas abiertas de Fizzy por tablero y columna: vistas de doradas y estancadas, búsqueda, cerrar con deshacer, añadido rápido y una demo para probarlo",
       "source": {
         "name": "fizzy",
-        "description": "Open cards from your Fizzy boards, with a personal access token kept encrypted on the phone"
+        "description": "Your open Fizzy cards by board and column: golden and stalled views, search, close with undo, quick add, and a demo to try it first"
       }
     },
     "fresh3nough/adult-swim": {
@@ -2136,6 +2136,14 @@
         "description": "What's playing, as an iPod: album art on the screen, a click wheel that skips, plays and pauses, and turns to set the volume. The body takes its color from the album art"
       }
     },
+    "sadrec/moscow-air-alert": {
+      "name": "alerta aérea moscú",
+      "description": "Alertas aéreas en la ciudad de Moscú: estado actual, tipo de amenaza, cuándo empezó y la última alerta, con los datos abiertos de errata.page",
+      "source": {
+        "name": "moscow air alert",
+        "description": "Air raid alerts for the city of Moscow: the current status, the kind of threat, when it began and the last alert, from errata.page's open data"
+      }
+    },
     "salmun-nister/sunswitch": {
       "name": "sunswitch",
       "description": "Cambia tu tema de Omarchy automáticamente según el amanecer y el atardecer. Funciona sin conexión. Elige tus temas de día y noche y pon tus coordenadas (o usa la aproximación por zona horaria).",
@@ -2910,6 +2918,14 @@
       "source": {
         "name": "vcard",
         "description": "Your contact details as a QR code, to share on the fly. Tap for a full-screen code, or edit the details in place."
+      }
+    },
+    "tuchnyak/globe": {
+      "name": "globo",
+      "description": "Una Tierra de 8 bits con día y noche en vivo, luces de ciudades, nubes y estrellas. Eventos al azar: aurora, asteroides, ovni, cohete, ISS, una paloma de la paz y Ded Moroz en Año Nuevo.",
+      "source": {
+        "name": "globe",
+        "description": "An 8-bit Earth with live day and night, city lights, clouds and stars. Random events: aurora, asteroids, UFO, rocket, ISS, a dove of peace, and Ded Moroz at New Year."
       }
     },
     "tusshar2000/ppt-maker": {
