@@ -1,6 +1,6 @@
 # Reel Deck
 
-Original Hi-Fi studio reel-to-reel tape deck media widget (`RT-707`) for Omalauncher with realistic tape transfer, tactile circular reel scrubbing, dual analog VU meters, and optional 60 FPS **[VisBridge](https://github.com/lev333-loh/vis-bridge)** spectrum meters.
+Original Hi-Fi studio reel-to-reel tape deck media widget for Omalauncher with realistic tape transfer, tactile circular reel scrubbing, dual analog VU meters, and optional 60 FPS **[VisBridge](https://github.com/lev333-loh/vis-bridge)** spectrum meters.
 
 ## Features
 

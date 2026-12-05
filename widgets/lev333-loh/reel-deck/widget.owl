@@ -5,7 +5,7 @@ widget "reel-deck" {
   meta {
     owl: 23
     description: "Hi-Fi reel-to-reel tape deck with real tape transfer, tactile circular reel scrubbing with backspin, dual analog VU meters, and optional 60 FPS VisBridge spectrum."
-    version: "1.0.0"
+    version: "1.0.1"
     license: "MIT"
     category: "media"
   }
@@ -44,8 +44,9 @@ widget "reel-deck" {
   state lastPlayerPkg = "" persist
   source m = android.media
   source apps = android.apps
+  source modes = android.modes
   source vis = ws(eqEnabled ? "ws://127.0.0.1:18765" : null) json status
-  source omarchyTheme = cmd("""
+  source omarchyTheme = cmd(eqEnabled ? """
     t=$(sed -n 's/^[[:space:]]*theme[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' ~/.config/omalauncher/style/style.toml 2>/dev/null | head -n 1)
     f="$HOME/.config/omarchy/themes/$t/colors.toml"
     [ -n "$t" ] && [ -f "$f" ] || exit 0
@@ -61,7 +62,7 @@ widget "reel-deck" {
           name, c["mode"], c["background"], c["foreground"], c["accent"], c["muted"], surf, surfAlt, c["color8"], c["red"]
       }
     ' "$f"
-  """) every 5m json optional
+  """ : null) every 5m json optional
 
   state prevTrack = ""
   state swapT = 10
@@ -138,7 +139,7 @@ widget "reel-deck" {
   let flexGoal = (scrubbing ? lastScrubDir : clamp(spinVel / 700, -1, 1)) * 4 * k
   let flexMoving = tensionFlex != flexGoal
   let needsAnim = swapping || playing || discMoving || vuMoving || eqMoving || gainMoving || flexMoving
-  fps: needsAnim ? 60 : 0
+  fps: needsAnim ? (modes.saver == true ? 15 : (swapping || scrubbing || burstLeft > 0 || fingerId >= 0 ? 60 : 30)) : 0
   let deckBrushed = deckFinish == "brushed"
   let deckThemed = deckFinish == "theme"
   let deckColors = deckThemed ? [mix(surface, foreground, 0.06), surface, mix(surface, background, 0.35)] : (deckBrushed ? ["#dde1e6", "#c6cbd2", "#aeb5be"] : ["#2b2f36", "#20242a", "#191c21"])
@@ -324,7 +325,7 @@ widget "reel-deck" {
           line(cx - headW * 0.19, headY + headH * (0.36 + groove * 0.08), cx + headW * 0.19, headY + headH * (0.36 + groove * 0.08), stroke: "#525a62")
         }
         line(cx - headW * 0.34, headY + headH - 3, cx + headW * 0.34, headY + headH - 3, stroke: "#202429", width: 1.6)
-        text("RT-707", cx, ry - deckH * 0.16, size: min(13, bridgeW * 0.19), bold: true, font: mono, color: deckEngraving, align: center)
+        text("REEL DECK", cx, ry - deckH * 0.16, size: min(13, bridgeW * 0.19), bold: true, font: mono, color: deckEngraving, align: center)
         rect(cx - bridgeW / 2, ry - deckH * 0.079, bridgeW, deckH * 0.158, radius: 2, fill: "#101717", stroke: "#545b59", width: 1)
         text("7½ IPS", cx, ry + deckH * 0.146, size: min(8, bridgeW * 0.14), color: deckEngravingMuted, font: mono, align: center)
       }
