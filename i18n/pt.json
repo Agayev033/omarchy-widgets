@@ -1416,6 +1416,14 @@
         "description": "60fps real-time spectrum visualizer (bars & dot-matrix, normal & mirrored); needs the separate VisBridge Android app, from its GitHub releases, to capture the audio"
       }
     },
+    "lev333-loh/reel-deck": {
+      "name": "gravador de rolo",
+      "description": "Gravador Hi-Fi de rolo com transferência real de fita, rolos que giram com o dedo para avançar ou voltar, dois VU meters analógicos e espectro opcional a 60 FPS via VisBridge.",
+      "source": {
+        "name": "reel-deck",
+        "description": "Hi-Fi reel-to-reel tape deck with real tape transfer, tactile circular reel scrubbing with backspin, dual analog VU meters, and optional 60 FPS VisBridge spectrum."
+      }
+    },
     "linienfox/opencode-go-limit": {
       "name": "OpenCode Go Limit",
       "description": "Uso da conta OpenCode Go: barras de 5 horas, semanal e mensal com as porcentagens informadas pelo Go e o tempo até cada renovação. Toque para o limite mensal de cada modelo.",

@@ -1416,6 +1416,14 @@
         "description": "60fps real-time spectrum visualizer (bars & dot-matrix, normal & mirrored); needs the separate VisBridge Android app, from its GitHub releases, to capture the audio"
       }
     },
+    "lev333-loh/reel-deck": {
+      "name": "tonbandgerät",
+      "description": "Hi-Fi-Spulentonbandgerät mit echtem Bandlauf, Spulen zum Drehen und Spulen mit Rückschwung, zwei analogen VU-Metern und optionalem 60-FPS-Spektrum über VisBridge.",
+      "source": {
+        "name": "reel-deck",
+        "description": "Hi-Fi reel-to-reel tape deck with real tape transfer, tactile circular reel scrubbing with backspin, dual analog VU meters, and optional 60 FPS VisBridge spectrum."
+      }
+    },
     "linienfox/opencode-go-limit": {
       "name": "OpenCode Go Limit",
       "description": "Nutzung deines OpenCode-Go-Kontos: 5-Stunden-, Wochen- und Monatsbalken mit Gos Prozentwerten und der Zeit bis zum Reset. Tippe für das Monatslimit jedes Modells.",

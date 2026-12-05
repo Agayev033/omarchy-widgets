@@ -1416,6 +1416,14 @@
         "description": "60fps real-time spectrum visualizer (bars & dot-matrix, normal & mirrored); needs the separate VisBridge Android app, from its GitHub releases, to capture the audio"
       }
     },
+    "lev333-loh/reel-deck": {
+      "name": "катушечный магнитофон",
+      "description": "Hi-Fi катушечный магнитофон с настоящей перемоткой ленты, перемоткой вращением катушек пальцем, двумя стрелочными VU-индикаторами и необязательным спектром 60 FPS через VisBridge.",
+      "source": {
+        "name": "reel-deck",
+        "description": "Hi-Fi reel-to-reel tape deck with real tape transfer, tactile circular reel scrubbing with backspin, dual analog VU meters, and optional 60 FPS VisBridge spectrum."
+      }
+    },
     "linienfox/opencode-go-limit": {
       "name": "OpenCode Go Limit",
       "description": "Использование аккаунта OpenCode Go: полосы за 5 часов, неделю и месяц с процентами от Go и временем до сброса. Нажмите, чтобы увидеть месячный лимит каждой модели.",

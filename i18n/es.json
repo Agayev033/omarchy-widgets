@@ -1416,6 +1416,14 @@
         "description": "60fps real-time spectrum visualizer (bars & dot-matrix, normal & mirrored); needs the separate VisBridge Android app, from its GitHub releases, to capture the audio"
       }
     },
+    "lev333-loh/reel-deck": {
+      "name": "magnetófono de bobinas",
+      "description": "Magnetófono Hi-Fi de bobina abierta con transferencia real de cinta, bobinas que se giran con el dedo para avanzar o retroceder, dos vúmetros analógicos y espectro opcional a 60 FPS con VisBridge.",
+      "source": {
+        "name": "reel-deck",
+        "description": "Hi-Fi reel-to-reel tape deck with real tape transfer, tactile circular reel scrubbing with backspin, dual analog VU meters, and optional 60 FPS VisBridge spectrum."
+      }
+    },
     "linienfox/opencode-go-limit": {
       "name": "OpenCode Go Limit",
       "description": "Uso de tu cuenta de OpenCode Go: barras de 5 horas, semanal y mensual con los porcentajes que indica Go y el tiempo hasta cada reinicio. Toca para ver el límite mensual de cada modelo.",

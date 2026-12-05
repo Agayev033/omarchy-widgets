@@ -1416,6 +1416,14 @@
         "description": "60fps real-time spectrum visualizer (bars & dot-matrix, normal & mirrored); needs the separate VisBridge Android app, from its GitHub releases, to capture the audio"
       }
     },
+    "lev333-loh/reel-deck": {
+      "name": "开盘录音机",
+      "description": "Hi-Fi 开盘录音机：真实的磁带走带、用手指转动磁带盘来快进快退、两个模拟 VU 表，以及可选的 VisBridge 60 FPS 频谱。",
+      "source": {
+        "name": "reel-deck",
+        "description": "Hi-Fi reel-to-reel tape deck with real tape transfer, tactile circular reel scrubbing with backspin, dual analog VU meters, and optional 60 FPS VisBridge spectrum."
+      }
+    },
     "linienfox/opencode-go-limit": {
       "name": "OpenCode Go Limit",
       "description": "OpenCode Go 账号用量：5 小时、每周和每月进度条，显示 Go 报告的百分比及各自的重置倒计时。点按查看每个模型的月度限额。",
