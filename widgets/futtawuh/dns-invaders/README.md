@@ -40,7 +40,7 @@ Tap ⚙ on the tile, then in **setup**:
 
 ## How it works
 
-A small Python script, embedded in the file and run with `python3 -c` every 3 seconds, asks the
+A small Python script, embedded in the file and run with `python3 -c` every 10 seconds, asks the
 Pi-hole for the queries since the last poll and whether blocking is on; every 30 s for today's numbers,
 and every 5 min for the busiest hour, top domain and client, and the blocklists' names (for the invader
 types). It only runs while the tile's home page or its full screen shows. A match plays on the same feed, so

@@ -4,7 +4,7 @@ widget "dns invaders" {
   // blocked again and again calls a boss. When blocking stops (paused, off, failed, an empty
   // blocklist or the Pi-hole unreachable) it's game over. The domains can be shown from setup; tap ⚙,
   // or the tile before it's set up, for the setup screen.
-  meta { owl: 23; description: "Your Pi-hole as a pixel shooter: every blocked query comes down as an invader, a domain blocked again and again calls a boss, and full screen you play arcade matches. Pi-hole v6"; version: "1.0"; license: "MIT"; category: "games" }
+  meta { owl: 23; description: "Your Pi-hole as a pixel shooter: every blocked query comes down as an invader, a domain blocked again and again calls a boss, and full screen you play arcade matches. Pi-hole v6"; version: "1.0.1"; license: "MIT"; category: "games" }
   requires { pacman: ["python"] }
   page: 1
   order: 6
@@ -130,7 +130,7 @@ widget "dns invaders" {
   state yest = null persist
   state resultsAt = -100        // when the DAY CLEAR screen went up
 
-  let poll = 3
+  let poll = 10
   let bossHp = 8
 
   let bridge = """
@@ -460,7 +460,7 @@ out.update(st.get("stats") or {})
 done(out)
 """
 
-  source k = cmd("python3 -c ${sh(bridge)} ${sh(host)} ${int(port)} ${int(https ? 1 : 0)} ${int(nonce)}") every 3s json
+  source k = cmd("python3 -c ${sh(bridge)} ${sh(host)} ${int(port)} ${int(https ? 1 : 0)} ${int(nonce)}") every 10s json
   source pwSet = cmd("test -s ~/.config/pihole-face/password && echo yes || echo no; : ${int(nonce)}") every 1m
   source now = clock every 1s
 
