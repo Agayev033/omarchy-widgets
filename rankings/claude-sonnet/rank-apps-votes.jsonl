@@ -929,3 +929,13 @@
 {"a": "simonschubert/fox-lanes", "b": "simonschubert/cryptdeck", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 35, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
 {"a": "simonschubert/bastion", "b": "simonschubert/voxel-rally", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 35, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
 {"a": "simonschubert/pixel-park", "b": "simonschubert/pixel-pinball", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 35, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "hermes-os/die-trying", "b": "dgtwt/peg-pop-color-blindness-test", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 36, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "hermes-os/die-trying", "b": "jdblackwell/tetris", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 36, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
+{"a": "hermes-os/die-trying", "b": "simonschubert/braincup", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 36, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
+{"a": "hermes-os/die-trying", "b": "simonschubert/harbour-master", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 36, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
+{"a": "hermes-os/die-trying", "b": "vanyapoker/corsair", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 36, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
+{"a": "hermes-os/die-trying", "b": "simonschubert/sky-raid", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 36, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
+{"a": "hermes-os/die-trying", "b": "simonschubert/skyline-bay", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 36, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
+{"a": "hermes-os/die-trying", "b": "simonschubert/climbing", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 36, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "hermes-os/die-trying", "b": "simonschubert/wanderlings", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 36, "model": "claude-sonnet", "looks": 0.5, "useful": 0.0}
+{"a": "hermes-os/die-trying", "b": "simonschubert/pixel-pinball", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 36, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
