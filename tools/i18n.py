@@ -15,6 +15,10 @@ languages.txt lists the languages the store publishes, and the launcher asks for
                                       description translated, and prints what's missing or stale
   tools/i18n.py check [--rev <rev>]   the rules review CI holds i18n/ and languages.txt to, on the
                                       working tree or, with --rev, on a commit read out of git
+  tools/i18n.py todo [--lang <lang>]  after `owl.jar index`: what each language is missing or has stale,
+                                      as JSON with the English text: {lang: {kind: {id: {field: English}}}}
+  tools/i18n.py apply <file|->        writes translations in the same shape into i18n/<lang>.json, each
+                                      field's source set to the catalog's English, ids kept sorted
 
 A translation whose source no longer matches the English text (the English changed since) is stale:
 the entry keeps its English text until someone translates it again.
@@ -157,12 +161,81 @@ def check(rev):
     return 1 if errors else 0
 
 
-def build(out):
-    langs = parse_languages(open("languages.txt", encoding="utf-8").read())
+def read_catalogs():
     catalogs = {}
     for kind, (name, key, _) in KINDS.items():
         with open(name, encoding="utf-8") as f:
             catalogs[kind] = json.load(f)
+    return catalogs
+
+
+def read_translations(lang):
+    try:
+        with open(f"i18n/{lang}.json", encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {}
+
+
+def todo(only):
+    langs = [l for l in parse_languages(open("languages.txt", encoding="utf-8").read()) if not only or l == only]
+    catalogs = read_catalogs()
+    out = {}
+    for lang in langs:
+        tr = read_translations(lang)
+        for kind, (_, key, _) in KINDS.items():
+            entries = tr.get(kind, {})
+            for e in catalogs[kind][key]:
+                t = entries.get(e["id"], {})
+                for field in FIELDS:
+                    if not e.get(field):
+                        continue
+                    if field not in t or t.get("source", {}).get(field) != e[field]:
+                        out.setdefault(lang, {}).setdefault(kind, {}).setdefault(e["id"], {})[field] = e[field]
+    json.dump(out, sys.stdout, ensure_ascii=False, indent=1)
+    print()
+    print(", ".join(f"{lang}: {sum(len(f) for k in v.values() for f in k.values())} to translate" for lang, v in out.items())
+          or "nothing to translate", file=sys.stderr)
+    return 0
+
+
+def apply(path):
+    new = json.load(sys.stdin if path == "-" else open(path, encoding="utf-8"))
+    catalogs = read_catalogs()
+    english = {kind: {e["id"]: e for e in catalogs[kind][key]} for kind, (_, key, _) in KINDS.items()}
+    langs = parse_languages(open("languages.txt", encoding="utf-8").read())
+    for lang, kinds in new.items():
+        if lang not in langs:
+            print(f"{lang} isn't in languages.txt", file=sys.stderr)
+            return 1
+        tr = read_translations(lang)
+        for kind, entries in kinds.items():
+            for id, fields in entries.items():
+                e = english[kind].get(id)
+                if e is None:
+                    print(f"{lang}: {kind} {id} isn't in {KINDS[kind][0]}", file=sys.stderr)
+                    return 1
+                t = tr.setdefault(kind, {}).setdefault(id, {})
+                for field, text in fields.items():
+                    if field not in FIELDS:
+                        print(f"{lang}: {kind} {id}: only name and description", file=sys.stderr)
+                        return 1
+                    t[field] = text
+                    t.setdefault("source", {})[field] = e[field]
+                t["source"] = {f: t["source"][f] for f in FIELDS if f in t["source"]}
+                tr[kind][id] = {**{f: t[f] for f in FIELDS if f in t}, "source": t["source"]}
+            tr[kind] = dict(sorted(tr[kind].items()))
+        ordered = {kind: tr[kind] for kind in KINDS if kind in tr}
+        with open(f"i18n/{lang}.json", "w", encoding="utf-8") as f:
+            json.dump(ordered, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        print(f"{lang}: {sum(len(v) for v in kinds.values())} entries written", file=sys.stderr)
+    return 0
+
+
+def build(out):
+    langs = parse_languages(open("languages.txt", encoding="utf-8").read())
+    catalogs = read_catalogs()
     for lang in langs:
         try:
             with open(f"i18n/{lang}.json", encoding="utf-8") as f:
@@ -213,8 +286,18 @@ def main():
     b.add_argument("--out", default="_site")
     c = sub.add_parser("check")
     c.add_argument("--rev")
+    t = sub.add_parser("todo")
+    t.add_argument("--lang")
+    ap = sub.add_parser("apply")
+    ap.add_argument("file")
     a = p.parse_args()
+    if a.cmd == "apply" and a.file != "-":
+        a.file = os.path.abspath(a.file)
     os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    if a.cmd == "todo":
+        return todo(a.lang)
+    if a.cmd == "apply":
+        return apply(a.file)
     return build(a.out) if a.cmd == "build" else check(a.rev)
 
 

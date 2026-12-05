@@ -212,7 +212,7 @@ apps/<author>/<name>/app.owl          an app, with preview.png and previews/ lik
 order.txt                             the order of the store
 i18n/<lang>.json                      store names and descriptions in another language, by kind and id
 languages.txt                         the languages the store publishes (the launcher lists the same)
-tools/i18n.py                         builds <lang>/index.json, apps.json and faces.json, and checks i18n/
+tools/i18n.py                         builds <lang>/index.json, apps.json and faces.json, checks i18n/, lists and applies what to translate
 docs/LANGUAGE.md                      the widget language
 w/index.html                          where a shared widget's link lands: shows it, opens the launcher
 owl.txt                               the owl levels the store takes, and the launcher that runs each
