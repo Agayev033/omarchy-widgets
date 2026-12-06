@@ -1,11 +1,11 @@
-widget "owl менеджер" {
+widget "owl manager" {
   size: 5x4
   minSize: 3x2
 
   meta {
     owl: 24
-    description: "Включает и выключает виджеты, приложения, экраны и панели OWL"
-    version: "1.0"
+    description: "Turns your OWL widgets, apps, faces and panels on and off"
+    version: "1.0.1"
     license: "MIT"
     category: "system"
   }
@@ -69,7 +69,7 @@ for folder, enabled in ((base, True), (rem, False)):
                 desc = dm.group(1)
         except Exception:
             pass
-        if kind == "widget" and name == "owl менеджер":
+        if kind == "widget" and name in ("owl manager", "owl менеджер"):
             continue
         seen.add(fn)
         if fn in system_files:
@@ -106,7 +106,7 @@ for folder, enabled in ((base, True), (rem, False)):
 order_origin = {"mine": 0, "market": 1, "system": 2}
 items.sort(key=lambda x: (order_origin.get(x["origin"], 9), -x["mtime"], x["file"].lower()))
 print(json.dumps(items, ensure_ascii=False))
-'""") every 10s json
+'""") every 1m json
 
   state scope = "all" persist      // all | mine | market | system
   state kind = "all" persist       // all | widget | app | face | panel
