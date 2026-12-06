@@ -2,12 +2,12 @@ widget "cpu jarum" {
   size: 2x3
   minSize: 2x3
   padding: 5
-  fps: 20
-  requires { pacman: ["gawk", "coreutils"] }
+  fps: modes.saver ? 10 : 20
+  requires { pacman: ["gawk", "coreutils", "btop"] }
   meta {
     owl: 21
-    description: "Delapan inti CPU sebagai gauge jarum, diperbarui tiap detik, dalam 2x3 sel."
-    version: "1.0"
+    description: "Each CPU core as a needle gauge, updated every second"
+    version: "1.0.1"
     license: "MIT"
     category: "system"
   }
@@ -53,6 +53,7 @@ BEGIN {
   }
 }'
 """)
+  source modes = android.modes
   state coreShown = []
 
   let vals = cores == null ? [] : words(cores).map(w => num(w, 0))
