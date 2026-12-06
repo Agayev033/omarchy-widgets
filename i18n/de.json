@@ -3272,6 +3272,14 @@
         "description": "A quiet Obsidian companion: browse Markdown notes, preview one, and append a quick thought."
       }
     },
+    "zeddex31/todo": {
+      "name": "aufgaben",
+      "description": "Schnelle Ideen und Aufgaben: Tippe auf die Kachel, um eine mit der Tastatur zu notieren, hake sie ab oder lösche sie mit ✕",
+      "source": {
+        "name": "todo",
+        "description": "Quick ideas and tasks: tap the tile to write one with the keyboard, tick it off, or delete it with ✕"
+      }
+    },
     "zenodefault/offline-quran": {
       "name": "koran",
       "description": "Ein täglicher Koranvers auf Arabisch, mit Umschrift und englischer Bedeutung",

@@ -3272,6 +3272,14 @@
         "description": "A quiet Obsidian companion: browse Markdown notes, preview one, and append a quick thought."
       }
     },
+    "zeddex31/todo": {
+      "name": "pendientes",
+      "description": "Ideas y tareas rápidas: toca el tile para escribir una con el teclado, márcala como hecha o bórrala con ✕",
+      "source": {
+        "name": "todo",
+        "description": "Quick ideas and tasks: tap the tile to write one with the keyboard, tick it off, or delete it with ✕"
+      }
+    },
     "zenodefault/offline-quran": {
       "name": "corán",
       "description": "Un versículo diario del Corán en árabe, con transliteración y significado en inglés",

@@ -3272,6 +3272,14 @@
         "description": "A quiet Obsidian companion: browse Markdown notes, preview one, and append a quick thought."
       }
     },
+    "zeddex31/todo": {
+      "name": "tarefas",
+      "description": "Ideias e tarefas rápidas: toque no bloco para escrever uma com o teclado, marque como feita ou apague com ✕",
+      "source": {
+        "name": "todo",
+        "description": "Quick ideas and tasks: tap the tile to write one with the keyboard, tick it off, or delete it with ✕"
+      }
+    },
     "zenodefault/offline-quran": {
       "name": "alcorão",
       "description": "Um versículo diário do Alcorão em árabe, com transliteração e significado em inglês",

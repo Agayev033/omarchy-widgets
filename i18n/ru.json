@@ -3272,6 +3272,14 @@
         "description": "A quiet Obsidian companion: browse Markdown notes, preview one, and append a quick thought."
       }
     },
+    "zeddex31/todo": {
+      "name": "идеи и задачи",
+      "description": "Быстрые идеи и задачи: нажмите на плитку, чтобы записать с клавиатуры, отметьте выполненное или удалите через ✕",
+      "source": {
+        "name": "todo",
+        "description": "Quick ideas and tasks: tap the tile to write one with the keyboard, tick it off, or delete it with ✕"
+      }
+    },
     "zenodefault/offline-quran": {
       "name": "коран",
       "description": "Аят Корана на каждый день: на арабском, в транслитерации и со смыслом на английском",

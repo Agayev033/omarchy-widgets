@@ -3272,6 +3272,14 @@
         "description": "A quiet Obsidian companion: browse Markdown notes, preview one, and append a quick thought."
       }
     },
+    "zeddex31/todo": {
+      "name": "待办",
+      "description": "快速记录想法和任务：点按小组件用键盘写下一条，完成后勾选，或用 ✕ 删除",
+      "source": {
+        "name": "todo",
+        "description": "Quick ideas and tasks: tap the tile to write one with the keyboard, tick it off, or delete it with ✕"
+      }
+    },
     "zenodefault/offline-quran": {
       "name": "古兰经",
       "description": "每日一节古兰经经文，含阿拉伯原文、转写和英文释义",
