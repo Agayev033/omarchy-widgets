@@ -2,7 +2,7 @@ widget "app folder" {
   meta {
     owl: 21
     description: "Organize selected apps in a customizable, searchable home-screen folder."
-    version: "1.1"
+    version: "1.1.1"
     license: "MIT"
     category: "home"
   }
@@ -102,7 +102,7 @@ widget "app folder" {
     }
   }
 
-  fps: expanded && (entrance < 1 || editorChanging || reveal < 1) ? 60 : 5
+  fps: expanded && (entrance < 1 || editorChanging || reveal < 1) ? 60 : 0
 
   every frame {
     if expanded {
