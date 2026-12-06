@@ -1,20 +1,61 @@
 // A standalone per-core CPU monitor: one vertical bar per core, each easing on its
-// own toward that core's load. Needs bin/hacker-cpu (see the README next to this file).
+// own toward that core's load.
 widget "CPU monitor" {
-  meta { owl: 23; description: "Per-core CPU load as vertical bars, one per core, each moving on its own"; version: "1.0"; license: "MIT"; category: "system" }
+  meta { owl: 23; description: "Per-core CPU load as vertical bars, one per core, each moving on its own"; version: "1.0.1"; license: "MIT"; category: "system" }
 
   requires { pacman: ["bash", "coreutils", "gawk"] }
 
   size: 3x3
-  fps: 20
+  fps: modes.saver ? 10 : 20
 
-  // One JSON line a second: the usage of each core, 0..100.
-  source coreUse = stream('exec "$HOME/.config/omalauncher/widgets/bin/hacker-cpu"') json
+  // One JSON line a second: the load of each core, 0..100, from how long it spent idle.
+  source coreUse = stream("""
+n=$(ls -d /sys/devices/system/cpu/cpu[0-9]* | wc -l)
+exec awk -v NC="$n" '
+BEGIN {
+  while (1) {
+    for (c = 0; c < NC; c++) {
+      sum = 0
+      seen = 0
+      for (k = 0; k < 8; k++) {
+        t = 0
+        f = "/sys/devices/system/cpu/cpu" c "/cpuidle/state" k "/time"
+        if ((getline t < f) > 0) { sum += t; seen = 1 }
+        close(f)
+      }
+      on = 1
+      v = 1
+      f = "/sys/devices/system/cpu/cpu" c "/online"
+      if ((getline v < f) > 0) on = (v + 0 != 0)
+      close(f)
+      now[c] = (on && seen) ? sum : -1
+    }
+    if (have) {
+      out = ""
+      for (c = 0; c < NC; c++) {
+        u = 0
+        if (now[c] >= 0 && prev[c] >= 0) {
+          u = 100 - (now[c] - prev[c]) / 10000
+          if (u < 0) u = 0
+          if (u > 100) u = 100
+        }
+        out = out (c ? "," : "") sprintf("%.1f", u)
+      }
+      print "[" out "]"
+      fflush()
+    }
+    for (c = 0; c < NC; c++) prev[c] = now[c]
+    have = 1
+    system("sleep 1")
+  }
+}'
+""") json
+  source modes = android.modes
 
   state coreShown = []            // eased per-core load, for the vertical bars
 
-  let neon = mix(green, #39ff88, 0.55)
-  let ink = mix(foreground, green, 0.3)
+  let neon = green
+  let ink = foreground
   let frame = alpha(neon, 0.22)
   let coreBars = (coreUse ?? []).map(v => clamp(num(v, 0), 0, 100))
 
@@ -28,7 +69,7 @@ widget "CPU monitor" {
   Box {
     fill: true
     padding: [8, 7]
-    background: alpha(#000000, 0.38)
+    background: surface
     border: 1
     borderColor: frame
     radius: 3 * corners
