@@ -482,10 +482,10 @@
     },
     "daileng/omarcharium": {
       "name": "omarcharium",
-      "description": "Терминальный риф Omarcharium на главном экране: восемь тропических ASCII-видов, ламинария, кораллы и пузыри. Нажмите, чтобы погрузиться",
+      "description": "Терминальный риф Omarcharium на главном экране: восемь подробных тропических ASCII-видов, семь палитр, ламинария, кораллы, ракушки и пузыри. Нажмите, чтобы погрузиться",
       "source": {
         "name": "omarcharium",
-        "description": "Omarcharium's terminal reef on your home screen: eight ASCII tropical species, kelp, coral and bubbles. Tap to immerse"
+        "description": "Omarcharium's terminal reef on your home screen: eight detailed ASCII tropical species, seven palettes, kelp, coral, shells and bubbles. Tap to immerse"
       }
     },
     "darkjarod/futbol": {
@@ -656,12 +656,20 @@
         "description": "Your open Fizzy cards by board and column: golden and stalled views, search, close with undo, quick add, and a demo to try it first"
       }
     },
-    "fortrest-jr/music-remote": {
-      "name": "Пульт Яндекс Музыки",
-      "description": "Неофициальный пульт для Яндекс Музыки, не связан с Яндексом: пауза, назад, вперёд, лайк и текущий трек поверх обложки. Без аккаунта и токена.",
+    "farzadhayat/week": {
+      "name": "неделя",
+      "description": "Ваша неделя: полоса недели, день как подогнанная шкала, сейчас и далее, и список дел. Работает с календарями телефона; войдите в Google для Tasks и прошлых событий.",
       "source": {
-        "name": "Yandex Music Remote",
-        "description": "Unofficial remote for Yandex Music, not affiliated with Yandex: play/pause, previous, next, like and the current track over its cover. No account or token."
+        "name": "week",
+        "description": "Your week: a week strip, the day as a fitted timeline, now and next, and an agenda. Works from the phone's calendars; sign in to Google for Tasks and past events."
+      }
+    },
+    "fortrest-jr/music-remote": {
+      "name": "пульт музыки",
+      "description": "Неофициальный пульт для Яндекс Музыки: пауза, назад, вперёд, лайк и текущий трек поверх обложки. Без аккаунта и токена.",
+      "source": {
+        "name": "music remote",
+        "description": "A remote for Yandex Music (unofficial): play/pause, previous, next, like and the current track over its cover. No account or token."
       }
     },
     "fresh3nough/adult-swim": {
@@ -1416,6 +1424,14 @@
         "description": "Recent apps on a faceted ball you roll with your finger, tapping the facet turned toward you to open that app"
       }
     },
+    "leprosmoar/owl-manager": {
+      "name": "owl менеджер",
+      "description": "Включает и выключает виджеты, приложения, экраны и панели OWL",
+      "source": {
+        "name": "owl manager",
+        "description": "Turns your OWL widgets, apps, faces and panels on and off"
+      }
+    },
     "lev333-loh/live-visualizer": {
       "name": "live-visualizer",
       "description": "Визуализатор спектра 60fps в реальном времени (полосы и точечная матрица, обычный и зеркальный); для захвата звука нужно отдельное приложение VisBridge из его релизов на GitHub",
@@ -1426,10 +1442,10 @@
     },
     "lev333-loh/reel-deck": {
       "name": "катушечный магнитофон",
-      "description": "Hi-Fi катушечный магнитофон с настоящей перемоткой ленты, перемоткой вращением катушек пальцем, двумя стрелочными VU-индикаторами и необязательным спектром 60 FPS через VisBridge.",
+      "description": "Катушечный магнитофон с режимами Hi-Fi и Pixel на 12 FPS, круговой перемоткой, двумя VU-индикаторами и спектром VisBridge по желанию.",
       "source": {
         "name": "reel-deck",
-        "description": "Hi-Fi reel-to-reel tape deck with real tape transfer, tactile circular reel scrubbing with backspin, dual analog VU meters, and optional 60 FPS VisBridge spectrum."
+        "description": "Reel-to-reel deck with Hi-Fi and 12 FPS Pixel modes, circular scrubbing, dual VU meters, and optional VisBridge spectrum."
       }
     },
     "linienfox/opencode-go-limit": {
@@ -1622,6 +1638,14 @@
       "source": {
         "name": "cricket",
         "description": "Live cricket scores from Cricbuzz: every match at a glance, live ones first. Tap a match for the scorecard - batsmen, bowlers, rates, recent balls - or the tile for the full board"
+      }
+    },
+    "mikijikipiki/kopilka": {
+      "name": "копилка",
+      "description": "Копилка-кликер в духе банковской карты: деньги капают в секунду по ставке в час, старт и стоп, ежедневное пополнение, цель и свой реальный баланс",
+      "source": {
+        "name": "kopilka",
+        "description": "A piggy bank clicker styled as a card: money drips in every second at an hourly rate, start and stop, a daily top-up, a goal and your real balance"
       }
     },
     "mind-in-chaos/lcd-desk": {
@@ -3032,6 +3056,14 @@
         "description": "An 8-bit bookshelf that opens Yandex Books: an open book at 1x1, bookshelves with one yellow book when bigger"
       }
     },
+    "tuchnyak/pixel-crystal": {
+      "name": "пиксельный кристалл",
+      "description": "8-битный кристалл, открывающий Obsidian: своя композиция на каждом размере плитки и табличка NOTES, когда есть место",
+      "source": {
+        "name": "pixel crystal",
+        "description": "An 8-bit crystal that opens Obsidian, composed differently at every tile size, with a NOTES plate when there's room"
+      }
+    },
     "tuchnyak/pixel-pin": {
       "name": "пиксельная метка",
       "description": "8-битная метка на карте, открывающая Яндекс Карты: красная метка в 1x1, а крупнее — метка на пиксельной ночной карте",
@@ -3360,6 +3392,14 @@
       "source": {
         "name": "Miami · Night Call",
         "description": "A top-down shooter with a single motel level, neon and configurable auto-fire. Its code and map are made to be edited, so anyone can change it. Needs Python and Pygame. In Spanish"
+      }
+    },
+    "avilbopalia/2048-merge": {
+      "name": "2048 merge",
+      "description": "2048: смахивайте, чтобы сдвигать плитки, объединяйте одинаковые и играйте, пока на поле есть место",
+      "source": {
+        "name": "2048 merge",
+        "description": "2048: swipe to slide the tiles, merge equal ones, and keep going as long as the board has room"
       }
     },
     "bashln/mahjong": {
