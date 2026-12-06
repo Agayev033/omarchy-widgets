@@ -10,7 +10,7 @@ widget "Panelka" {
   padding: 0
   background: #07071a
 
-  meta { owl: 24; description: "A pixel Soviet panel house from Kupchino, St Petersburg: day and night, seasons, lit windows and random street events to catch"; version: "1.0"; license: "MIT"; category: "fun" }
+  meta { owl: 24; description: "A pixel Soviet panel house from Kupchino, St Petersburg: day and night, seasons, lit windows and random street events to catch"; version: "1.0.1"; license: "MIT"; category: "fun" }
 
   source now = clock every 1s
   source modes = android.modes
@@ -1120,7 +1120,7 @@ widget "Panelka" {
           height: 27
           if get(counts, str(e.k), 0) > 0 && (e.when != "winter" || SW[3] > 0.5) { sprite(e.art, 0, 0, 3, palette: e.pal) } else { sprite(e.art, 0, 0, 3, color: #23233f) }
         }
-        Text { text: e.when == "winter" && SW[3] < 0.5 ? "winter" : (get(counts, str(e.k), 0) > 0 ? "×${get(counts, str(e.k), 0)}" : "?"); style: muted; align: center }
+        Text { text: e.when == "winter" && SW[3] < 0.5 ? "winter" : (get(counts, str(e.k), 0) > 0 ? "×${get(counts, str(e.k), 0)}" : "?"); style: muted; color: #8a8ab0; align: center }
       }
     }
   }
@@ -1139,7 +1139,7 @@ widget "Panelka" {
         borderColor: #2a2a55
         ripple: false
         onTap: tOff = tOff + (tsec < nA ? nA : tsec < nB ? nB : tsec < nC ? nC : DAYLEN) - tsec + 1
-        Text { text: "▸ time of day"; align: center }
+        Text { text: "▸ time of day"; color: #e6e6f5; align: center }
       }
       Box {
         weight: 1
@@ -1148,7 +1148,7 @@ widget "Panelka" {
         borderColor: #2a2a55
         ripple: false
         onTap: sOff = sOff + (floor(sea) + 1) * SEA_LEN - seaT + 1
-        Text { text: "▸ season"; align: center }
+        Text { text: "▸ season"; color: #e6e6f5; align: center }
       }
     }
     for row in chunk(EVENTS, cols) {
