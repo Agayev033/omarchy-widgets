@@ -45,7 +45,8 @@ jobs:
             all=$(ls -d "$@" | cut -d/ -f2,3 | grep -vxF -f <(echo "$listed") || true)
             ranked=$(sed 's/#.*//; s/[[:space:]]//g; /^$/d' "$rank" | grep -xF -f <(echo "$all") || true)
             unranked=$(echo "$all" | grep -vxF -f <(echo "$ranked") \
-              | shuf --random-source=<(openssl enc -aes-256-ctr -pass pass:"$GITHUB_SHA" -nosalt </dev/zero 2>/dev/null) || true)
+              | shuf --random-source=<(head -c 1048576 /dev/zero \
+                  | openssl enc -aes-256-ctr -pass pass:"$GITHUB_SHA" -nosalt 2>/dev/null) || true)
             half=$(( $(echo "$ranked" | grep -c . || true) / 2 ))
             { echo "$ranked" | head -n "$half"; echo "$unranked"; echo "$ranked" | tail -n +$((half + 1)); }
           }
