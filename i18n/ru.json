@@ -4556,5 +4556,23 @@
         "description": "An elegant, minimalist Arch Linux dashboard with precision typography, day progress, system vitals, online quotes, and app launcher"
       }
     }
+  },
+  "panels": {
+    "simonschubert/day-ahead": {
+      "name": "ваш день",
+      "description": "Свайп вниз — и весь день перед вами: время, ближайший будильник, события на сегодня и завтра и уведомления по приложениям",
+      "source": {
+        "name": "day ahead",
+        "description": "Swipe down for your day: the time, the next alarm, today's and tomorrow's events, and notifications grouped by app"
+      }
+    },
+    "simonschubert/letters": {
+      "name": "буквы",
+      "description": "Список приложений по первой букве: нажмите на букву, чтобы увидеть её приложения, недавние сверху, и ищите по мере ввода",
+      "source": {
+        "name": "letters",
+        "description": "An app drawer by first letter: tap a letter for its apps, the ones you used last along the top, and search as you type"
+      }
+    }
   }
 }
