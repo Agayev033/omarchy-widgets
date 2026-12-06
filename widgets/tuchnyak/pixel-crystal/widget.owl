@@ -1,21 +1,19 @@
-// Obsidian: a beautiful 8-bit launcher button built around the crystal from the app's icon.
+// pixel crystal: an 8-bit launcher button for Obsidian, built around a crystal.
 // Every size has its own composition:
 //   1×1      the crystal alone, bobbing, with glints
-//   1×2      the crystal over rising motes, "OBSIDIAN" under it
+//   1×2      the crystal over rising motes, "NOTES" under it
 //   2×1      the crystal beside the name
 //   2×2      the crystal in a pulsing halo with glints orbiting it, the name below
 //   4×1, 4×2+ a floating crystal over a ground of smaller shards (no name)
 //   1×3+, 2×4+  the crystal low, a column of light rising from it (no name)
 //   3×3+     Obsidian's graph view: nodes and links drifting round the crystal (no name)
 // Tap opens Obsidian (or its Play page).
-widget "obsidian" {
-  page: 1
-  order: 64
+widget "pixel crystal" {
   size: 2x2
   minSize: 1x1
   padding: 0
   background: transparent
-  meta { owl: 19; description: "A beautiful Obsidian launcher: the icon's crystal in pixel art, composed differently at every tile size. Tap to open Obsidian."; version: "1.0"; license: "MIT"; category: "productivity" }
+  meta { owl: 19; description: "An 8-bit crystal that opens Obsidian, composed differently at every tile size, with a NOTES plate when there's room"; version: "1.0.1"; license: "MIT"; category: "productivity" }
 
   source modes = android.modes
   source apps = android.apps
@@ -254,12 +252,12 @@ ollllmmmmo
 
       // the name: only where there's little else (small sizes)
       if lblBottom {
-        text("OBSIDIAN", width / 2, height - lfs / 2 - 3, size: lfs, color: foreground, font: pixelFont, align: center)
+        text("NOTES", width / 2, height - lfs / 2 - 3, size: lfs, color: foreground, font: pixelFont, align: center)
       }
       if mode == "strip" {
         let tx = gx + cw + 8
         let tfs = clamp(floor((width - tx - 4) / 8), 5, 11)
-        text("OBSIDIAN", tx, height / 2, size: tfs, color: foreground, font: pixelFont)
+        text("NOTES", tx, height / 2, size: tfs, color: foreground, font: pixelFont)
       }
     }
   }
