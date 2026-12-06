@@ -2,7 +2,7 @@ widget "app folder" {
   meta {
     owl: 21
     description: "Organize selected apps in a customizable, searchable home-screen folder."
-    version: "1.0.1"
+    version: "1.1"
     license: "MIT"
     category: "home"
   }
@@ -102,7 +102,7 @@ widget "app folder" {
     }
   }
 
-  fps: expanded && (entrance < 1 || editorChanging || reveal < 1) ? 60 : 0
+  fps: expanded && (entrance < 1 || editorChanging || reveal < 1) ? 60 : 5
 
   every frame {
     if expanded {
@@ -181,7 +181,18 @@ widget "app folder" {
                     radius: 8 * corners
                     align: center
                     gap: 6
-                    onTap: { if !editing { open(a.key) } }
+                    onTap: {
+                      if !editing {
+                        open(a.key)
+                        expanded = false
+                        editing = false
+                        editTarget = false
+                        editProgress = 0
+                        actionKey = ""
+                        entrance = 1
+                        reveal = 1
+                      }
+                    }
                     AppTile { app: a; iconSize: popupIconSize }
                     if editing {
                       Row {
