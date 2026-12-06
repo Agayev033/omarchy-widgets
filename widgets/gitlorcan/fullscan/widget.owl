@@ -2,9 +2,9 @@ widget "Fullscan" {
   size: 6x4
   minSize: 4x3
   padding: 0
-  fps: 12
+  fps: modes.saver ? 6 : 12
 
-  meta { owl: 28; description: "A live 3D globe of world news, conflicts and disasters, scored by threat level, with a classified feed, live channels, an AI analyst, a daily brief and alerts."; version: "1.0"; license: "MIT"; category: "news" }
+  meta { owl: 28; description: "A live 3D globe of world news, conflicts and disasters, scored by threat level, with a classified feed, live channels, a daily brief, alerts and an AI analyst (TypeSafe, with your own key)."; version: "1.0.1"; license: "MIT"; category: "news" }
 
   // GDACS is fetched with curl: Android's own request to it times out
   requires { pacman: ["curl", "python"] }
@@ -80,7 +80,7 @@ widget "Fullscan" {
         s, u, dp = feed
         main = s in MAIN
         try:
-            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (Linux; Android) Fullscan"})
+            req = urllib.request.Request(u, headers={"User-Agent": "Fullscan/1.0.1"})
             body = urllib.request.urlopen(req, timeout=20).read(600000).decode("utf-8", "replace")
         except Exception: return []
         out = []
@@ -106,6 +106,7 @@ widget "Fullscan" {
   source quakesD = http(zoomIn ? "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson" : null) every 10m json timeout 30s
   source here = android.location
   source now = clock every 1m
+  source modes = android.modes
 
   // ── settings ───────────────────────────────────────────────────────────────
   state alertLevel = 2 persist     // 0 every update, 1 elevated+, 2 high+, 3 critical only
