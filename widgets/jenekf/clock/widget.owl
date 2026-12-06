@@ -1,11 +1,9 @@
-widget "clock" {
-  page: 1
-  order: 2
+widget "pixel clock" {
   size: 3x2
   minSize: 2x2
 
   // Пиксельный вид + настройки: цвет надписей, секунды, дата. Часы по центру.
-  meta { owl: 16; description: "Pixel-style clock: HH:mm with optional seconds, a date line, and a text-color choice"; version: "1.0"; license: "MIT"; category: "time" }
+  meta { owl: 16; description: "Pixel-style clock: HH:mm with optional seconds, a date line, and a text-color choice"; version: "1.0.1"; license: "MIT"; category: "time" }
 
   // Никаких shell-команд: встроенный источник clock, внешних пакетов не нужно.
   // Пиксельный шрифт (Press Start 2P, OFL) качается один раз по https; до загрузки показывается обычный шрифт.
