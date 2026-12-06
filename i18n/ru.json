@@ -656,7 +656,7 @@
         "description": "Your open Fizzy cards by board and column: golden and stalled views, search, close with undo, quick add, and a demo to try it first"
       }
     },
-    "fortrest-jr/yandex-music-remote": {
+    "fortrest-jr/music-remote": {
       "name": "Пульт Яндекс Музыки",
       "description": "Неофициальный пульт для Яндекс Музыки, не связан с Яндексом: пауза, назад, вперёд, лайк и текущий трек поверх обложки. Без аккаунта и токена.",
       "source": {

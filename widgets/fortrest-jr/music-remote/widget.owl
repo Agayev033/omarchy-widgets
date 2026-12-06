@@ -1,13 +1,13 @@
-widget "Yandex Music Remote" {
+widget "music remote" {
   size: 2x2
   minSize: 2x2
   padding: 0
 
-  meta { description: "Unofficial remote for Yandex Music, not affiliated with Yandex: play/pause, previous, next, like and the current track over its cover. No account or token."; version: "1.0"; license: "MIT"; category: "media"; owl: 23 }
+  meta { description: "A remote for Yandex Music (unofficial): play/pause, previous, next, like and the current track over its cover. No account or token."; version: "1.0.1"; license: "MIT"; category: "media"; owl: 23 }
 
   strings {
-    en { app: "Yandex Music"; open: "open"; access: "allow access"; missing: "not installed" }
-    ru { app: "Я.Музыка"; open: "открыть"; access: "дать доступ"; missing: "не установлена" }
+    en { app: "Music"; open: "open"; access: "allow access"; missing: "not installed" }
+    ru { app: "Музыка"; open: "открыть"; access: "дать доступ"; missing: "не установлена" }
   }
 
   source m = android.media
