@@ -504,6 +504,14 @@
         "description": "F1 calendar: next race countdown, results, driver and team standings"
       }
     },
+    "defiraider/phone-thermal": {
+      "name": "temperatura del móvil",
+      "description": "El nivel de batería y la temperatura del móvil según Android, en ámbar desde 38 °C y en rojo desde 42 °C para que se note cuando se calienta.",
+      "source": {
+        "name": "phone-thermal",
+        "description": "The phone's battery level and temperature from Android, amber from 38°C and red from 42°C so a hot run shows."
+      }
+    },
     "dekanbro/cacademo": {
       "name": "cacademo",
       "description": "Demos de libcaca en un mosaico. Empieza en pausa, así que no hace nada hasta que pulses reproducir.",

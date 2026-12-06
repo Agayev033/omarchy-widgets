@@ -504,6 +504,14 @@
         "description": "F1 calendar: next race countdown, results, driver and team standings"
       }
     },
+    "defiraider/phone-thermal": {
+      "name": "telefon sıcaklığı",
+      "description": "Telefonun pil seviyesi ve sıcaklığı Android'den; ısınma fark edilsin diye 38 °C'den itibaren sarı, 42 °C'den itibaren kırmızı.",
+      "source": {
+        "name": "phone-thermal",
+        "description": "The phone's battery level and temperature from Android, amber from 38°C and red from 42°C so a hot run shows."
+      }
+    },
     "dekanbro/cacademo": {
       "name": "cacademo",
       "description": "Bir karede libcaca demoları. Duraklatılmış başlar, oynat'a basana kadar sessiz kalır.",

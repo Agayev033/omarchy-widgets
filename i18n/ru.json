@@ -504,6 +504,14 @@
         "description": "F1 calendar: next race countdown, results, driver and team standings"
       }
     },
+    "defiraider/phone-thermal": {
+      "name": "температура телефона",
+      "description": "Заряд и температура батареи телефона из Android: жёлтый от 38 °C и красный от 42 °C, чтобы перегрев был заметен.",
+      "source": {
+        "name": "phone-thermal",
+        "description": "The phone's battery level and temperature from Android, amber from 38°C and red from 42°C so a hot run shows."
+      }
+    },
     "dekanbro/cacademo": {
       "name": "cacademo",
       "description": "Демо libcaca в плитке. Запускается на паузе, поэтому молчит, пока вы не нажмёте воспроизведение.",

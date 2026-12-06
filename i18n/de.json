@@ -504,6 +504,14 @@
         "description": "F1 calendar: next race countdown, results, driver and team standings"
       }
     },
+    "defiraider/phone-thermal": {
+      "name": "handy-temperatur",
+      "description": "Akkustand und Temperatur des Handys von Android, gelb ab 38 °C und rot ab 42 °C, damit ein heißer Lauf auffällt.",
+      "source": {
+        "name": "phone-thermal",
+        "description": "The phone's battery level and temperature from Android, amber from 38°C and red from 42°C so a hot run shows."
+      }
+    },
     "dekanbro/cacademo": {
       "name": "cacademo",
       "description": "libcaca-Demos in einer Kachel. Startet pausiert und bleibt still, bis du auf Play drückst.",

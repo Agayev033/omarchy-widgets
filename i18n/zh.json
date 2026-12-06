@@ -504,6 +504,14 @@
         "description": "F1 calendar: next race countdown, results, driver and team standings"
       }
     },
+    "defiraider/phone-thermal": {
+      "name": "手机温度",
+      "description": "来自 Android 的手机电量和温度，38 °C 起显示琥珀色，42 °C 起显示红色，发热一目了然。",
+      "source": {
+        "name": "phone-thermal",
+        "description": "The phone's battery level and temperature from Android, amber from 38°C and red from 42°C so a hot run shows."
+      }
+    },
     "dekanbro/cacademo": {
       "name": "cacademo",
       "description": "方块中的 libcaca 演示。启动时处于暂停状态，按下播放前保持安静。",

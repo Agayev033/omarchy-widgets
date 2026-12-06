@@ -504,6 +504,14 @@
         "description": "F1 calendar: next race countdown, results, driver and team standings"
       }
     },
+    "defiraider/phone-thermal": {
+      "name": "suhu ponsel",
+      "description": "Level baterai dan suhu ponsel dari Android, kuning mulai 38 °C dan merah mulai 42 °C agar ponsel yang panas terlihat.",
+      "source": {
+        "name": "phone-thermal",
+        "description": "The phone's battery level and temperature from Android, amber from 38°C and red from 42°C so a hot run shows."
+      }
+    },
     "dekanbro/cacademo": {
       "name": "cacademo",
       "description": "Demo libcaca dalam satu ubin. Mulai dalam keadaan jeda, jadi tetap diam sampai kamu menekan putar.",
