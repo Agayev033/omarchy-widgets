@@ -1,5 +1,5 @@
 app "2048 merge" {
-  meta { owl: 22; description: "2048: swipe to slide the tiles, merge equal ones, and keep going as long as the board has room"; version: "1.0"; license: "MIT"; category: "games" }
+  meta { owl: 22; description: "2048: swipe to slide the tiles, merge equal ones, and keep going as long as the board has room"; version: "1.0.1"; license: "MIT"; category: "games" }
 
   // A header of its own, drawn to the top edge, around the cutout.
   title: ""
@@ -46,8 +46,8 @@ app "2048 merge" {
   let RIGHT = [[3, 2, 1, 0], [7, 6, 5, 4], [11, 10, 9, 8], [15, 14, 13, 12]]
   let UP = [[0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15]]
   let DOWN = [[12, 8, 4, 0], [13, 9, 5, 1], [14, 10, 6, 2], [15, 11, 7, 3]]
-  // 60 while a move plays, a few otherwise, so an idle board costs little
-  fps: anim < 2 ? 60 : 6
+  // 60 while a move plays, none while the board is still
+  fps: anim < 2 ? 60 : 0
 
   on newGame {
     if newGame > 0 {
