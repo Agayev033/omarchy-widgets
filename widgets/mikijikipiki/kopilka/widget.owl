@@ -2,7 +2,7 @@ widget "kopilka" {
   size: 6x5
   minSize: 4x4
 
-  meta { description: "Копилка-кликер в духе банковской карты: деньги капают в секунду по ставке в час, старт и стоп, ежедневное пополнение, цель и свой реальный баланс"; version: "1.1"; license: "MIT"; category: "fun"; owl: 29 }
+  meta { description: "A piggy bank clicker styled as a card: money drips in every second at an hourly rate, start and stop, a daily top-up, a goal and your real balance"; version: "1.1.1"; license: "MIT"; category: "fun"; owl: 29 }
 
   // Баланс и настройки переживают перезапуск, как настоящий счёт.
   state balance = 0 persist
@@ -52,14 +52,14 @@ widget "kopilka" {
       padding: 8
       gap: 8
 
-      // Карта как у банка, только зелёная, своя и «не банк».
+      // Карта в цветах темы, своя и «не банк».
       Box {
         weight: 1
         fill: width
         padding: 14
         radius: 26 * corners
         clip: true
-        background: linear(0, 0, 1, 1, ["#0A5A1E", "#12852C", "#2BB84A"])
+        background: linear(0, 0, 1, 1, [mix(accent, #000000, 0.6), mix(accent, #000000, 0.42), mix(accent, #000000, 0.22)])
 
         // Круги на карте, как у банковской карточки.
         Box { size: 190; radius: 95; background: alpha(#FFFFFF, 0.05); align: topEnd; offset: [55, -90] }
@@ -113,8 +113,8 @@ widget "kopilka" {
               }
               Row {
                 gap: 6
-                Text { text: running ? "■" : "▶"; fontSize: 11; color: running ? #FFFFFF : "#0A5A1E" }
-                Text { text: running ? "Стоп" : "Старт"; fontSize: 14; fontWeight: 800; color: running ? #FFFFFF : "#0A5A1E" }
+                Text { text: running ? "■" : "▶"; fontSize: 11; color: running ? #FFFFFF : mix(accent, #000000, 0.6) }
+                Text { text: running ? "Стоп" : "Старт"; fontSize: 14; fontWeight: 800; color: running ? #FFFFFF : mix(accent, #000000, 0.6) }
               }
             }
           }
@@ -153,7 +153,7 @@ widget "kopilka" {
           Box {
             size: 44
             radius: 22
-            background: dailyReady ? "#21A038" : alpha(surface, 0.9)
+            background: dailyReady ? mix(accent, #000000, 0.35) : alpha(surface, 0.9)
             border: dailyReady ? 0 : 1
             borderColor: alpha(border, 0.8)
             align: center
@@ -230,7 +230,7 @@ widget "kopilka" {
         Box {
           padding: [12, 8]
           radius: 12 * corners
-          background: "#21A038"
+          background: mix(accent, #000000, 0.35)
           align: center
           onTap: settings = false
           Text { text: "Готово"; fontWeight: 800; color: #FFFFFF }
