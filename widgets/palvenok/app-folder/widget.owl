@@ -2,7 +2,7 @@ widget "app folder" {
   meta {
     owl: 21
     description: "Organize selected apps in a customizable, searchable home-screen folder."
-    version: "1.4.0"
+    version: "1.4.1"
     license: "MIT"
     category: "home"
   }
@@ -84,8 +84,6 @@ widget "app folder" {
       Text { text: app.name; style: small; align: center; maxLines: 2 }
     }
   }
-
-  fps: expanded ? 60 : 0
 
   onTap: { expanded = true; editing = false; actionKey = "" }
 
