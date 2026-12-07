@@ -4678,6 +4678,14 @@
         "description": "An app drawer by first letter: tap a letter for its apps, the ones you used last along the top, and search as you type"
       }
     },
+    "simonschubert/riffle": {
+      "name": "翻阅",
+      "description": "你的应用排成安静的一列名字：拇指沿边缘的字母滑动，字母朝它鼓起，列表随之跳到那里。星标应用在顶部，输入即搜索",
+      "source": {
+        "name": "riffle",
+        "description": "Your apps as one quiet column of names: run a thumb down the letters on the edge and they swell toward it, jumping the list there. Starred apps on top, search as you type"
+      }
+    },
     "simonschubert/sorted": {
       "name": "自动整理",
       "description": "会自己整理的应用抽屉：按应用类型分文件夹，最常用的排在前面，顶部是建议和新安装的应用；一个应用可以同时在几个文件夹里",

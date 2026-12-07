@@ -4678,6 +4678,14 @@
         "description": "An app drawer by first letter: tap a letter for its apps, the ones you used last along the top, and search as you type"
       }
     },
+    "simonschubert/riffle": {
+      "name": "kaydır",
+      "description": "Uygulamaların sakin tek bir isim sütunu olarak: başparmağını kenardaki harflerde gezdir, harfler ona doğru kabarır ve liste oraya atlar. Yıldızlılar üstte, yazarken arama",
+      "source": {
+        "name": "riffle",
+        "description": "Your apps as one quiet column of names: run a thumb down the letters on the edge and they swell toward it, jumping the list there. Starred apps on top, search as you type"
+      }
+    },
     "simonschubert/sorted": {
       "name": "düzenli",
       "description": "Kendini düzenleyen bir uygulama çekmecesi: uygulama türüne göre klasörler, en çok kullanılanlar önde, üstte öneriler ve yeni uygulamalar; bir uygulama birden fazla klasörde olabilir",

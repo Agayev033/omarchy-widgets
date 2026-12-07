@@ -4678,6 +4678,14 @@
         "description": "An app drawer by first letter: tap a letter for its apps, the ones you used last along the top, and search as you type"
       }
     },
+    "simonschubert/riffle": {
+      "name": "листать",
+      "description": "Приложения одной спокойной колонкой названий: проведите пальцем по буквам у края, они выгибаются к нему, а список прыгает туда. Избранное сверху, поиск по мере ввода",
+      "source": {
+        "name": "riffle",
+        "description": "Your apps as one quiet column of names: run a thumb down the letters on the edge and they swell toward it, jumping the list there. Starred apps on top, search as you type"
+      }
+    },
     "simonschubert/sorted": {
       "name": "по полочкам",
       "description": "Меню приложений, которое сортирует себя само: папки по типу приложений, самые используемые первыми, сверху предложения и новые приложения; одно приложение может быть в нескольких папках",

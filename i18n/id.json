@@ -4678,6 +4678,14 @@
         "description": "An app drawer by first letter: tap a letter for its apps, the ones you used last along the top, and search as you type"
       }
     },
+    "simonschubert/riffle": {
+      "name": "telusuri",
+      "description": "Aplikasimu sebagai satu kolom nama yang tenang: geser jempol di huruf-huruf di tepi, huruf itu menggembung ke arahnya dan daftar melompat ke sana. Berbintang di atas, cari sambil mengetik",
+      "source": {
+        "name": "riffle",
+        "description": "Your apps as one quiet column of names: run a thumb down the letters on the edge and they swell toward it, jumping the list there. Starred apps on top, search as you type"
+      }
+    },
     "simonschubert/sorted": {
       "name": "tertata",
       "description": "Laci aplikasi yang menata dirinya sendiri: folder menurut jenis aplikasi, yang paling sering dipakai di depan, dengan saran dan aplikasi baru di atas; satu aplikasi bisa ada di beberapa folder",

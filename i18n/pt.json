@@ -4678,6 +4678,14 @@
         "description": "An app drawer by first letter: tap a letter for its apps, the ones you used last along the top, and search as you type"
       }
     },
+    "simonschubert/riffle": {
+      "name": "folhear",
+      "description": "Seus apps numa coluna calma de nomes: deslize o polegar pelas letras da borda e elas se curvam em direção a ele, levando a lista até lá. Favoritos no topo, busca ao digitar",
+      "source": {
+        "name": "riffle",
+        "description": "Your apps as one quiet column of names: run a thumb down the letters on the edge and they swell toward it, jumping the list there. Starred apps on top, search as you type"
+      }
+    },
     "simonschubert/sorted": {
       "name": "organizado",
       "description": "Uma gaveta de apps que se organiza sozinha: pastas por tipo de app, as mais usadas primeiro, com sugestões e apps novos no topo; um app pode estar em várias",
