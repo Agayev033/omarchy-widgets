@@ -1028,3 +1028,13 @@
 {"a": "simonschubert/bastion", "b": "simonschubert/cryptdeck", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 41, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
 {"a": "simonschubert/voxel-rally", "b": "simonschubert/wildkin", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 41, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
 {"a": "simonschubert/fox-lanes", "b": "simonschubert/pixel-pinball", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 41, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
+{"a": "nikitaseroun-ux/now-playing", "b": "simonschubert/couch", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 42, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
+{"a": "nikitaseroun-ux/now-playing", "b": "simonschubert/climbing", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 42, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "nikitaseroun-ux/now-playing", "b": "avilbopalia/2048-merge", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "B"}, "round": 42, "model": "claude-sonnet", "looks": 1.0, "useful": 0.5}
+{"a": "nikitaseroun-ux/now-playing", "b": "ssalentin/koffan", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 42, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "nikitaseroun-ux/now-playing", "b": "simonschubert/power-atlas", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 42, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "nikitaseroun-ux/now-playing", "b": "placq/reader", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 42, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
+{"a": "nikitaseroun-ux/now-playing", "b": "bashln/mahjong", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "B"}, "round": 42, "model": "claude-sonnet", "looks": 0.0, "useful": 0.5}
+{"a": "nikitaseroun-ux/now-playing", "b": "simonschubert/lantern", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "B"}, "round": 42, "model": "claude-sonnet", "looks": 0.0, "useful": 0.5}
+{"a": "nikitaseroun-ux/now-playing", "b": "simonschubert/fox-lanes", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 42, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "nikitaseroun-ux/now-playing", "b": "simonschubert/skyline-bay", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 42, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
