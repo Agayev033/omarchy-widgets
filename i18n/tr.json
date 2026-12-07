@@ -4680,7 +4680,7 @@
     },
     "simonschubert/fan": {
       "name": "yelpaze",
-      "description": "Tek başparmak için bir uygulama çekmecesi: uygulamalar başparmağının durduğu köşenin etrafındaki yaylarda, harfler dış halkada. Harfler boyunca kaydır, daha fazlası için yayları çevir; sol ya da sağ el",
+      "description": "Tek başparmak için bir uygulama çekmecesi: uygulamalar başparmağının durduğu köşenin etrafındaki yaylarda, harfler dış halkada. Harflerde kaydır, yayları çevir; sol ya da sağ el",
       "source": {
         "name": "fan",
         "description": "An app drawer for one thumb: apps on arcs around the corner your thumb rests in, letters on the outer ring. Slide along the letters, swing the arcs for more; left or right hand"
@@ -4720,7 +4720,7 @@
     },
     "simonschubert/spectrum": {
       "name": "tayf",
-      "description": "Uygulamaların simgelerinin rengine göre sıralanır, böylece çekmece bir gökkuşağı gibi görünür: kırmızıdan mora, sonra beyazdan siyaha. Bir renge atlamak için başparmağını kenardaki renk şeridinde gezdir",
+      "description": "Uygulamalar simgelerinin rengine göre sıralanır, çekmece bir gökkuşağı gibi görünür: kırmızıdan mora, sonra beyazdan siyaha. Bir renge atlamak için kenardaki renk şeridinde gezdir",
       "source": {
         "name": "spectrum",
         "description": "Your apps sorted by the colour of their icons, so the drawer reads as a rainbow: red to violet, then white to black. Run a thumb down the colour strip on the edge to jump to a colour"

@@ -4680,7 +4680,7 @@
     },
     "simonschubert/fan": {
       "name": "веер",
-      "description": "Меню приложений для одного большого пальца: приложения на дугах вокруг угла, где лежит палец, буквы на внешнем кольце. Ведите по буквам, поворачивайте дуги, чтобы увидеть больше; для левой или правой руки",
+      "description": "Меню приложений для одного большого пальца: приложения на дугах вокруг угла, где лежит палец, буквы на внешнем кольце. Ведите по буквам, поворачивайте дуги; для левой или правой руки",
       "source": {
         "name": "fan",
         "description": "An app drawer for one thumb: apps on arcs around the corner your thumb rests in, letters on the outer ring. Slide along the letters, swing the arcs for more; left or right hand"

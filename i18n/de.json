@@ -4680,7 +4680,7 @@
     },
     "simonschubert/fan": {
       "name": "fächer",
-      "description": "Eine App-Übersicht für einen Daumen: Apps auf Bögen um die Ecke, in der dein Daumen ruht, Buchstaben auf dem äußeren Ring. Fahr die Buchstaben entlang, schwenk die Bögen für mehr; für links oder rechts",
+      "description": "Eine App-Übersicht für einen Daumen: Apps auf Bögen um die Ecke, in der dein Daumen ruht, Buchstaben auf dem äußeren Ring. Fahr die Buchstaben entlang, schwenk die Bögen; für links oder rechts",
       "source": {
         "name": "fan",
         "description": "An app drawer for one thumb: apps on arcs around the corner your thumb rests in, letters on the outer ring. Slide along the letters, swing the arcs for more; left or right hand"
@@ -4720,7 +4720,7 @@
     },
     "simonschubert/spectrum": {
       "name": "spektrum",
-      "description": "Deine Apps nach der Farbe ihrer Symbole sortiert, sodass die App-Übersicht wie ein Regenbogen aussieht: von Rot bis Violett, dann von Weiß bis Schwarz. Fahr mit dem Daumen den Farbstreifen am Rand entlang, um zu einer Farbe zu springen",
+      "description": "Deine Apps nach der Farbe ihrer Symbole sortiert, wie ein Regenbogen: Rot bis Violett, dann Weiß bis Schwarz. Fahr mit dem Daumen den Farbstreifen am Rand entlang, um zu einer Farbe zu springen",
       "source": {
         "name": "spectrum",
         "description": "Your apps sorted by the colour of their icons, so the drawer reads as a rainbow: red to violet, then white to black. Run a thumb down the colour strip on the edge to jump to a colour"

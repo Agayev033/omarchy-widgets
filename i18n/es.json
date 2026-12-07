@@ -4680,7 +4680,7 @@
     },
     "simonschubert/fan": {
       "name": "abanico",
-      "description": "Un cajón de apps para un pulgar: apps en arcos alrededor de la esquina donde descansa tu pulgar, letras en el anillo exterior. Desliza por las letras y gira los arcos para ver más; para zurdos o diestros",
+      "description": "Un cajón de apps para un pulgar: apps en arcos alrededor de la esquina donde descansa tu pulgar, letras en el anillo exterior. Desliza por las letras y gira los arcos; para zurdos o diestros",
       "source": {
         "name": "fan",
         "description": "An app drawer for one thumb: apps on arcs around the corner your thumb rests in, letters on the outer ring. Slide along the letters, swing the arcs for more; left or right hand"
@@ -4720,7 +4720,7 @@
     },
     "simonschubert/spectrum": {
       "name": "espectro",
-      "description": "Tus apps ordenadas por el color de sus iconos, así el cajón se lee como un arcoíris: del rojo al violeta, luego del blanco al negro. Desliza el pulgar por la franja de colores del borde para saltar a un color",
+      "description": "Tus apps ordenadas por el color de sus iconos, como un arcoíris: del rojo al violeta, luego del blanco al negro. Desliza el pulgar por la franja de colores del borde para saltar a un color",
       "source": {
         "name": "spectrum",
         "description": "Your apps sorted by the colour of their icons, so the drawer reads as a rainbow: red to violet, then white to black. Run a thumb down the colour strip on the edge to jump to a colour"

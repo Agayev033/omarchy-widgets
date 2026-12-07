@@ -4720,7 +4720,7 @@
     },
     "simonschubert/spectrum": {
       "name": "spektrum",
-      "description": "Aplikasimu diurutkan menurut warna ikonnya, jadi laci aplikasi terlihat seperti pelangi: merah sampai ungu, lalu putih sampai hitam. Geser jempol di sepanjang strip warna di tepi untuk lompat ke satu warna",
+      "description": "Aplikasimu diurutkan menurut warna ikonnya, seperti pelangi: merah sampai ungu, lalu putih sampai hitam. Geser jempol di sepanjang strip warna di tepi untuk lompat ke satu warna",
       "source": {
         "name": "spectrum",
         "description": "Your apps sorted by the colour of their icons, so the drawer reads as a rainbow: red to violet, then white to black. Run a thumb down the colour strip on the edge to jump to a colour"
