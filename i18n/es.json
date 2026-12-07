@@ -4662,12 +4662,36 @@
     }
   },
   "panels": {
+    "simonschubert/bloom": {
+      "name": "florecer",
+      "description": "Un cajón de apps donde los iconos crecen con el uso: las apps que más abres son las más grandes y las que nunca abres quedan pequeñas al final. Sigue lo que usas ahora",
+      "source": {
+        "name": "bloom",
+        "description": "An app drawer where icons grow with use: the apps you open most are the biggest, the ones you never open sit small at the end. It follows what you use now"
+      }
+    },
     "simonschubert/day-ahead": {
       "name": "tu día",
       "description": "Desliza hacia abajo para ver tu día: la hora, la próxima alarma, los eventos de hoy y mañana y las notificaciones agrupadas por app",
       "source": {
         "name": "day ahead",
         "description": "Swipe down for your day: the time, the next alarm, today's and tomorrow's events, and notifications grouped by app"
+      }
+    },
+    "simonschubert/fan": {
+      "name": "abanico",
+      "description": "Un cajón de apps para un pulgar: apps en arcos alrededor de la esquina donde descansa tu pulgar, letras en el anillo exterior. Desliza por las letras y gira los arcos para ver más; para zurdos o diestros",
+      "source": {
+        "name": "fan",
+        "description": "An app drawer for one thumb: apps on arcs around the corner your thumb rests in, letters on the outer ring. Slide along the letters, swing the arcs for more; left or right hand"
+      }
+    },
+    "simonschubert/hive": {
+      "name": "colmena",
+      "description": "Tus apps en un panal bajo una lupa: las más usadas grandes en el centro, el resto encogiéndose hacia los bordes. Arrastra para recorrerlo y separa dos dedos para verlas todas",
+      "source": {
+        "name": "hive",
+        "description": "Your apps on a honeycomb under a lens: the most used ones big in the middle, the rest shrinking toward the edges. Drag to roam it, pinch out to see them all"
       }
     },
     "simonschubert/letters": {

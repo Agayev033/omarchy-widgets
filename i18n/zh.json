@@ -4662,12 +4662,36 @@
     }
   },
   "panels": {
+    "simonschubert/bloom": {
+      "name": "绽放",
+      "description": "一个图标随使用而长大的应用抽屉：最常打开的应用最大，从不打开的小小地排在最后。它跟着你现在的使用习惯走",
+      "source": {
+        "name": "bloom",
+        "description": "An app drawer where icons grow with use: the apps you open most are the biggest, the ones you never open sit small at the end. It follows what you use now"
+      }
+    },
     "simonschubert/day-ahead": {
       "name": "今日",
       "description": "下滑查看你的一天：时间、下一个闹钟、今天和明天的日程，以及按应用分组的通知",
       "source": {
         "name": "day ahead",
         "description": "Swipe down for your day: the time, the next alarm, today's and tomorrow's events, and notifications grouped by app"
+      }
+    },
+    "simonschubert/fan": {
+      "name": "扇形",
+      "description": "为单手拇指设计的应用抽屉：应用排在拇指所在角落周围的弧线上，字母在外圈。沿着字母滑动，转动弧线看更多；左手右手都行",
+      "source": {
+        "name": "fan",
+        "description": "An app drawer for one thumb: apps on arcs around the corner your thumb rests in, letters on the outer ring. Slide along the letters, swing the arcs for more; left or right hand"
+      }
+    },
+    "simonschubert/hive": {
+      "name": "蜂巢",
+      "description": "你的应用排在放大镜下的蜂巢上：最常用的大大地在中间，其余的往边缘缩小。拖动来浏览，双指张开看全部",
+      "source": {
+        "name": "hive",
+        "description": "Your apps on a honeycomb under a lens: the most used ones big in the middle, the rest shrinking toward the edges. Drag to roam it, pinch out to see them all"
       }
     },
     "simonschubert/letters": {

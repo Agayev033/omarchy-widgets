@@ -4662,12 +4662,36 @@
     }
   },
   "panels": {
+    "simonschubert/bloom": {
+      "name": "mekar",
+      "description": "Laci aplikasi tempat ikon tumbuh seiring pemakaian: aplikasi yang paling sering kamu buka paling besar, yang tak pernah dibuka kecil di akhir. Mengikuti apa yang kamu pakai sekarang",
+      "source": {
+        "name": "bloom",
+        "description": "An app drawer where icons grow with use: the apps you open most are the biggest, the ones you never open sit small at the end. It follows what you use now"
+      }
+    },
     "simonschubert/day-ahead": {
       "name": "harimu",
       "description": "Geser ke bawah untuk harimu: jam, alarm berikutnya, acara hari ini dan besok, serta notifikasi dikelompokkan per aplikasi",
       "source": {
         "name": "day ahead",
         "description": "Swipe down for your day: the time, the next alarm, today's and tomorrow's events, and notifications grouped by app"
+      }
+    },
+    "simonschubert/fan": {
+      "name": "kipas",
+      "description": "Laci aplikasi untuk satu jempol: aplikasi di busur sekitar sudut tempat jempolmu bertumpu, huruf di cincin luar. Geser di sepanjang huruf, putar busur untuk lebih banyak; tangan kiri atau kanan",
+      "source": {
+        "name": "fan",
+        "description": "An app drawer for one thumb: apps on arcs around the corner your thumb rests in, letters on the outer ring. Slide along the letters, swing the arcs for more; left or right hand"
+      }
+    },
+    "simonschubert/hive": {
+      "name": "sarang",
+      "description": "Aplikasimu di sarang lebah di bawah lensa: yang paling sering dipakai besar di tengah, sisanya mengecil ke tepi. Geser untuk menjelajah, renggangkan dua jari untuk melihat semuanya",
+      "source": {
+        "name": "hive",
+        "description": "Your apps on a honeycomb under a lens: the most used ones big in the middle, the rest shrinking toward the edges. Drag to roam it, pinch out to see them all"
       }
     },
     "simonschubert/letters": {

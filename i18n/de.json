@@ -4662,12 +4662,36 @@
     }
   },
   "panels": {
+    "simonschubert/bloom": {
+      "name": "blüte",
+      "description": "Eine App-Übersicht, in der Symbole mit der Nutzung wachsen: die Apps, die du am meisten öffnest, sind am größten, die nie geöffneten liegen klein am Ende. Sie folgt dem, was du gerade nutzt",
+      "source": {
+        "name": "bloom",
+        "description": "An app drawer where icons grow with use: the apps you open most are the biggest, the ones you never open sit small at the end. It follows what you use now"
+      }
+    },
     "simonschubert/day-ahead": {
       "name": "dein tag",
       "description": "Nach unten wischen für deinen Tag: die Uhrzeit, der nächste Wecker, Termine von heute und morgen und Benachrichtigungen nach App gruppiert",
       "source": {
         "name": "day ahead",
         "description": "Swipe down for your day: the time, the next alarm, today's and tomorrow's events, and notifications grouped by app"
+      }
+    },
+    "simonschubert/fan": {
+      "name": "fächer",
+      "description": "Eine App-Übersicht für einen Daumen: Apps auf Bögen um die Ecke, in der dein Daumen ruht, Buchstaben auf dem äußeren Ring. Fahr die Buchstaben entlang, schwenk die Bögen für mehr; für links oder rechts",
+      "source": {
+        "name": "fan",
+        "description": "An app drawer for one thumb: apps on arcs around the corner your thumb rests in, letters on the outer ring. Slide along the letters, swing the arcs for more; left or right hand"
+      }
+    },
+    "simonschubert/hive": {
+      "name": "wabe",
+      "description": "Deine Apps auf einer Honigwabe unter einer Lupe: die meistgenutzten groß in der Mitte, der Rest wird zum Rand hin kleiner. Zieh, um herumzuwandern, und zieh zwei Finger auseinander, um alle zu sehen",
+      "source": {
+        "name": "hive",
+        "description": "Your apps on a honeycomb under a lens: the most used ones big in the middle, the rest shrinking toward the edges. Drag to roam it, pinch out to see them all"
       }
     },
     "simonschubert/letters": {
