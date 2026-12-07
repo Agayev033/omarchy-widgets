@@ -1,5 +1,5 @@
-app "диспетчер" {
-  meta { owl: 29; description: "Cyclone: фоновые процессы Linux — память, CPU, kill, фильтр"; version: "1.2"; license: "MIT"; category: "system" }
+app "dispatcher" {
+  meta { owl: 29; description: "The Linux processes in the launcher, by memory or CPU, with a name filter, a CPU hog warning, kill buttons and an ask-the-agent button."; version: "1.2.1"; license: "MIT"; category: "system" }
   title: "диспетчер"
   icon: """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
     <rect width="256" height="256" rx="56" fill="#181615"/>
@@ -26,10 +26,10 @@ app "диспетчер" {
 
   // ===== источник =====
   let sortKey = sort == "rss" ? "rss" : "pcpu"
-  source procs = cmd("ps -eo pid=,comm=,rss=,pcpu=,etimes= --sort=-${sh(sortKey)} | head -60") every 5s timeout 10s status
+  source procs = cmd("ps -eo pid=,comm=,rss=,pcpu=,etimes= --sort=-${sh(sortKey)} | head -60") every 10s timeout 10s status
 
   let rows = lines(procs).map(l => words(l)).filter(w => count(w) >= 5).map(w => { pid: num(w[0]), name: w[1] ?? "?", mem: num(w[2]), cpu: num(w[3]), age: num(w[4]) }).filter(r => r.pid != null)
-  let prot = ["libproot.so", "dbus-daemon", "pulseaudio", "herdr-core", "tmux"]
+  let prot = ["libproot.so", "dbus-daemon", "pulseaudio"]
   let desc = {
     "claude": "агент Claude Code — ассистент",
     "codex": "агент Codex (OpenAI)",
@@ -86,11 +86,11 @@ app "диспетчер" {
       Column {
         gap: 4
         Box { width: 180; padding: [5, 0]; background: #F45113; radius: 3; Text { text: "ODDFRAME"; font: "/usr/share/fonts/Adwaita/AdwaitaSans-Regular.ttf"; fontWeight: 900; fontSize: 17; color: #181615; width: 180; align: center } }
-        Text { text: "DISPATCHER"; font: "/usr/share/fonts/Adwaita/AdwaitaSans-Regular.ttf"; fontWeight: 900; fontSize: 12; letterSpacing: 4; color: #f7efe1; width: 180; align: center; maxLines: 1 }
+        Text { text: "DISPATCHER"; font: "/usr/share/fonts/Adwaita/AdwaitaSans-Regular.ttf"; fontWeight: 900; fontSize: 12; letterSpacing: 4; color: foreground; width: 180; align: center; maxLines: 1 }
       }
     }
 
-    Text { text: "процессов ${count(live)} · системных ${count(sysr)} · память ${fmtBytes((total ?? 0) * 1024)} · cpu ${fixed(cpuSum ?? 0, 0)}%"; font: mono; fontSize: 11; color: alpha(#f7efe1, 0.55) }
+    Text { text: "процессов ${count(live)} · системных ${count(sysr)} · память ${fmtBytes((total ?? 0) * 1024)} · cpu ${fixed(cpuSum ?? 0, 0)}%"; font: mono; fontSize: 11; color: alpha(foreground, 0.55) }
 
     Flow {
       gap: 5
@@ -99,26 +99,26 @@ app "диспетчер" {
       Text { text: "[⟳ обновить]"; font: mono; fontSize: 11; color: alpha(#F45113, 0.7); padding: [3, 6]; onTap: refresh() }
     }
 
-    Input { text: q; placeholder: "фильтр по имени…"; font: mono; fontSize: 12; color: #f7efe1; onChange: q = value }
+    Input { text: q; placeholder: "фильтр по имени…"; font: mono; fontSize: 12; color: foreground; onChange: q = value }
 
     if sel != null {
       Box {
         padding: 10
         radius: 8
-        background: alpha(#181615, 0.96)
+        background: alpha(surface, 0.96)
         border: 1
         borderColor: #F45113
         Column {
           gap: 8
           Text { text: "убить ${sel.pid} ${sel.name}?"; font: mono; fontSize: 12; color: #F45113 }
-          Text { text: selDesc; font: mono; fontSize: 10; color: alpha(#f7efe1, 0.5); maxLines: 1 }
+          Text { text: selDesc; font: mono; fontSize: 10; color: alpha(foreground, 0.5); maxLines: 1 }
           Flow {
             gap: 6
-            Text { text: "[завершить]"; font: mono; fontSize: 12; color: #F45113; padding: [5, 8]; border: 1; borderColor: #F45113; onTap: { run("kill -TERM ${sel.pid}"); pending = sel.pid; note = "TERM: ${sel.pid}, жду подтверждения"; sel = null } }
-            Text { text: "[убить -9]"; font: mono; fontSize: 12; color: #f7efe1; padding: [5, 8]; border: 1; borderColor: alpha(#f7efe1, 0.4); onTap: { run("kill -9 ${sel.pid}"); pending = sel.pid; note = "-9: ${sel.pid}, жду подтверждения"; sel = null } }
-            Text { text: "[дерево -9]"; font: mono; fontSize: 12; color: #f7efe1; padding: [5, 8]; border: 1; borderColor: alpha(#f7efe1, 0.4); onTap: { run("bash -c 'pkill -9 -P ${sel.pid} 2>/dev/null; kill -9 ${sel.pid} 2>/dev/null'"); pending = sel.pid; note = "дерево -9: ${sel.pid} и его дети"; sel = null } }
+            Text { text: "[завершить]"; font: mono; fontSize: 12; color: #F45113; padding: [5, 8]; border: 1; borderColor: #F45113; onTap: { run("kill -TERM ${sh(str(sel.pid))}"); pending = sel.pid; note = "TERM: ${sel.pid}, жду подтверждения"; sel = null } }
+            Text { text: "[убить -9]"; font: mono; fontSize: 12; color: foreground; padding: [5, 8]; border: 1; borderColor: alpha(foreground, 0.4); onTap: { run("kill -9 ${sh(str(sel.pid))}"); pending = sel.pid; note = "-9: ${sel.pid}, жду подтверждения"; sel = null } }
+            Text { text: "[дерево -9]"; font: mono; fontSize: 12; color: foreground; padding: [5, 8]; border: 1; borderColor: alpha(foreground, 0.4); onTap: { run("pkill -9 -P ${sh(str(sel.pid))} 2>/dev/null; kill -9 ${sh(str(sel.pid))} 2>/dev/null"); pending = sel.pid; note = "дерево -9: ${sel.pid} и его дети"; sel = null } }
             Text { text: "[спросить]"; font: mono; fontSize: 12; color: contains(hot2, sel.pid) ? cyan : #F45113; padding: [5, 8]; border: 1; borderColor: contains(hot2, sel.pid) ? cyan : #F45113; onTap: ask("Диспетчер: что за процесс с pid ${sel.pid}? Объясни, для чего такие процессы нужны") }
-            Text { text: "[отмена]"; font: mono; fontSize: 12; color: alpha(#f7efe1, 0.5); padding: [5, 8]; onTap: sel = null }
+            Text { text: "[отмена]"; font: mono; fontSize: 12; color: alpha(foreground, 0.5); padding: [5, 8]; onTap: sel = null }
           }
         }
       }
@@ -126,7 +126,7 @@ app "диспетчер" {
 
     Box {
       height: 28
-      Text { text: note; font: mono; fontSize: 11; color: pending != null ? cyan : alpha(#f7efe1, 0.5); maxLines: 2 }
+      Text { text: note; font: mono; fontSize: 11; color: pending != null ? cyan : alpha(foreground, 0.5); maxLines: 2 }
     }
 
     Column {
@@ -146,13 +146,13 @@ app "диспетчер" {
           Column {
             gap: 2
             Row {
-              Text { text: "${r.pid}"; font: mono; fontSize: 12; color: alpha(#f7efe1, 0.5); width: 50 }
-              Text { text: r.name; font: mono; fontSize: 12; color: #f7efe1; weight: 1; maxLines: 1 }
-              Text { text: r.age >= 3600 ? "${round(r.age / 3600)}ч" : r.age >= 60 ? "${round(r.age / 60)}м" : "${r.age}с"; font: mono; fontSize: 12; color: alpha(#f7efe1, 0.5); width: 42; align: end }
-              Text { text: "${fmtBytes((r.mem ?? 0) * 1024)}"; font: mono; fontSize: 12; color: #f7efe1; width: 72; align: end }
-              Text { text: (r.cpu ?? 0) > 999 ? "${round(r.cpu ?? 0)}%" : "${fixed(r.cpu ?? 0, 1)}%"; font: mono; fontSize: 12; color: (r.cpu ?? 0) > 50 ? #F45113 : alpha(#f7efe1, 0.5); width: 58; align: end }
+              Text { text: "${r.pid}"; font: mono; fontSize: 12; color: alpha(foreground, 0.5); width: 50 }
+              Text { text: r.name; font: mono; fontSize: 12; color: foreground; weight: 1; maxLines: 1 }
+              Text { text: r.age >= 3600 ? "${round(r.age / 3600)}ч" : r.age >= 60 ? "${round(r.age / 60)}м" : "${r.age}с"; font: mono; fontSize: 12; color: alpha(foreground, 0.5); width: 42; align: end }
+              Text { text: "${fmtBytes((r.mem ?? 0) * 1024)}"; font: mono; fontSize: 12; color: foreground; width: 72; align: end }
+              Text { text: (r.cpu ?? 0) > 999 ? "${round(r.cpu ?? 0)}%" : "${fixed(r.cpu ?? 0, 1)}%"; font: mono; fontSize: 12; color: (r.cpu ?? 0) > 50 ? #F45113 : alpha(foreground, 0.5); width: 58; align: end }
             }
-            Text { text: contains(hot2, r.pid) ? get(desc, r.name, "неизвестный процесс") + " · ⚠ аномалия — долгий тап: спросить" : get(desc, r.name, "процесс Linux"); font: mono; fontSize: 10; color: contains(hot2, r.pid) ? cyan : alpha(#f7efe1, 0.38); maxLines: 1 }
+            Text { text: contains(hot2, r.pid) ? get(desc, r.name, "неизвестный процесс") + " · ⚠ аномалия — долгий тап: спросить" : get(desc, r.name, "процесс Linux"); font: mono; fontSize: 10; color: contains(hot2, r.pid) ? cyan : alpha(foreground, 0.38); maxLines: 1 }
           }
         }
       }
@@ -162,25 +162,25 @@ app "диспетчер" {
           padding: [7, 9]
           radius: 8
           border: 1
-          borderColor: alpha(#f7efe1, 0.18)
+          borderColor: alpha(foreground, 0.18)
           onTap: note = "${r.name} — системный, убивать нельзя"
           onLongPress: ask("Диспетчер: что за системный процесс с pid ${r.pid}? Объясни, зачем он нужен")
           Column {
             gap: 2
             Row {
-              Text { text: "${r.pid}"; font: mono; fontSize: 12; color: alpha(#f7efe1, 0.3); width: 50 }
-              Text { text: r.name; font: mono; fontSize: 12; color: alpha(#f7efe1, 0.45); weight: 1; maxLines: 1 }
-              Text { text: "сист"; font: mono; fontSize: 10; color: alpha(#f7efe1, 0.3); width: 40; align: end }
-              Text { text: "${fmtBytes((r.mem ?? 0) * 1024)}"; font: mono; fontSize: 12; color: alpha(#f7efe1, 0.4); width: 72; align: end }
-              Text { text: "${fixed(r.cpu ?? 0, 1)}%"; font: mono; fontSize: 12; color: alpha(#f7efe1, 0.3); width: 58; align: end }
+              Text { text: "${r.pid}"; font: mono; fontSize: 12; color: alpha(foreground, 0.3); width: 50 }
+              Text { text: r.name; font: mono; fontSize: 12; color: alpha(foreground, 0.45); weight: 1; maxLines: 1 }
+              Text { text: "сист"; font: mono; fontSize: 10; color: alpha(foreground, 0.3); width: 40; align: end }
+              Text { text: "${fmtBytes((r.mem ?? 0) * 1024)}"; font: mono; fontSize: 12; color: alpha(foreground, 0.4); width: 72; align: end }
+              Text { text: "${fixed(r.cpu ?? 0, 1)}%"; font: mono; fontSize: 12; color: alpha(foreground, 0.3); width: 58; align: end }
             }
-            Text { text: get(desc, r.name, "системный процесс"); font: mono; fontSize: 10; color: alpha(#f7efe1, 0.3); maxLines: 1 }
+            Text { text: get(desc, r.name, "системный процесс"); font: mono; fontSize: 10; color: alpha(foreground, 0.3); maxLines: 1 }
           }
         }
       }
 
       if count(view) == 0 && count(sysView) == 0 {
-        Text { text: "нет процессов по фильтру «${q}»"; font: mono; fontSize: 11; color: alpha(#f7efe1, 0.4) }
+        Text { text: "нет процессов по фильтру «${q}»"; font: mono; fontSize: 11; color: alpha(foreground, 0.4) }
       }
       Spacer { height: 10 }
     }

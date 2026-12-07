@@ -1,5 +1,5 @@
 widget "oddlist-todo" {
-  meta { owl: 29; description: "OddList Todo — a self-contained checklist in the ODDFRAME style: sections as filter chips, tap a line to strike it done, x removes it, add lines from an input. Everything lives in the widget persist, no files and no scripts"; version: "1.1"; license: "MIT"; category: "productivity" }
+  meta { owl: 29; description: "A checklist in the ODDFRAME style: sections as filter chips, tap a line to tick it off, × removes it, and new lines come from the input. Kept in the widget, no files."; version: "1.1.1"; license: "MIT"; category: "productivity" }
   size: 3x4
   minSize: 2x3
 
@@ -26,10 +26,8 @@ widget "oddlist-todo" {
       background: #181615
       Column {
         gap: 6
-        Row {
-          Text { text: "ODDLIST TODO"; font: "/usr/share/fonts/Adwaita/AdwaitaSans-Regular.ttf"; fontWeight: 900; fontSize: 13; letterSpacing: 2; color: #F45113; weight: 1 }
-          Text { text: "открыт ${open} · готово ${doneN}"; font: mono; fontSize: 10; color: alpha(#f7efe1, 0.5) }
-        }
+        Text { text: "ODDLIST TODO"; font: "/usr/share/fonts/Adwaita/AdwaitaSans-Regular.ttf"; fontWeight: 900; fontSize: 13; letterSpacing: 2; color: #F45113; maxLines: 1 }
+        Text { text: "открыт ${open} · готово ${doneN}"; font: mono; fontSize: 10; color: alpha(#f7efe1, 0.5); maxLines: 1 }
         Flow {
           gap: 4
           for s in secs key s {
@@ -62,7 +60,7 @@ widget "oddlist-todo" {
       }
 
       if count(shown) == 0 {
-        Text { text: "пусто — добавь строку ниже"; font: mono; fontSize: 11; color: alpha(#f7efe1, 0.4); padding: [8, 9] }
+        Text { text: "пусто — добавь строку ниже"; font: mono; fontSize: 11; color: alpha(foreground, 0.5); padding: [8, 9] }
       }
     }
 
