@@ -3,8 +3,8 @@
 // ~/.cache/owl-github.json for 10 minutes; a tap on the top deletes it and fetches again.
 // Where GitHub's calendar leaves private work out (a token without read:user), the map adds the
 // account's own commits on the default branches of its 30 most recently pushed private repositories.
-face "github" {
-  meta { owl: 17; description: "Your GitHub as a terminal session: contributions, latest commits and repositories, from the gh CLI"; version: "1.0"; license: "MIT"; category: "dev" }
+face "gh terminal" {
+  meta { owl: 17; description: "Your GitHub as a terminal session: contributions, latest commits and repositories, from the gh CLI"; version: "1.0.1"; license: "MIT"; category: "dev" }
   strings {
     en { you: "you"; fetching: "fetching…"; nodata: "gh: no data — offline, or run: gh auth login"; followers: "followers"; less: "less"; more: "more"; week: "this week"; year: "this year"; nocommits: "(no recent commits)"; norepos: "(no repositories)"; stale: "stale"; hint: "row: open · top: reload"; retry: "tap the top to try again" }
     pt { you: "voce"; fetching: "buscando…"; nodata: "gh: sem dados — sem rede, ou rode: gh auth login"; followers: "seguidores"; less: "menos"; more: "mais"; week: "esta semana"; year: "no ano"; nocommits: "(nenhum commit recente)"; norepos: "(nenhum repositório)"; stale: "antigo"; hint: "linha: abrir · topo: recarregar"; retry: "toque no topo para tentar de novo" }
@@ -60,7 +60,7 @@ face "github" {
   let days = range(7).map(j => lower(take(fmtTime(parseTime("2026-08-23") + j * 86400 + 43200, "EEE"), 3)))
   let months = reduce(ok ? gh.months : [], (acc, x) => acc + sub(sp, 0, 4 + 2 * x.at - len(acc)) + lower(take(fmtTime(parseTime(x.day) + 43200, "MMM"), 3)), "")
   let glyphs = "·:=#@"
-  let art = ["  ___ _ _   _        _", " / __(_) |_| |_ _  _| |__", "| (_ | |  _| ' \\ || | '_ \\", " \\___|_|\\__|_||_\\_,_|_.__/"]
+  let art = ["        _", "  __ _| |__", " / _` | '_ \\", "| (_| | | | |", " \\__, |_| |_|", " |___/"]
   let empty = range(7).map(j => range(16).map(i => 0))
   let heat = ok ? gh.heat : empty
   let stale = ok && now - gh.updated > 2400
