@@ -1,6 +1,6 @@
 app "local widgets" {
-  meta { description: "Preview and restore home-screen widgets, including customized files moved to .removed"; version: "1.0"; license: "MIT"; category: "system"; owl: 11 }
-  requires { pacman: ["python", "procps-ng"] }
+  meta { description: "Preview and restore home-screen widgets, including customized files moved to .removed"; version: "1.0.1"; license: "MIT"; category: "system"; owl: 11 }
+  requires { pacman: ["python"] }
   title: "local widgets"
   icon: """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
     <rect width="256" height="256" rx="56" fill="#1A1B26"/>
