@@ -1256,6 +1256,14 @@
         "description": "A pop-up home screen behind one 1×1 button: your apps in a 4×5 grid over a dock, folders, tabs and search as you type, keeping your pages clean"
       }
     },
+    "jano-creator-wibe/pda": {
+      "name": "пда",
+      "description": "ПДА из Зоны: два пиксельных эквалайзера для сотового сигнала и трафика Wi-Fi, строка статуса Bluetooth, заряд и температура телефона, янтарём на тёмно-оливковом",
+      "source": {
+        "name": "pda",
+        "description": "A PDA panel from the Zone: two pixel equalizer traces for mobile signal and Wi-Fi traffic, a Bluetooth status line, and the phone's charge and temperature, in amber on dark olive"
+      }
+    },
     "jaquesbody/brave-search": {
       "name": "brave",
       "description": "Строка поиска Brave на главном экране: введите запрос, нажмите Enter — результаты откроются в браузере; есть кнопка Leo AI.",
@@ -1488,6 +1496,14 @@
         "description": "60fps real-time spectrum visualizer (bars & dot-matrix, normal & mirrored); needs the separate VisBridge Android app, from its GitHub releases, to capture the audio"
       }
     },
+    "lev333-loh/receipt-printer": {
+      "name": "чековый принтер",
+      "description": "Осязаемый термопринтер чеков для уведомлений и быстрых заметок: потяни вниз или оторви вбок, с вибрацией и звуками принтера по желанию. Оторванный чек убирает уведомление.",
+      "source": {
+        "name": "receipt-printer",
+        "description": "Tactile thermal receipt printer for notifications and quick notes: pull down or rip sideways with haptic feedback and optional printer sounds. Tearing off a notification dismisses it."
+      }
+    },
     "lev333-loh/reel-deck": {
       "name": "катушечный магнитофон",
       "description": "Катушечный магнитофон с режимами Hi-Fi и Pixel на 12 FPS, круговой перемоткой, двумя VU-индикаторами и спектром VisBridge по желанию.",
@@ -1534,6 +1550,14 @@
       "source": {
         "name": "Hololive Streams",
         "description": "Live, recent and upcoming Hololive streams from Holodex, with talent oshi marks."
+      }
+    },
+    "luhdrowsey/facts": {
+      "name": "факты",
+      "description": "Случайный факт каждые 60 секунд, с полосой обратного отсчёта, закладками и историей недавних фактов.",
+      "source": {
+        "name": "facts",
+        "description": "Shows a random fact every 60 seconds, with a live countdown bar, bookmarks, and recent fact history."
       }
     },
     "luhdrowsey/sports": {
@@ -3160,6 +3184,14 @@
         "description": "An 8-bit record player for Yandex Music: a vinyl that spins while it plays, with the track, an equalizer and controls when bigger"
       }
     },
+    "tuchnyak/restart-skull": {
+      "name": "череп перезапуска",
+      "description": "Пиксельный череп, который перезапускает зависший Omalauncher двумя касаниями. Все терминалы, серверы и агенты Linux закрываются вместе с ним.",
+      "source": {
+        "name": "restart skull",
+        "description": "A pixel skull that restarts a hung Omalauncher on two taps. Every Linux terminal, server and agent closes with it."
+      }
+    },
     "tuchnyak/yerevan-air-quality": {
       "name": "качество воздуха в ереване",
       "description": "Качество воздуха в Ереване от airquality.am в виде пиксельного фонаря цвета AQI. Нажмите, чтобы увидеть PM2.5, PM10 и район города",
@@ -3624,6 +3656,14 @@
       "source": {
         "name": "Libre",
         "description": "Track what you're quitting (vape, smoking, alcohol…): time free, health milestones, badges, money saved, cravings resisted and guided breathing"
+      }
+    },
+    "nikitaseroun-ux/now-playing": {
+      "name": "сейчас играет",
+      "description": "Что играет: обложка, трек, прогресс с перемоткой и кнопки плеера из уведомления. Сделано для Яндекс Музыки, работает с любым плеером.",
+      "source": {
+        "name": "now playing",
+        "description": "What's playing, full screen: cover art, the track, a seek bar and the player's own buttons from its notification. Made for Yandex Music, works with any player."
       }
     },
     "perminder-klair/pocket-blocks": {

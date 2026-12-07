@@ -1256,6 +1256,14 @@
         "description": "A pop-up home screen behind one 1×1 button: your apps in a 4×5 grid over a dock, folders, tabs and search as you type, keeping your pages clean"
       }
     },
+    "jano-creator-wibe/pda": {
+      "name": "pda",
+      "description": "来自禁区的 PDA：两条像素均衡器显示移动信号和 Wi-Fi 流量，一行蓝牙状态，以及手机电量和温度，暗橄榄底上的琥珀色",
+      "source": {
+        "name": "pda",
+        "description": "A PDA panel from the Zone: two pixel equalizer traces for mobile signal and Wi-Fi traffic, a Bluetooth status line, and the phone's charge and temperature, in amber on dark olive"
+      }
+    },
     "jaquesbody/brave-search": {
       "name": "brave",
       "description": "主屏上的 Brave 搜索栏：输入后回车，结果在浏览器中打开，另有 Leo AI 按钮。",
@@ -1488,6 +1496,14 @@
         "description": "60fps real-time spectrum visualizer (bars & dot-matrix, normal & mirrored); needs the separate VisBridge Android app, from its GitHub releases, to capture the audio"
       }
     },
+    "lev333-loh/receipt-printer": {
+      "name": "小票打印机",
+      "description": "有手感的热敏小票打印机，用于通知和快速笔记：向下拉或横向撕下，带振动和可选的打印机声音。撕下通知的小票会将其清除。",
+      "source": {
+        "name": "receipt-printer",
+        "description": "Tactile thermal receipt printer for notifications and quick notes: pull down or rip sideways with haptic feedback and optional printer sounds. Tearing off a notification dismisses it."
+      }
+    },
     "lev333-loh/reel-deck": {
       "name": "开盘录音机",
       "description": "开盘录音机，带 Hi-Fi 和 12 FPS 像素模式、环形拖动、双 VU 表和可选的 VisBridge 频谱。",
@@ -1534,6 +1550,14 @@
       "source": {
         "name": "Hololive Streams",
         "description": "Live, recent and upcoming Hololive streams from Holodex, with talent oshi marks."
+      }
+    },
+    "luhdrowsey/facts": {
+      "name": "趣闻",
+      "description": "每 60 秒显示一条随机趣闻，带倒计时条、收藏和最近趣闻记录。",
+      "source": {
+        "name": "facts",
+        "description": "Shows a random fact every 60 seconds, with a live countdown bar, bookmarks, and recent fact history."
       }
     },
     "luhdrowsey/sports": {
@@ -3160,6 +3184,14 @@
         "description": "An 8-bit record player for Yandex Music: a vinyl that spins while it plays, with the track, an equalizer and controls when bigger"
       }
     },
+    "tuchnyak/restart-skull": {
+      "name": "重启骷髅",
+      "description": "点两下就能重启卡住的 Omalauncher 的像素骷髅。所有 Linux 终端、服务器和代理都会随之关闭。",
+      "source": {
+        "name": "restart skull",
+        "description": "A pixel skull that restarts a hung Omalauncher on two taps. Every Linux terminal, server and agent closes with it."
+      }
+    },
     "tuchnyak/yerevan-air-quality": {
       "name": "埃里温空气质量",
       "description": "来自 airquality.am 的埃里温空气质量，以 AQI 颜色的像素灯显示。点按查看 PM2.5、PM10 和城区",
@@ -3624,6 +3656,14 @@
       "source": {
         "name": "Libre",
         "description": "Track what you're quitting (vape, smoking, alcohol…): time free, health milestones, badges, money saved, cravings resisted and guided breathing"
+      }
+    },
+    "nikitaseroun-ux/now-playing": {
+      "name": "正在播放",
+      "description": "全屏显示正在播放的内容：封面、曲目、进度条和来自通知的播放器按钮。为 Yandex Music 打造，适用于任何播放器。",
+      "source": {
+        "name": "now playing",
+        "description": "What's playing, full screen: cover art, the track, a seek bar and the player's own buttons from its notification. Made for Yandex Music, works with any player."
       }
     },
     "perminder-klair/pocket-blocks": {

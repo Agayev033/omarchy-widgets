@@ -1256,6 +1256,14 @@
         "description": "A pop-up home screen behind one 1×1 button: your apps in a 4×5 grid over a dock, folders, tabs and search as you type, keeping your pages clean"
       }
     },
+    "jano-creator-wibe/pda": {
+      "name": "pda",
+      "description": "Un PDA de la Zona: dos ecualizadores de píxeles para la señal móvil y el tráfico wifi, una línea de estado de Bluetooth y la carga y temperatura del teléfono, en ámbar sobre oliva oscuro",
+      "source": {
+        "name": "pda",
+        "description": "A PDA panel from the Zone: two pixel equalizer traces for mobile signal and Wi-Fi traffic, a Bluetooth status line, and the phone's charge and temperature, in amber on dark olive"
+      }
+    },
     "jaquesbody/brave-search": {
       "name": "brave",
       "description": "Barra de búsqueda de Brave en el inicio: escribe, pulsa Intro y los resultados se abren en tu navegador, más un botón de Leo AI.",
@@ -1488,6 +1496,14 @@
         "description": "60fps real-time spectrum visualizer (bars & dot-matrix, normal & mirrored); needs the separate VisBridge Android app, from its GitHub releases, to capture the audio"
       }
     },
+    "lev333-loh/receipt-printer": {
+      "name": "impresora de tiques",
+      "description": "Impresora térmica de tiques táctil para notificaciones y notas rápidas: tira hacia abajo o arranca de lado, con vibración y sonidos opcionales. Arrancar un tique descarta su notificación.",
+      "source": {
+        "name": "receipt-printer",
+        "description": "Tactile thermal receipt printer for notifications and quick notes: pull down or rip sideways with haptic feedback and optional printer sounds. Tearing off a notification dismisses it."
+      }
+    },
     "lev333-loh/reel-deck": {
       "name": "magnetófono de bobinas",
       "description": "Magnetófono de bobinas con modos Hi-Fi y Pixel a 12 FPS, avance circular, dos vúmetros y espectro VisBridge opcional.",
@@ -1534,6 +1550,14 @@
       "source": {
         "name": "Hololive Streams",
         "description": "Live, recent and upcoming Hololive streams from Holodex, with talent oshi marks."
+      }
+    },
+    "luhdrowsey/facts": {
+      "name": "datos curiosos",
+      "description": "Muestra un dato al azar cada 60 segundos, con una barra de cuenta atrás, marcadores e historial de datos recientes.",
+      "source": {
+        "name": "facts",
+        "description": "Shows a random fact every 60 seconds, with a live countdown bar, bookmarks, and recent fact history."
       }
     },
     "luhdrowsey/sports": {
@@ -3160,6 +3184,14 @@
         "description": "An 8-bit record player for Yandex Music: a vinyl that spins while it plays, with the track, an equalizer and controls when bigger"
       }
     },
+    "tuchnyak/restart-skull": {
+      "name": "calavera de reinicio",
+      "description": "Una calavera de píxeles que reinicia Omalauncher colgado con dos toques. Todas las terminales, servidores y agentes de Linux se cierran con él.",
+      "source": {
+        "name": "restart skull",
+        "description": "A pixel skull that restarts a hung Omalauncher on two taps. Every Linux terminal, server and agent closes with it."
+      }
+    },
     "tuchnyak/yerevan-air-quality": {
       "name": "calidad del aire de ereván",
       "description": "La calidad del aire de Ereván desde airquality.am como una luz de píxeles del color del AQI. Tócalo para ver PM2.5, PM10 y un distrito de la ciudad",
@@ -3624,6 +3656,14 @@
       "source": {
         "name": "Libre",
         "description": "Track what you're quitting (vape, smoking, alcohol…): time free, health milestones, badges, money saved, cravings resisted and guided breathing"
+      }
+    },
+    "nikitaseroun-ux/now-playing": {
+      "name": "sonando ahora",
+      "description": "Lo que suena, a pantalla completa: portada, la pista, una barra para avanzar y los botones del reproductor desde su notificación. Hecha para Yandex Music, funciona con cualquiera.",
+      "source": {
+        "name": "now playing",
+        "description": "What's playing, full screen: cover art, the track, a seek bar and the player's own buttons from its notification. Made for Yandex Music, works with any player."
       }
     },
     "perminder-klair/pocket-blocks": {
