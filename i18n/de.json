@@ -4677,6 +4677,14 @@
         "name": "letters",
         "description": "An app drawer by first letter: tap a letter for its apps, the ones you used last along the top, and search as you type"
       }
+    },
+    "simonschubert/sorted": {
+      "name": "sortiert",
+      "description": "Eine App-Übersicht, die sich selbst sortiert: Ordner nach Art der App, die meistgenutzten zuerst, mit Vorschlägen und neuen Apps oben; eine App kann in mehreren stecken",
+      "source": {
+        "name": "sorted",
+        "description": "An app drawer that sorts itself into folders by kind of app, the busiest first, with suggestions and new apps on top; an app can sit in several"
+      }
     }
   }
 }
