@@ -1,5 +1,5 @@
 widget "black mage" {
-  meta { owl: 18; description: "A pixel-art RPG on your home screen: a mage, archer or druid fights monsters, fishes and raids dungeons while you're away. Weather from wttr.in, mail from notifications, events from your calendar."; version: "8.1"; license: "MIT"; category: "fun" }
+  meta { owl: 18; description: "A pixel-art RPG on your home screen: a mage, archer or druid fights monsters, fishes and raids dungeons while you're away. Weather from wttr.in, mail from notifications, events from your calendar."; version: "8.2"; license: "MIT"; category: "fun" }
   requires { pacman: [] }
   // Text a person reads. The phone uses this English set.
   strings {
@@ -230,6 +230,9 @@ widget "black mage" {
       duoHalf: "One life proven…"
       duoWon: "Two lives, one crystal!"
       rebornDruid: "the Druid"
+      n82c: "The Archer changes arrows at home too: tap the quiver at the top right. The training dummy takes whichever he picked, and never uses one up."
+      n82b: "Two stronger potions, for the mage and the Archer: the Hi-Ether (24 MP) and the Great Ether (36 MP), from the shop or the cauldron for twice and three times an Ether's Gil or herbs. Every Ether is blue now: the fatter the vial, the more MP."
+      n82a: "The Astral Sage takes three clear nights at the telescope now, not seven. Stars already found count."
       n81a: "Calendar events no longer keep him from anything: dungeons, the cellar, the roof, fishing and the rest work before, during and after one, and no event calls him home from a dungeon. Left alone, he still keeps the crystal company for the countdown."
       n81b: "A shop sign in the cellar, above the herb bed: tap it to shop from down there."
       n81c: "The Quest tab lists only the deeds his class can do: the Archer's wait for the Archer."
@@ -264,7 +267,7 @@ widget "black mage" {
       dBlightD: "Defeat the Hollow King"
       sageMage: "Astral Sage"
       jobSage: "ASTRAL SAGE"
-      sageStar: n => "a star for the chart! ${n}/7"
+      sageStar: (n, of) => "a star for the chart! ${n}/${of}"
       sageChart: "a new constellation on the chart…"
       sageFell: "a star fell on the roof!"
       sageWon: "the sky chose him: Astral Sage!"
@@ -287,6 +290,8 @@ widget "black mage" {
       itemNight: "Night robe"
       itemMoogle: "Pom"
       itemEther: "Ether: +12 MP"
+      itemEther2: "Hi-Ether: +24 MP"
+      itemEther3: "Great Ether: +36 MP"
       itemStaff: "Ember staff: +10 max MP"
       itemBoots: "Swift boots: walk faster out there"
       itemCape: "Hero's cape: +1 heart out there"
@@ -331,7 +336,7 @@ widget "black mage" {
       fishAway: "it got away…"
       needMp: "Not enough MP!"
       interrupted: "Interrupted!"
-      plus12: "+12 MP"
+      plusMp: n => "+${n} MP"
       locked: "Locked! Find the key"
       zzz: "zzz… not now"
       notNow: "Not now, the crystal needs me"
@@ -396,6 +401,7 @@ widget "black mage" {
       trophyCount: (n, m) => "${n}/${m}"
       mpOf: (a, b) => "${a}/${b}"
       etherCount: n => "${n}/3"
+      etherCounts: (a, b, c) => "${a} · ${b} · ${c}"
       tabOmen: "Omen"
       tabStatus: "Status"
       tabShop: "Shop"
@@ -479,7 +485,7 @@ widget "black mage" {
       mpLabel: "MP"
       recFire: "Fire costs"
       recEthers: "Ethers"
-      drinkEther: "drink an Ether"
+      drinkEthers: ["drink an Ether", "drink a Hi-Ether", "drink a Great Ether"]
       learned: "learned"
       equipped: "equipped"
       owned: "owned"
@@ -497,7 +503,7 @@ widget "black mage" {
       save: "save"
       clear: "clear"
       noticesTitle: "what he notices"
-      lore: "Monsters wander into the lair: tap one and he casts Fire at it, for MP. Beaten monsters pay Gil and 3 XP; goblins take two hits (three in the dungeon), bats won't keep still, and a gold slime pays the most but flees fast. MP comes back a point a minute, four while the phone charges and two while he sleeps. Each brew in the cellar's cauldron turns an herb into an Ether, kept on the shelf beside it: tap a bottle there to drink it. Now and then he goes down the trapdoor to brew on his own. Herbs grow in the cellar's bed in three hours while watered (tap it to water, or to pick it when it flowers; rain waters it too). Visitors drop by now and then: a merchant with a deal, a friend for tea who restores MP and blesses the next trip with a heart, or a bard to tip. Each calendar event that ends is a quest done, worth 15 G. All-day events float around the wind crystal as little shards: tap one and he says the title. A trip begun with two free hours ahead pays 1.5x. Bosses leave trophies for the cabinet by the hearth. New dungeons open at levels 6, 9, 12, 15 and 18, each corridor has a locked gate (find its key), spike traps and a side chest; the map in the Quest tab picks which one the door leads to. The Iron Golem guards between its slams, so Fire then does nothing; the Void Wyrm blinks to a new spot after each throw and throws three; Chaos wakes at half its HP. Cure heals a heart for 8 MP: tap the hearts. A Phoenix Down from the cellar gets him up again once if he'd faint. Own everything in the shop and the roof's star chart shows a new constellation: each clear night at the telescope fills a star, and the seventh falls on the roof. Tap it: he becomes the Astral Sage, with Fire as strong as Firaga, a heart back each minute out there, one cast in five free and twice as strong, and Starfall (the star by his Ethers, 30 MP, once a trip), which hits every monster and the boss for three Fires, through any guard. Tap the door in the back wall and he goes on an adventure: out there, tap the floor to walk him down the corridor and tap monsters to cast. Monsters chase him and cost hearts if they reach him (out of hearts, he faints and loses everything he found), and kills pay a fifth more. In the chamber at the end a boss guards a chest and calls more monsters: it swells up, then throws a shard at where he stands, so walk out of the way, or Fire while it swells to interrupt it. Tap the pool at home and he goes fishing, and a catch pays a little Gil. Tap the cauldron to brew an Ether, the bookshelf to study (5 XP, three times a day), the trophy cabinet for the Quest tab. The trapdoor leads down to the cellar (an alchemy table that makes a Phoenix Down from four herbs, a training dummy worth a point of XP a hit, and a chest with something new each day); the round window up to the roof (a telescope that finds a new star on a clear night, shooting stars to wish on, and the star chart). He also earns 10 XP a day and 25 for each event that passes."
+      lore: "Monsters wander into the lair: tap one and he casts Fire at it, for MP. Beaten monsters pay Gil and 3 XP; goblins take two hits (three in the dungeon), bats won't keep still, and a gold slime pays the most but flees fast. MP comes back a point a minute, four while the phone charges and two while he sleeps. The cellar's cauldron turns one herb into an Ether (12 MP), two into a Hi-Ether (24) or three into a Great Ether (36), kept on the shelf beside it: tap a bottle there to drink it. Now and then he goes down the trapdoor to brew on his own. Herbs grow in the cellar's bed in three hours while watered (tap it to water, or to pick it when it flowers; rain waters it too). Visitors drop by now and then: a merchant with a deal, a friend for tea who restores MP and blesses the next trip with a heart, or a bard to tip. Each calendar event that ends is a quest done, worth 15 G. All-day events float around the wind crystal as little shards: tap one and he says the title. A trip begun with two free hours ahead pays 1.5x. Bosses leave trophies for the cabinet by the hearth. New dungeons open at levels 6, 9, 12, 15 and 18, each corridor has a locked gate (find its key), spike traps and a side chest; the map in the Quest tab picks which one the door leads to. The Iron Golem guards between its slams, so Fire then does nothing; the Void Wyrm blinks to a new spot after each throw and throws three; Chaos wakes at half its HP. Cure heals a heart for 8 MP: tap the hearts. A Phoenix Down from the cellar gets him up again once if he'd faint. Own everything in the shop and the roof's star chart shows a new constellation: each clear night at the telescope fills a star, and the third falls on the roof. Tap it: he becomes the Astral Sage, with Fire as strong as Firaga, a heart back each minute out there, one cast in five free and twice as strong, and Starfall (the star by his Ethers, 30 MP, once a trip), which hits every monster and the boss for three Fires, through any guard. Tap the door in the back wall and he goes on an adventure: out there, tap the floor to walk him down the corridor and tap monsters to cast. Monsters chase him and cost hearts if they reach him (out of hearts, he faints and loses everything he found), and kills pay a fifth more. In the chamber at the end a boss guards a chest and calls more monsters: it swells up, then throws a shard at where he stands, so walk out of the way, or Fire while it swells to interrupt it. Tap the pool at home and he goes fishing, and a catch pays a little Gil. Tap the cauldron to pick a brew, the bookshelf to study (5 XP, three times a day), the trophy cabinet for the Quest tab. The trapdoor leads down to the cellar (an alchemy table that makes a Phoenix Down from four herbs, a training dummy worth a point of XP a hit, and a chest with something new each day); the round window up to the roof (a telescope that finds a new star on a clear night, shooting stars to wish on, and the star chart). He also earns 10 XP a day and 25 for each event that passes."
       notices: "Charging: he meditates. Music: he dances. Night: he sleeps by the torch. An alarm: an hourglass. Rain, snow or a hot sun come in from the weather. A new letter brings the town crier, once the launcher has notification access. He runs in at the door to the middle of the room, calls out its title and runs out; the letter goes up on the notice board in the study, beside the window. Tap a letter there to open the newest one; the board's notes are today's quests. This is his lair: he reads at his desk, brews down in the cellar, warms himself by the fire, fishes in the pool and sleeps in his bed, and his cat keeps him company: tap it and it purrs. The window shows the sky outside, weather and all. Tap him to pet him, his bed for a nap, or the floor to send him there."
       n60a: "Past the Shrine: the Clockwork Spire (LV 12), the Void Rift (LV 15) and the Crystal Throne (LV 18). An Iron Golem that guards, a Void Wyrm that blinks about, and Chaos, which wakes at half its HP."
       n60b: "A Quest tab: three daily quests, deeds to work toward, and a map to pick where the door leads. Tap the trophy cabinet to open it."
@@ -598,6 +604,7 @@ widget "black mage" {
   // is read. Keep news[0].v the same as meta's version.
   state seenNews = "" persist
   let news = [
+    {v: "8.2", date: str.d7dec, items: [str.n82a, str.n82b, str.n82c]},
     {v: "8.1", date: str.d7dec, items: [str.n81a, str.n81b, str.n81c]},
     {v: "8.0", date: str.d7dec, items: [str.n80a, str.n80b, str.n80c, str.n80d, str.n80e]},
     {v: "7.2", date: str.d7dec, items: [str.n72a, str.n72b, str.n72c, str.n72d]},
@@ -655,6 +662,13 @@ widget "black mage" {
   state mp = 20 persist
   state mpAt = 0 persist
   state ethers = 1 persist
+  // Hi-Ethers and Great Ethers, the mage's and the Archer's
+  state ethers2 = 0 persist
+  state ethers3 = 0 persist
+  // which Ether to drink or to brew (0 to 2; -1 none), and when the cauldron last asked
+  state drink = -1
+  state brewPick = -1
+  state brewAskAt = -100
   // A monster that wandered in; it leaves at until unless he burns it first.
   state foe = {at: -100, kind: "slime", side: 1, x: 0, y: 0, hp: 0, until: -100, deadAt: -100, hitAt: -100, reward: 0}
   // His last Fire: when, where it flew, whether it was a critical hit
@@ -735,6 +749,8 @@ widget "black mage" {
   state elderCall = false
   // which arrows he shoots: "plain", "fire", "ice", "bolt" or "holy"
   state ammo = "plain" persist
+  // the quiver tapped, out there or at home
+  state ammoNext = false
   // the archer's own trophies
   state atro = [] persist
   state rebirthAsk = -100
@@ -1926,7 +1942,8 @@ widget "black mage" {
   let signY = max(3 * mpx, topW - 20 * mpx)
   let pdW = 7 * mpx
   let ethX0 = floor(tblX + tblW * 0.62 - (mpx + 3.6 * mpx * 3 + pdW) / 2)
-  let ethX1 = ethX0 + mpx + 3.6 * mpx * 3
+  let ethStep = 4.6 * mpx
+  let ethX1 = ethX0 + mpx + ethStep * 3
   let ethY = topW * 0.42
   let pdX = ethX1
   let pdY = ethY + 1.6 * mpx
@@ -1935,6 +1952,10 @@ widget "black mage" {
   let cauX = floor(tblX + tblW + 3 * mpx + cauR)
   let cauY = floor(topW + 12 * mpx)
   let cauSX = clamp(cauX - cauR - sprW + 2 * mpx, x0, rx1)
+  // what to brew: three vials over the cauldron, for a few seconds
+  let brewW = 34
+  let brewX = clamp(cauX - brewW * 1.5, fx + 2, W - wall - 2 - brewW * 3)
+  let brewY = max(4, cauY - cauR - 58)
   let cauSY = clamp(cauY + cauR - sprH, y0, y1)
   let dumX = floor(fx + floorW * 0.8)
   let dumY = floor(topW + floorH * 0.3)
@@ -2114,6 +2135,10 @@ widget "black mage" {
   let hbY = 6
   // the Shield's button, by the Ethers; the Sage's Starfall goes before it
   let shX = fx + (job == "sage" ? 94 : 64)
+  // the Archer's quiver at home, where "go home" is out there
+  let hqW = 44
+  let hqX = W - wall - hqW - 4
+  let hqY = 5
   // his hearts have the top row up to "go home": they close up when there are
   // many, and become one heart and a number when even that doesn't fit
   let hudTall = sceneH >= 100
@@ -2230,6 +2255,13 @@ widget "black mage" {
   // MP a minute: faster while the phone charges (he meditates) or he sleeps
   let mpRate = isDruid ? 0 : charging ? 4 : mode == "sleep" || napping ? 2 : 1
   let mpNow = min(mp, maxMp)
+  // his Ethers by size; the Druid has only the plain one, as his Spirit comes from meditating
+  let vials = isDruid ? [ethers, 0, 0] : [ethers, ethers2, ethers3]
+  let hasVial = any(vials, n => n > 0)
+  let etherMsgs = range(3).map(k => str.plusMp(12 * (k + 1)))
+  // the one to grab in a fight: the biggest that won't go to waste, else the smallest
+  let vialFits = range(3).filter(k => vials[k] > 0 && 12 * (k + 1) <= maxMp - mpNow)
+  let vialBest = len(vialFits) > 0 ? vialFits[len(vialFits) - 1] : hasVial ? range(3).filter(k => vials[k] > 0)[0] : -1
   let needText = isDruid ? str.needSpirit : str.needMp
   // ---- the druid ---------------------------------------------------------------
   // his beasts: the golem is his from the start, each other freed by a dungeon's boss
@@ -2463,6 +2495,8 @@ widget "black mage" {
     {id: "red", kind: "job", name: str.redMage, price: 550},
     {id: "moogle", kind: "pet", name: str.itemMoogle, price: 900},
     {id: "ether", kind: "item", name: str.itemEther, price: 60},
+    {id: "ether2", kind: "item", size: 1, name: str.itemEther2, price: 120},
+    {id: "ether3", kind: "item", size: 2, name: str.itemEther3, price: 180},
     {id: "staff", kind: "gear", name: str.itemStaff, price: 400},
     {id: "boots", kind: "gear", name: str.itemBoots, price: 350},
     {id: "cape", kind: "gear", name: str.itemCape, price: 500},
@@ -2481,6 +2515,8 @@ widget "black mage" {
     {id: "scout", kind: "job", name: str.scoutJob, price: 550},
     {id: "falcon", kind: "pet", name: str.itemFalcon, price: 900},
     {id: "ether", kind: "item", name: str.itemEther, price: 60},
+    {id: "ether2", kind: "item", size: 1, name: str.itemEther2, price: 120},
+    {id: "ether3", kind: "item", size: 2, name: str.itemEther3, price: 180},
     {id: "stone-fire", kind: "stone", el: "fire", name: str.stoneFire, price: 150},
     {id: "stone-ice", kind: "stone", el: "ice", name: str.stoneIce, price: 150},
     {id: "stone-bolt", kind: "stone", el: "bolt", name: str.stoneBolt, price: 150},
@@ -2532,7 +2568,9 @@ widget "black mage" {
   let rebirthReady = cls == "mage" && indexOf(trophies, "eclipse") >= 0 && indexOf(owned, "archer") < 0
   // he changes class only at home
   let outThere = adv.on || advPhase != ""
-  let sageReady = sageQuest && len(sageStars) >= 7
+  // the Sage's constellation: a star for each clear night at the telescope
+  let sageSky = [[6, 3.2], [15, 0.6], [24, 3.4]]
+  let sageReady = sageQuest && len(sageStars) >= len(sageSky)
   let jobs = [{id: "black", name: str.blackMage}, {id: "white", name: str.whiteMage}, {id: "red", name: str.redMage}, {id: "sage", name: str.sageMage}].filter(j => indexOf(owned, j.id) >= 0 && cls == "mage") + [{id: "archer", name: str.archerJob}, {id: "ranger", name: str.rangerJob}, {id: "scout", name: str.scoutJob}, {id: "warden", name: str.wardenJob}].filter(j => indexOf(owned, j.id) >= 0 && isArcher) + [{id: "druid", name: str.druidJob}, {id: "shaman", name: str.shamanJob}, {id: "caller", name: str.callerJob}, {id: "elder", name: str.elderJob}].filter(j => isDruid && indexOf(owned, j.id) >= 0)
   // his own robe is always there to go back to, even for a save from before it was in `owned`
   let robes = [{id: "default", name: str.robeOwn}, {id: "crimson", name: str.robeCrimson}, {id: "forest", name: str.robeForest}, {id: "violet", name: str.robeViolet}, {id: "night", name: str.robeNight}].filter(r => cls == "mage" && (r.id == "default" || indexOf(owned, r.id) >= 0)) + [{id: "default", name: str.cloakOwn}, {id: "autumn", name: str.cloakAutumn}, {id: "snow", name: str.cloakSnow}, {id: "shadow", name: str.cloakShadow}].filter(r => isArcher && (r.id == "default" || indexOf(owned, r.id) >= 0)) + [{id: "default", name: str.robeDruid}, {id: "dusk", name: str.itemDusk}, {id: "birch", name: str.itemBirch}, {id: "ember", name: str.itemEmber}].filter(r => isDruid && (r.id == "default" || indexOf(owned, r.id) >= 0))
@@ -2864,6 +2902,42 @@ widget "black mage" {
       haptic()
     }
   }
+  when ammoNext {
+    ammoNext = false
+    let kinds = ["plain"] + elIds
+    let cur = indexOf(kinds, ammo)
+    let nxt = range(1, 6).map(k => kinds[(cur + k) % 5]).filter(e => e == "plain" ? arrows > 0 : get(earr, e, 0) > 0)
+    if len(nxt) > 0 {
+      ammo = nxt[0]
+      say = {at: T, text: str.ammoNow(elName[nxt[0]]), color: elCol[nxt[0]]}
+    }
+  }
+  // an Ether drunk
+  when drink >= 0 {
+    if vials[drink] > 0 && mpNow < maxMp {
+      mp = min(maxMp, mpNow + 12 * (drink + 1))
+      say = {at: T, text: str.plusMp(12 * (drink + 1)), color: #8ae0ff}
+      if drink == 0 { ethers = ethers - 1 } else if drink == 1 { ethers2 = ethers2 - 1 } else { ethers3 = ethers3 - 1 }
+    } else if mpNow >= maxMp {
+      say = {at: T, text: str.mpFull, color: #c4ccf4}
+    }
+    drink = -1
+  }
+  // an Ether brewed: a herb for each 12 MP
+  when brewPick >= 0 {
+    if vials[brewPick] >= 3 {
+      say = {at: T, text: str.rackFull, color: #c4ccf4}
+    } else if herbs < brewPick + 1 {
+      say = {at: T, text: str.outOfHerbs, color: #c4ccf4}
+    } else {
+      herbs = herbs - brewPick - 1
+      if brewPick == 0 { ethers = ethers + 1 } else if brewPick == 1 { ethers2 = ethers2 + 1 } else { ethers3 = ethers3 + 1 }
+      stats = set(stats, "brew", get(stats, "brew", 0) + 1)
+      cauAt = T + sqrt(pow(cauSX - roomPX, 2) + pow(cauSY - roomPY, 2)) / 70 + 0.6
+      haptic()
+    }
+    brewPick = -1
+  }
   // a finished brew bottles an Ether, up to three
   every 1s {
     // a brew he was sent to, a catch, a read
@@ -3082,15 +3156,19 @@ widget "black mage" {
         rect(ethX0, ethY + 1.6 * mpx, pdX + pdW - ethX0, mpx, fill: #7a5030)
         rect(ethX0 + mpx, ethY + 2.6 * mpx, mpx * 0.7, 1.5 * mpx, fill: #5a3820)
         rect(pdX + pdW - 1.7 * mpx, ethY + 2.6 * mpx, mpx * 0.7, 1.5 * mpx, fill: #5a3820)
-        for k in range(ethers) {
-          let pbx = ethX1 - 2.3 * mpx - k * 3.6 * mpx
-          let pby = ethY
-          let pc = [#7af0ff, #ff6ab0, #b0ff6a][k]
-          circle(pbx, pby, 3 * mpx, fill: radial(pbx, pby, 3 * mpx, [alpha(pc, 0.3), alpha(pc, 0)]))
-          rect(pbx - 0.6 * mpx, pby - 3 * mpx, 1.2 * mpx, 1.6 * mpx, fill: alpha(pc, 0.7))
-          circle(pbx, pby, 1.5 * mpx, fill: pc)
-          rect(pbx - 0.5 * mpx, pby - 3.6 * mpx, mpx, 0.8 * mpx, fill: #8a5a2a)
-          rect(pbx - 0.8 * mpx, pby - 0.8 * mpx, 0.6 * mpx, 0.6 * mpx, fill: alpha(#ffffff, 0.8))
+        for k in range(3).filter(k => vials[k] > 0) {
+          let pbx = ethX0 + mpx + ethStep * (k + 0.5)
+          let pby = ethY + 1.6 * mpx
+          circle(pbx, pby - 2 * mpx, 3.4 * mpx, fill: radial(pbx, pby - 2 * mpx, 3.4 * mpx, [alpha(#4a9aff, 0.35), alpha(#4a9aff, 0)]))
+          let vlW = [1.5, 2.6, 3.9][k] * mpx
+          let vlH = [3.6, 3.9, 4.9][k] * mpx
+          rect(pbx - 0.5 * mpx, pby - vlH - 1.1 * mpx, mpx, 1.5 * mpx, fill: #9ad0ff)
+          rect(pbx - 0.8 * mpx, pby - vlH - 1.7 * mpx, 1.6 * mpx, 0.8 * mpx, fill: #8a5a2a)
+          rect(pbx - vlW / 2, pby - vlH, vlW, vlH, radius: [0.7, 1.1, 1.8][k] * mpx, fill: #2a7cff)
+          rect(pbx - vlW / 2 + 0.35 * mpx, pby - vlH + 0.8 * mpx, 0.5 * mpx, vlH * 0.45, fill: alpha(#ffffff, 0.75))
+          if vials[k] > 1 {
+            text(str.times(vials[k]), pbx, ethY + 5 * mpx, size: 3.6 * mpx, color: #c8e0ff, align: center, font: pixfont)
+          }
         }
         // the cauldron on its fire, ringed with stones
         for k in range(7) {
@@ -3150,9 +3228,8 @@ widget "black mage" {
         rect(scX + 2 * mpx, scY - mpx, scW - 4 * mpx, 6 * mpx, fill: #e8dcb8)
         if sageQuest || hasSage {
           // the Sage's constellation, a star filled for each clear night
-          let sq = [[4, 3.5], [8, 1], [12, 2.5], [15, 0.2], [19, 3], [23, 1.2], [26, 3.6]]
-          path(sq.map(q => [scX + q[0] * mpx, scY + q[1] * mpx]), stroke: alpha(#3a4a8a, 0.6), width: 1)
-          for q, k in sq {
+          path(sageSky.map(q => [scX + q[0] * mpx, scY + q[1] * mpx]), stroke: alpha(#3a4a8a, 0.6), width: 1)
+          for q, k in sageSky {
             let lit = hasSage || k < len(sageStars)
             circle(scX + q[0] * mpx, scY + q[1] * mpx, (lit ? 1 : 0.7) * mpx, fill: lit ? #2a6ad8 : alpha(#2a3a7a, 0.35))
           }
@@ -3827,6 +3904,10 @@ widget "black mage" {
             haptic()
           }
         }
+      } else if isArcher && mode != "adventure" && x >= hqX - 4 && y <= hqY + 26 {
+        // the quiver, at home
+        ammoNext = true
+        haptic()
       } else if isDruid && mode == "adventure" && foeTap && tapX >= foePX - 12 && tapX <= foePX + foeW + 12 && y >= foePY - 12 && y <= foePY + foeH + 12 {
         focus = "foe"
         say = {at: T, text: str.focusFoe, color: #ffe070}
@@ -3860,7 +3941,11 @@ widget "black mage" {
         }
       } else if mode == "room" && y < sceneH {
         room = merge(room, {until: T + 300})
-        if roomId == "cellar" && x <= fx + stW + 4 && y <= topW + 10 * mpx {
+        if roomId == "cellar" && T >= brewAskAt && T - brewAskAt < 6 && x >= brewX && x < brewX + brewW * 3 && y >= brewY && y <= brewY + 44 {
+          // the brew he picked
+          brewPick = floor((x - brewX) / brewW)
+          brewAskAt = -100
+        } else if roomId == "cellar" && x <= fx + stW + 4 && y <= topW + 10 * mpx {
           // up the stairs, out by the trapdoor
           room = {id: "", at: T, until: -100}
           go = {at: T, fx: trapSX, fy: trapSY, tx: clamp(trapSX - 8 * mpx, x0, x1), ty: clamp(trapSY + 8 * mpx, y0, y1), hold: 1.5}
@@ -3899,36 +3984,26 @@ widget "black mage" {
         } else if roomId == "cellar" && x >= cauX - cauR - 6 && x <= cauX + cauR + 6 && y >= cauY - cauR - 10 && y <= cauY + cauR + 8 {
           // the cauldron: an herb makes an Ether
           rw = {at: T, fx: roomPX, fy: roomPY, tx: cauSX, ty: cauSY}
-          if ethers >= 3 {
-            say = {at: T, text: str.rackFull, color: #c4ccf4}
-          } else if herbs <= 0 {
-            say = {at: T, text: str.outOfHerbs, color: #c4ccf4}
+          if isDruid {
+            brewPick = 0
           } else {
-            herbs = herbs - 1
-            ethers = ethers + 1
-            stats = set(stats, "brew", get(stats, "brew", 0) + 1)
-            cauAt = T + sqrt(pow(cauSX - roomPX, 2) + pow(cauSY - roomPY, 2)) / 70 + 0.6
+            brewAskAt = T
             haptic()
           }
-        } else if roomId == "cellar" && ethers > 0 && x >= ethX0 && x <= ethX1 && y >= ethY - 6 * mpx && y <= ethY + 3 * mpx {
+        } else if roomId == "cellar" && hasVial && x >= ethX0 && x <= ethX1 && y >= ethY - 6 * mpx && y <= ethY + 3 * mpx {
           // an Ether from the shelf
-          if mpNow < maxMp {
-            ethers = ethers - 1
-            mp = min(maxMp, mpNow + 12)
-            say = {at: T, text: str.plus12, color: #8ae0ff}
-          } else {
-            say = {at: T, text: str.mpFull, color: #c4ccf4}
-          }
+          let vk = clamp(floor((x - ethX0 - mpx) / ethStep), 0, 2)
+          if vials[vk] > 0 { drink = vk }
         } else if roomId == "cellar" && x >= pdX - 4 && x <= pdX + pdW + 4 && y >= pdY - 9 * mpx && y <= pdY + 2 * mpx {
           // the Phoenix Down's vase
           say = {at: T, text: phoenix > 0 ? str.phoenixKept : str.phoenixRecipe, color: phoenix > 0 ? #ffb060 : #c4ccf4}
         } else if roomId == "cellar" && x >= dumX - 8 && x <= dumX + 14 * mpx + 8 && y >= dumY - 8 && y <= dumY + 30 * mpx {
-          // the dummy: Fire for practice, a point of XP a hit, twenty a day
+          // the dummy: Fire or any arrow (it comes back) for practice, a point of XP a hit, twenty a day
           if T - sv.at > 0.7 || sv.at > T {
             if isArcher || mpNow >= fireCost {
               let trained = daily.d == today ? get(stats, "train", 0) - get(daily.base ?? {}, "train", 0) : 0
               if !isArcher { mp = mpNow - fireCost }
-              shot = {at: T, tx: dumCX, ty: dumCY, crit: random() < 0.15, el: isArcher ? "plain" : ""}
+              shot = {at: T, tx: dumCX, ty: dumCY, crit: random() < 0.15, el: isArcher ? (shotEl == "none" ? "plain" : shotEl) : ""}
               stats = set(stats, "train", get(stats, "train", 0) + 1)
               if trained < 20 {
                 xp = xp + 1
@@ -3997,8 +4072,8 @@ widget "black mage" {
             starNight = starKey
             xp = xp + 15
             stats = set(stats, "stars", get(stats, "stars", 0) + 1)
-            if sageQuest && len(sageStars) < 7 {
-              say = {at: T + 1.5, text: len(sageStars) == 6 ? str.sageFell : str.sageStar(len(sageStars) + 1), color: #c8f4ff}
+            if sageQuest && len(sageStars) < len(sageSky) {
+              say = {at: T + 1.5, text: len(sageStars) == len(sageSky) - 1 ? str.sageFell : str.sageStar(len(sageStars) + 1, len(sageSky)), color: #c8f4ff}
               sageStars = sageStars + [starKey]
             } else {
               say = {at: T + 1.5, text: str.newStar, color: #fffbe0}
@@ -4068,13 +4143,7 @@ widget "black mage" {
           say = {at: T + 1.4, text: str.homeGil(adv.gil), color: #ffe070}
         } else if mode == "adventure" && isArcher && x >= fx + 46 && x < fx + 86 && y >= 18 && y <= 44 {
           // the quiver: the next kind of arrow he has
-          let kinds = ["plain"] + elIds
-          let cur = indexOf(kinds, ammo)
-          let nxt = range(1, 6).map(k => kinds[(cur + k) % 5]).filter(e => e == "plain" ? arrows > 0 : get(earr, e, 0) > 0)
-          if len(nxt) > 0 {
-            ammo = nxt[0]
-            say = {at: T, text: str.ammoNow(elName[nxt[0]]), color: elCol[nxt[0]]}
-          }
+          ammoNext = true
         } else if mode == "adventure" && isArcher && !adv.fainted && abs(y - skY) <= 12 && x >= skX - 12 && x < skX - 12 + len(skills) * skStep {
           let kid = skills[floor((x - skX + 12) / skStep)].id
           let cost = get(mpCost, kid, 0)
@@ -4163,12 +4232,8 @@ widget "black mage" {
           } else {
             say = {at: T, text: needText, color: #ff8a7a}
           }
-        } else if mode == "adventure" && x >= fx && x <= fx + 46 && y >= 22 && y <= 42 && ethers > 0 {
-          if mpNow < maxMp {
-            ethers = ethers - 1
-            mp = min(maxMp, mpNow + 12)
-            say = {at: T, text: str.plus12, color: #8ae0ff}
-          }
+        } else if mode == "adventure" && x >= fx && x <= fx + 46 && y >= 22 && y <= 46 && hasVial {
+          drink = vialBest
         } else if mode == "adventure" && !adv.fainted && av.side != true && tapX >= sideX - 8 && tapX <= sideX + 36 && y >= sideY - 12 && y <= sideY + 28 {
           // the side chest: walk over; it opens when he is close
           adv = merge(adv, {mx0: advPX, my0: advPY, mtx: clamp(sideX + 14 - sprW / 2, ax0, walkMaxX), mty: clamp(sideY + 20 - sprH, y0, y1), mat: T})
@@ -4397,6 +4462,23 @@ widget "black mage" {
           }
           if pp < 0.6 {
             text(str.poof, cauX, cRim - 12 - pp * 20, size: 11, color: alpha(#ffffff, 1 - pp), align: center, font: pixfont)
+          }
+        }
+        if T >= brewAskAt && T - brewAskAt < 6 {
+          rect(brewX - 2, brewY - 2, brewW * 3 + 4, 48, radius: 4, fill: #f4f4fc)
+          rect(brewX, brewY, brewW * 3, 44, radius: 3, fill: #2a3a9a)
+          for k in range(3) {
+            let bkX = brewX + brewW * (k + 0.5)
+            let bkY = brewY + 27
+            let can = herbs > k && vials[k] < 3
+            let vlW = [1.5, 2.6, 3.9][k] * 3
+            let vlH = [3.6, 3.9, 4.9][k] * 3
+            rect(bkX - 0.5 * 3, bkY - vlH - 1.1 * 3, 3, 1.5 * 3, fill: can ? #9ad0ff : #4a5a6a)
+            rect(bkX - 0.8 * 3, bkY - vlH - 1.7 * 3, 1.6 * 3, 0.8 * 3, fill: #8a5a2a)
+            rect(bkX - vlW / 2, bkY - vlH, vlW, vlH, radius: [0.7, 1.1, 1.8][k] * 3, fill: can ? #2a7cff : #4a5a6a)
+            rect(bkX - vlW / 2 + 0.35 * 3, bkY - vlH + 0.8 * 3, 0.5 * 3, vlH * 0.45, fill: alpha(#ffffff, 0.75))
+            circle(bkX - 6, brewY + 36, 3, fill: can ? #6ac84a : #5a6078)
+            text(str.times(k + 1), bkX - 1, brewY + 36, size: 11, color: can ? #f8f8ff : #8a90b8, align: start, font: pixfont)
           }
         }
         // the stems sway, in a loop of their own so the leaves stay drawn once
@@ -4863,7 +4945,12 @@ widget "black mage" {
                 path([[14 * mpx, headY - pop + 6 * mpx], [19 * mpx, headY - pop + 0.5 * mpx], [17 * mpx, headY - pop + 6.5 * mpx]], closed: true, fill: #d83a3a)
               }
               if job == "scout" {
-                rect(4 * mpx, bodyY + 0.6 * mpx, 16 * mpx, 0.9 * mpx, fill: #a83030)
+                // a red headband, knotted at the side
+                rect(6 * mpx, headY - pop + 13.8 * mpx, 12 * mpx, 1.9 * mpx, fill: #c83838)
+                rect(6 * mpx, headY - pop + 13.8 * mpx, 12 * mpx, 0.6 * mpx, fill: #e86060)
+                rect(17.6 * mpx, headY - pop + 13.5 * mpx, 1.8 * mpx, 2.5 * mpx, fill: #8a2020)
+                rect(18 * mpx, headY - pop + 16 * mpx, mpx, 2.6 * mpx, fill: #c83838)
+                rect(19.2 * mpx, headY - pop + 15.6 * mpx, mpx, 2 * mpx, fill: #a83030)
               }
               if job == "warden" {
                 // a crown of leaves, and vines that glow
@@ -5622,7 +5709,12 @@ widget "black mage" {
                   path([[14 * mpx, headY - pop + 6 * mpx], [19 * mpx, headY - pop + 0.5 * mpx], [17 * mpx, headY - pop + 6.5 * mpx]], closed: true, fill: #d83a3a)
                 }
                 if job == "scout" {
-                  rect(4 * mpx, bodyY + 0.6 * mpx, 16 * mpx, 0.9 * mpx, fill: #a83030)
+                  // a red headband, knotted at the side
+                  rect(6 * mpx, headY - pop + 13.8 * mpx, 12 * mpx, 1.9 * mpx, fill: #c83838)
+                  rect(6 * mpx, headY - pop + 13.8 * mpx, 12 * mpx, 0.6 * mpx, fill: #e86060)
+                  rect(17.6 * mpx, headY - pop + 13.5 * mpx, 1.8 * mpx, 2.5 * mpx, fill: #8a2020)
+                  rect(18 * mpx, headY - pop + 16 * mpx, mpx, 2.6 * mpx, fill: #c83838)
+                  rect(19.2 * mpx, headY - pop + 15.6 * mpx, mpx, 2 * mpx, fill: #a83030)
                 }
                 if job == "warden" {
                   // a crown of leaves, and vines that glow
@@ -5838,7 +5930,7 @@ widget "black mage" {
         let sp = (T - yv.at) / 1.6
         text(yv.text, hx + 1, my - 14 - sp * 10 + 1, size: 12, color: alpha(#100820, 1 - sp * sp), align: center, font: pixfont)
         text(yv.text, hx, my - 14 - sp * 10, size: 12, color: alpha(yv.color, 1 - sp * sp), align: center, font: pixfont)
-        if yv.text == str.plus12 {
+        if indexOf(etherMsgs, yv.text) >= 0 {
           for k in range(8) {
             let ep = (sp + hash(k, 120)) % 1
             rect(floor(hx + (hash(k, 121) - 0.5) * sprW), floor(my + sprH * (1 - ep)), 2 * mpx, 2 * mpx, fill: alpha(#8ae0ff, 1 - ep))
@@ -6067,6 +6159,15 @@ widget "black mage" {
           rect(hx + cos(ta) * td, my + sprH / 2 + sin(ta) * td, mpx * 1.5, mpx * 1.5, fill: alpha(k % 2 == 0 ? #8a6aff : #5ad88a, 1 - tt))
         }
       }
+      if isArcher {
+        // the quiver: the arrow he'll shoot, and how many he has
+        let hqC = elCol[shotEl] ?? #8a90b8
+        rect(hqX, hqY, hqW, 22, radius: 5, fill: #f4f4fc)
+        rect(hqX + 1.2, hqY + 1.2, hqW - 2.4, 19.6, radius: 4, fill: #1a1430)
+        line(hqX + 7, hqY + 16, hqX + 16, hqY + 7, stroke: hqC, width: 2)
+        path([[hqX + 19, hqY + 4], [hqX + 17.5, hqY + 9.5], [hqX + 13.5, hqY + 5.5]], closed: true, fill: hqC)
+        text(shotEl == "none" ? "0" : shotEl == "plain" ? "${arrows}" : "${get(earr, shotEl, 0)}", hqX + 31, hqY + 11, size: 12, color: shotEl == "none" ? #ff8a7a : hqC, align: center, font: pixfont)
+      }
       if T >= rebirthAt && T - rebirthAt < 5 {
         let rbt = T - rebirthAt
         rect(0, 0, width, sceneH, fill: alpha(#fff8e0, rbt < 1 ? 1 - rbt * 0.6 : max(0, 0.4 - (rbt - 1) * 0.12)))
@@ -6099,10 +6200,16 @@ widget "black mage" {
       for i in range(heartsFit ? av.maxHp : 0) {
         sprite(heart, fx + 2 + i * heartStep, 8, 1.5, palette: {k: #2a0a10, H: i < av.hp ? #ffd0dc : #6a5060, h: i < av.hp ? #ff4a6a : #3a2a34})
       }
-      rect(fx + 4, 26, 3, 3, fill: #8a5a2a)
-      rect(fx + 4.5, 28, 2, 3, fill: alpha(#7af0ff, 0.8))
-      circle(fx + 5.5, 34, 4, fill: ethers > 0 ? #7af0ff : #4a5a6a)
-      text(str.times(ethers), fx + 13, 33, size: 11, color: ethers > 0 ? #f8f8ff : #8a90b8, align: start, font: pixfont)
+      for k in range(isDruid ? 1 : 3) {
+        let hvX = fx + 6 + k * 11
+        let vlW = [1.5, 2.6, 3.9][k] * 1.9
+        let vlH = [3.6, 3.9, 4.9][k] * 1.9
+        rect(hvX - 0.5 * 1.9, 36 - vlH - 1.1 * 1.9, 1.9, 1.5 * 1.9, fill: vials[k] > 0 ? #9ad0ff : #4a5a6a)
+        rect(hvX - 0.8 * 1.9, 36 - vlH - 1.7 * 1.9, 1.6 * 1.9, 0.8 * 1.9, fill: #8a5a2a)
+        rect(hvX - vlW / 2, 36 - vlH, vlW, vlH, radius: [0.7, 1.1, 1.8][k] * 1.9, fill: vials[k] > 0 ? #2a7cff : #4a5a6a)
+        rect(hvX - vlW / 2 + 0.35 * 1.9, 36 - vlH + 0.8 * 1.9, 0.5 * 1.9, vlH * 0.45, fill: alpha(#ffffff, 0.75))
+        text("${vials[k]}", hvX, 42, size: 9, color: vials[k] > 0 ? #f8f8ff : #8a90b8, align: center, font: pixfont)
+      }
       if phoenix > 0 {
         // his Phoenix Down, a feather
         path([[fx + 34, 39], [fx + 40, 25], [fx + 43, 29]], closed: true, fill: #ff8a3a)
@@ -6818,21 +6925,21 @@ widget "black mage" {
           borderColor: #f4f4fc
           radius: 6
           Text { text: str.record; font: pixfont; fontSize: 13; color: #ffe070 }
-          for r in [[str.recLevel, "${level}"], [str.recXp, "${xp}"], [str.recGil, "${gil}"], [str.recWins, "${wins}"], [str.recTrophies, str.trophyCount(len(troShown), len(trophyIds))], [str.recHerbs, "${herbs}"], [isDruid ? str.spLabel : str.mpLabel, str.mpOf(floor(mpNow), maxMp)], [isDruid ? str.recBeast : isArcher ? str.recShot : str.recFire, isDruid ? "${round(beastDmg * 10) / 10}" : isArcher ? "${arrowDmg}" : str.fireCostLine(fireCost)], [str.recEthers, str.etherCount(ethers)], [str.recPhoenix, "${phoenix}/1"]] + (sageQuest ? [[str.recSage, "${len(sageStars)}/7"]] : []) + (isArcher ? [[str.recArrows, "${arrows}/${quiverCap}"], [str.recElArrows, str.elCounts(get(earr, "fire", 0), get(earr, "ice", 0), get(earr, "bolt", 0), get(earr, "holy", 0))], [str.recWood, "${wood}"], [str.recStones, str.elCounts(get(stones, "fire", 0), get(stones, "ice", 0), get(stones, "bolt", 0), get(stones, "holy", 0))]] : []) + (isArcher && !hasWarden ? [[str.recWarden, str.wardenTrial(arBosses, shopAll ? "✓" : "…", arQuests)]] : []) {
+          for r in [[str.recLevel, "${level}"], [str.recXp, "${xp}"], [str.recGil, "${gil}"], [str.recWins, "${wins}"], [str.recTrophies, str.trophyCount(len(troShown), len(trophyIds))], [str.recHerbs, "${herbs}"], [isDruid ? str.spLabel : str.mpLabel, str.mpOf(floor(mpNow), maxMp)], [isDruid ? str.recBeast : isArcher ? str.recShot : str.recFire, isDruid ? "${round(beastDmg * 10) / 10}" : isArcher ? "${arrowDmg}" : str.fireCostLine(fireCost)], [str.recEthers, isDruid ? str.etherCount(ethers) : str.etherCounts(ethers, ethers2, ethers3)], [str.recPhoenix, "${phoenix}/1"]] + (sageQuest ? [[str.recSage, "${min(len(sageStars), len(sageSky))}/${len(sageSky)}"]] : []) + (isArcher ? [[str.recArrows, "${arrows}/${quiverCap}"], [str.recElArrows, str.elCounts(get(earr, "fire", 0), get(earr, "ice", 0), get(earr, "bolt", 0), get(earr, "holy", 0))], [str.recWood, "${wood}"], [str.recStones, str.elCounts(get(stones, "fire", 0), get(stones, "ice", 0), get(stones, "bolt", 0), get(stones, "holy", 0))]] : []) + (isArcher && !hasWarden ? [[str.recWarden, str.wardenTrial(arBosses, shopAll ? "✓" : "…", arQuests)]] : []) {
             Row {
               Text { text: r[0]; font: pixfont; fontSize: 13; color: #c4ccf4; weight: 1 }
               Text { text: r[1]; font: pixfont; fontSize: 13; color: #f8f8ff }
             }
           }
-          if ethers > 0 {
+          for k in range(3).filter(k => vials[k] > 0) {
             Button {
-              text: mpNow < maxMp ? str.drinkEther : str.mpFull
+              text: mpNow < maxMp ? str.drinkEthers[k] : str.mpFull
               color: mpNow < maxMp ? #8ae0ff : #8a90b8
               onTap: {
                 if mpNow < maxMp {
-                  ethers = ethers - 1
-                  mp = min(maxMp, mpNow + 12)
-                  say = {at: T, text: str.plus12, color: #8ae0ff}
+                  mp = min(maxMp, mpNow + 12 * (k + 1))
+                  if k == 0 { ethers = ethers - 1 } else if k == 1 { ethers2 = ethers2 - 1 } else { ethers3 = ethers3 - 1 }
+                  say = {at: T, text: str.plusMp(12 * (k + 1)), color: #8ae0ff}
                 }
               }
             }
@@ -7024,7 +7131,7 @@ widget "black mage" {
           for it in shop {
             let have = it.kind != "item" && it.kind != "stone" && indexOf(owned, it.id) >= 0
             let worn = it.id == job || it.id == robe || (it.kind != "job" && it.kind != "robe" && have)
-            let canBuy = gil >= it.price && (it.kind != "item" || ethers < 3) && (it.kind != "incense" || incense < 3) && (it.kind != "stone" || get(stones, it.el, 0) < 9)
+            let canBuy = gil >= it.price && (it.kind != "item" || vials[it.size ?? 0] < 3) && (it.kind != "incense" || incense < 3) && (it.kind != "stone" || get(stones, it.el, 0) < 9)
             Row {
               gap: 8
               align: center
@@ -7032,7 +7139,7 @@ widget "black mage" {
                 weight: 1
                 gap: 2
                 Text { text: it.name; font: pixfont; fontSize: 14; color: #f8f8ff }
-                Text { text: have ? (worn ? (it.kind == "spell" ? str.learned : str.equipped) : str.owned) : it.kind == "incense" ? str.incStock(it.price, incense) : it.kind == "item" ? str.itemStock(it.price, ethers) : it.kind == "stone" ? str.stoneStock(it.price, get(stones, it.el, 0)) : str.priceG(it.price); font: pixfont; fontSize: 11; color: have ? #8ae0ff : canBuy ? #ffe070 : #8a90b8 }
+                Text { text: have ? (worn ? (it.kind == "spell" ? str.learned : str.equipped) : str.owned) : it.kind == "incense" ? str.incStock(it.price, incense) : it.kind == "item" ? str.itemStock(it.price, vials[it.size ?? 0]) : it.kind == "stone" ? str.stoneStock(it.price, get(stones, it.el, 0)) : str.priceG(it.price); font: pixfont; fontSize: 11; color: have ? #8ae0ff : canBuy ? #ffe070 : #8a90b8 }
               }
               if !have {
                 Button {
@@ -7041,7 +7148,7 @@ widget "black mage" {
                   onTap: {
                     if canBuy {
                       gil = gil - it.price
-                      if it.kind == "incense" { incense = incense + 1 } else if it.kind == "item" { ethers = ethers + 1 } else if it.kind == "stone" { stones = set(stones, it.el, get(stones, it.el, 0) + 1) } else { owned = owned + [it.id] }
+                      if it.kind == "incense" { incense = incense + 1 } else if it.size == 2 { ethers3 = ethers3 + 1 } else if it.size == 1 { ethers2 = ethers2 + 1 } else if it.kind == "item" { ethers = ethers + 1 } else if it.kind == "stone" { stones = set(stones, it.el, get(stones, it.el, 0) + 1) } else { owned = owned + [it.id] }
                       if it.kind == "job" { job = it.id }
                       if it.kind == "robe" { robe = it.id }
                     }
