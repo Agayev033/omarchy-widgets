@@ -656,6 +656,14 @@
         "description": "The NIV verse of the day. Tap for the full verse with copy and share. Needs no packages and keeps the last verse when offline."
       }
     },
+    "erzkanzler2k/subq-media": {
+      "name": "subq media",
+      "description": "Текущий трек в стиле терминала: название, исполнитель и приложение, тонкая полоска прогресса и текстовые кнопки",
+      "source": {
+        "name": "subq media",
+        "description": "A terminal-style now playing: title, artist and app, a hairline progress and plain-text controls"
+      }
+    },
     "farzadhayat/fizzy": {
       "name": "fizzy",
       "description": "Ваши открытые карточки Fizzy по доскам и колонкам: золотые и застрявшие, поиск, закрытие с отменой, быстрое добавление и демо, чтобы сначала попробовать",
@@ -1528,6 +1536,14 @@
         "description": "Live, recent and upcoming Hololive streams from Holodex, with talent oshi marks."
       }
     },
+    "luhdrowsey/sports": {
+      "name": "спорт",
+      "description": "Счёт в реальном времени: NBA, NFL, NHL, MLB, EPL, UCL и другие. Нажмите на лигу для фильтра или на матч — статистика, счёт по периодам, лидеры и события.",
+      "source": {
+        "name": "sports",
+        "description": "Live sports scores across NBA, NFL, NHL, MLB, EPL, UCL and more. Tap a league to filter or tap any game for box scores, period linescores, leaders and match events."
+      }
+    },
     "lukedca/btclock": {
       "name": "btclock",
       "description": "Данные сети Bitcoin в реальном времени в виде e-paper панелей в стиле BTClock: высота блока, цена, «Moscow time», комиссии, халвинг и предложение",
@@ -1546,10 +1562,10 @@
     },
     "madhermit/black-mage": {
       "name": "чёрный маг",
-      "description": "Пиксельная RPG прямо на главном экране: маленький чёрный маг сражается с монстрами, варит эфиры, рыбачит и штурмует подземелья, пока вас нет, а его кристалл показывает ваше следующее событие.",
+      "description": "Пиксельная RPG на главном экране: маг, лучник или друид сражается, рыбачит и штурмует подземелья, пока вас нет. Погода с wttr.in, почта из уведомлений, события из календаря.",
       "source": {
         "name": "black mage",
-        "description": "A pixel-art RPG that lives on your home screen. A little black mage fights monsters, brews Ethers, fishes and raids dungeons while you are away, and his crystal shows your next calendar event."
+        "description": "A pixel-art RPG on your home screen: a mage, archer or druid fights monsters, fishes and raids dungeons while you're away. Weather from wttr.in, mail from notifications, events from your calendar."
       }
     },
     "madmasx/dino": {
@@ -1710,6 +1726,14 @@
       "source": {
         "name": "ticktick",
         "description": "TickTick tasks on your home screen: grouped by date, filter chips, quick add, complete with a tap, and open any task in the TickTick app."
+      }
+    },
+    "misikovich/earbuds": {
+      "name": "наушники",
+      "description": "Заряд, режим звука и текущий трек для AirPods, с переключением режимов",
+      "source": {
+        "name": "earbuds",
+        "description": "Battery, listening mode and now playing for AirPods, with mode controls"
       }
     },
     "missingpackage/2048": {
@@ -3546,6 +3570,14 @@
         "description": "Sort the app drawer, set its background transparency and manage the folders that group its apps; needs the app drawer face from the same author"
       }
     },
+    "ghostonthe3rdfloor/local-widgets": {
+      "name": "локальные виджеты",
+      "description": "Просмотр и восстановление виджетов главного экрана, включая изменённые файлы, перемещённые в .removed",
+      "source": {
+        "name": "local widgets",
+        "description": "Preview and restore home-screen widgets, including customized files moved to .removed"
+      }
+    },
     "ghostonthe3rdfloor/ollama": {
       "name": "ollama",
       "description": "Запускайте локальные модели Ollama: старт сервера, чат, загрузка или импорт GGUF-моделей и настройка длины контекста сервера",
@@ -4364,6 +4396,14 @@
         "description": "A Christmas snow globe: a lit little town under glass. Shake the phone to whirl the snow, tap the tree, the houses and the snowman, and watch the sky follow the real time."
       }
     },
+    "marksikorsky/currency": {
+      "name": "валюты",
+      "description": "Конвертер валют на всю страницу для BRL, RUB, USD, EUR, AED, GEL, TRY и ARS: введите сумму в любую строку, и остальные сразу пересчитаются",
+      "source": {
+        "name": "currency",
+        "description": "Full-page currency converter for BRL, RUB, USD, EUR, AED, GEL, TRY and ARS: type in any row and all the others update at once"
+      }
+    },
     "omnium8/voice-full": {
       "name": "голос на весь экран",
       "description": "Целая главная страница для разговора с агентом: нажмите в любом месте, чтобы открыть встроенный голосовой экран",
@@ -4372,12 +4412,28 @@
         "description": "A whole home page to talk to your agent: tap anywhere to open the built-in voice screen"
       }
     },
+    "paulohfs/leitor": {
+      "name": "leitor",
+      "description": "Читалка технических книг в PDF и EPUB: мгновенное перелистывание, схемы с увеличением, шрифт и тема на выбор (авто, тёмная, сепия, светлая) и прогресс для каждой книги",
+      "source": {
+        "name": "leitor",
+        "description": "An e-reader for technical books in PDF and EPUB: instant page turns, inline diagrams with zoom, adjustable font and theme (auto, dark, sepia, light) and progress saved per book"
+      }
+    },
     "petrzpav/snow-globe": {
       "name": "снежный шар",
       "description": "Пиксельный снежный шар, который наполняется по мере подготовки к Рождеству: купленные подарки ложатся под ёлку, сделанные дела висят на ней. Встряхните, чтобы увидеть, что осталось",
       "source": {
         "name": "snow globe",
         "description": "A pixel-art snow globe that fills up as you get ready for Christmas: gifts bought land under the tree, tasks done hang on it. Shake it to see what's left"
+      }
+    },
+    "pir0c0pter0/gh-terminal": {
+      "name": "gh terminal",
+      "description": "Ваш GitHub как сеанс терминала: активность, последние коммиты и репозитории через CLI gh",
+      "source": {
+        "name": "gh terminal",
+        "description": "Your GitHub as a terminal session: contributions, latest commits and repositories, from the gh CLI"
       }
     },
     "rat0sh1/tty0": {

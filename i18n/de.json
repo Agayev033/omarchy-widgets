@@ -656,6 +656,14 @@
         "description": "The NIV verse of the day. Tap for the full verse with copy and share. Needs no packages and keeps the last verse when offline."
       }
     },
+    "erzkanzler2k/subq-media": {
+      "name": "subq media",
+      "description": "Laufende Wiedergabe im Terminal-Stil: Titel, Künstler und App, ein haarfeiner Fortschritt und Steuerung als Klartext",
+      "source": {
+        "name": "subq media",
+        "description": "A terminal-style now playing: title, artist and app, a hairline progress and plain-text controls"
+      }
+    },
     "farzadhayat/fizzy": {
       "name": "fizzy",
       "description": "Deine offenen Fizzy-Karten nach Board und Spalte: Ansichten für goldene und festgefahrene Karten, Suche, Schließen mit Rückgängig, schnelles Hinzufügen und eine Demo zum Ausprobieren",
@@ -1528,6 +1536,14 @@
         "description": "Live, recent and upcoming Hololive streams from Holodex, with talent oshi marks."
       }
     },
+    "luhdrowsey/sports": {
+      "name": "sport",
+      "description": "Live-Ergebnisse aus NBA, NFL, NHL, MLB, EPL, UCL und mehr. Tippe auf eine Liga zum Filtern oder auf ein Spiel für Boxscores, Spielabschnitte, Topspieler und Spielereignisse.",
+      "source": {
+        "name": "sports",
+        "description": "Live sports scores across NBA, NFL, NHL, MLB, EPL, UCL and more. Tap a league to filter or tap any game for box scores, period linescores, leaders and match events."
+      }
+    },
     "lukedca/btclock": {
       "name": "btclock",
       "description": "Live-Daten des Bitcoin-Netzes als E-Paper-Felder im BTClock-Stil: Blockhöhe, Kurs, Moscow Time, Gebühren, Halving und Umlauf",
@@ -1546,10 +1562,10 @@
     },
     "madhermit/black-mage": {
       "name": "black mage",
-      "description": "Ein Pixel-Art-RPG auf deinem Startbildschirm: Ein kleiner Schwarzmagier bekämpft Monster, braut Äther, angelt und plündert Dungeons, während du weg bist. Sein Kristall zeigt deinen nächsten Termin.",
+      "description": "Ein Pixel-Rollenspiel auf dem Startbildschirm: Magier, Bogenschütze oder Druide kämpft, angelt und stürmt Dungeons, während du weg bist. Wetter von wttr.in, Post aus Benachrichtigungen, Termine.",
       "source": {
         "name": "black mage",
-        "description": "A pixel-art RPG that lives on your home screen. A little black mage fights monsters, brews Ethers, fishes and raids dungeons while you are away, and his crystal shows your next calendar event."
+        "description": "A pixel-art RPG on your home screen: a mage, archer or druid fights monsters, fishes and raids dungeons while you're away. Weather from wttr.in, mail from notifications, events from your calendar."
       }
     },
     "madmasx/dino": {
@@ -1710,6 +1726,14 @@
       "source": {
         "name": "ticktick",
         "description": "TickTick tasks on your home screen: grouped by date, filter chips, quick add, complete with a tap, and open any task in the TickTick app."
+      }
+    },
+    "misikovich/earbuds": {
+      "name": "ohrhörer",
+      "description": "Akku, Hörmodus und laufende Wiedergabe für AirPods, mit Modus-Steuerung",
+      "source": {
+        "name": "earbuds",
+        "description": "Battery, listening mode and now playing for AirPods, with mode controls"
       }
     },
     "missingpackage/2048": {
@@ -3546,6 +3570,14 @@
         "description": "Sort the app drawer, set its background transparency and manage the folders that group its apps; needs the app drawer face from the same author"
       }
     },
+    "ghostonthe3rdfloor/local-widgets": {
+      "name": "lokale widgets",
+      "description": "Widgets des Startbildschirms ansehen und wiederherstellen, auch angepasste Dateien, die nach .removed verschoben wurden",
+      "source": {
+        "name": "local widgets",
+        "description": "Preview and restore home-screen widgets, including customized files moved to .removed"
+      }
+    },
     "ghostonthe3rdfloor/ollama": {
       "name": "ollama",
       "description": "Lokale Ollama-Modelle ausführen: Server starten, chatten, GGUF-Modelle laden oder importieren und die Kontextlänge des Servers festlegen",
@@ -4364,6 +4396,14 @@
         "description": "A Christmas snow globe: a lit little town under glass. Shake the phone to whirl the snow, tap the tree, the houses and the snowman, and watch the sky follow the real time."
       }
     },
+    "marksikorsky/currency": {
+      "name": "währung",
+      "description": "Ganzseitiger Währungsrechner für BRL, RUB, USD, EUR, AED, GEL, TRY und ARS: tippe in eine Zeile und alle anderen passen sich sofort an",
+      "source": {
+        "name": "currency",
+        "description": "Full-page currency converter for BRL, RUB, USD, EUR, AED, GEL, TRY and ARS: type in any row and all the others update at once"
+      }
+    },
     "omnium8/voice-full": {
       "name": "stimme vollbild",
       "description": "Eine ganze Homepage, um mit deinem Agenten zu reden: Tippe irgendwo, um den eingebauten Sprachbildschirm zu öffnen",
@@ -4372,12 +4412,28 @@
         "description": "A whole home page to talk to your agent: tap anywhere to open the built-in voice screen"
       }
     },
+    "paulohfs/leitor": {
+      "name": "leitor",
+      "description": "Ein E-Reader für Fachbücher als PDF und EPUB: sofortiges Umblättern, Diagramme mit Zoom, einstellbare Schrift und Farbe (Auto, dunkel, Sepia, hell) und Fortschritt pro Buch",
+      "source": {
+        "name": "leitor",
+        "description": "An e-reader for technical books in PDF and EPUB: instant page turns, inline diagrams with zoom, adjustable font and theme (auto, dark, sepia, light) and progress saved per book"
+      }
+    },
     "petrzpav/snow-globe": {
       "name": "schneekugel",
       "description": "Eine Pixel-Schneekugel, die sich füllt, je weiter deine Weihnachtsvorbereitung ist: Gekaufte Geschenke landen unter dem Baum, erledigte Aufgaben hängen daran. Schüttle sie für den Rest",
       "source": {
         "name": "snow globe",
         "description": "A pixel-art snow globe that fills up as you get ready for Christmas: gifts bought land under the tree, tasks done hang on it. Shake it to see what's left"
+      }
+    },
+    "pir0c0pter0/gh-terminal": {
+      "name": "gh terminal",
+      "description": "Dein GitHub als Terminal-Sitzung: Beiträge, neueste Commits und Repositories, über die gh-CLI",
+      "source": {
+        "name": "gh terminal",
+        "description": "Your GitHub as a terminal session: contributions, latest commits and repositories, from the gh CLI"
       }
     },
     "rat0sh1/tty0": {

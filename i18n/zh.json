@@ -656,6 +656,14 @@
         "description": "The NIV verse of the day. Tap for the full verse with copy and share. Needs no packages and keeps the last verse when offline."
       }
     },
+    "erzkanzler2k/subq-media": {
+      "name": "subq media",
+      "description": "终端风格的正在播放：标题、艺人和应用，一条细细的进度线和纯文字控制",
+      "source": {
+        "name": "subq media",
+        "description": "A terminal-style now playing: title, artist and app, a hairline progress and plain-text controls"
+      }
+    },
     "farzadhayat/fizzy": {
       "name": "fizzy",
       "description": "按看板和列显示你未关闭的 Fizzy 卡片：golden 和 stalled 视图、搜索、可撤销的关闭、快速添加，还有可先试用的演示",
@@ -1528,6 +1536,14 @@
         "description": "Live, recent and upcoming Hololive streams from Holodex, with talent oshi marks."
       }
     },
+    "luhdrowsey/sports": {
+      "name": "体育",
+      "description": "NBA、NFL、NHL、MLB、EPL、UCL 等联赛的实时比分。点联赛筛选，点比赛查看技术统计、分节比分、领先球员和比赛事件。",
+      "source": {
+        "name": "sports",
+        "description": "Live sports scores across NBA, NFL, NHL, MLB, EPL, UCL and more. Tap a league to filter or tap any game for box scores, period linescores, leaders and match events."
+      }
+    },
     "lukedca/btclock": {
       "name": "btclock",
       "description": "以 BTClock 风格电子墨水面板显示比特币网络实时数据：区块高度、价格、Moscow time、手续费、减半和供应量",
@@ -1546,10 +1562,10 @@
     },
     "madhermit/black-mage": {
       "name": "black mage",
-      "description": "住在主屏幕上的像素风 RPG：小黑魔导士在你离开时打怪、调制以太、钓鱼、闯地下城，他的水晶会显示你的下一个日历事件。",
+      "description": "主屏幕上的像素 RPG：你不在时，法师、弓箭手或德鲁伊会战斗、钓鱼、闯地牢。天气来自 wttr.in，信件来自通知，事件来自日历。",
       "source": {
         "name": "black mage",
-        "description": "A pixel-art RPG that lives on your home screen. A little black mage fights monsters, brews Ethers, fishes and raids dungeons while you are away, and his crystal shows your next calendar event."
+        "description": "A pixel-art RPG on your home screen: a mage, archer or druid fights monsters, fishes and raids dungeons while you're away. Weather from wttr.in, mail from notifications, events from your calendar."
       }
     },
     "madmasx/dino": {
@@ -1710,6 +1726,14 @@
       "source": {
         "name": "ticktick",
         "description": "TickTick tasks on your home screen: grouped by date, filter chips, quick add, complete with a tap, and open any task in the TickTick app."
+      }
+    },
+    "misikovich/earbuds": {
+      "name": "耳机",
+      "description": "AirPods 的电量、聆听模式和正在播放，并可切换模式",
+      "source": {
+        "name": "earbuds",
+        "description": "Battery, listening mode and now playing for AirPods, with mode controls"
       }
     },
     "missingpackage/2048": {
@@ -3546,6 +3570,14 @@
         "description": "Sort the app drawer, set its background transparency and manage the folders that group its apps; needs the app drawer face from the same author"
       }
     },
+    "ghostonthe3rdfloor/local-widgets": {
+      "name": "本地小组件",
+      "description": "预览并恢复主屏幕小组件，包括已移到 .removed 的自定义文件",
+      "source": {
+        "name": "local widgets",
+        "description": "Preview and restore home-screen widgets, including customized files moved to .removed"
+      }
+    },
     "ghostonthe3rdfloor/ollama": {
       "name": "ollama",
       "description": "运行本地 Ollama 模型：启动服务器、聊天、拉取或导入 GGUF 模型，并设置服务器上下文长度",
@@ -4364,6 +4396,14 @@
         "description": "A Christmas snow globe: a lit little town under glass. Shake the phone to whirl the snow, tap the tree, the houses and the snowman, and watch the sky follow the real time."
       }
     },
+    "marksikorsky/currency": {
+      "name": "汇率",
+      "description": "整页货币换算器，支持 BRL、RUB、USD、EUR、AED、GEL、TRY 和 ARS：在任意一行输入，其他行立即更新",
+      "source": {
+        "name": "currency",
+        "description": "Full-page currency converter for BRL, RUB, USD, EUR, AED, GEL, TRY and ARS: type in any row and all the others update at once"
+      }
+    },
     "omnium8/voice-full": {
       "name": "全屏语音",
       "description": "整页用于与你的智能体对话：点击任意处打开内置语音界面",
@@ -4372,12 +4412,28 @@
         "description": "A whole home page to talk to your agent: tap anywhere to open the built-in voice screen"
       }
     },
+    "paulohfs/leitor": {
+      "name": "leitor",
+      "description": "PDF 和 EPUB 技术书阅读器：即时翻页、可缩放的内嵌图表、可调字体和主题（自动、深色、棕褐、浅色），并按书保存进度",
+      "source": {
+        "name": "leitor",
+        "description": "An e-reader for technical books in PDF and EPUB: instant page turns, inline diagrams with zoom, adjustable font and theme (auto, dark, sepia, light) and progress saved per book"
+      }
+    },
     "petrzpav/snow-globe": {
       "name": "水晶雪球",
       "description": "随着你筹备圣诞而逐渐充实的像素风水晶雪球：买好的礼物落在树下，完成的任务挂在树上。摇一摇看看还剩什么",
       "source": {
         "name": "snow globe",
         "description": "A pixel-art snow globe that fills up as you get ready for Christmas: gifts bought land under the tree, tasks done hang on it. Shake it to see what's left"
+      }
+    },
+    "pir0c0pter0/gh-terminal": {
+      "name": "gh terminal",
+      "description": "把你的 GitHub 显示成终端会话：贡献、最新提交和仓库，来自 gh CLI",
+      "source": {
+        "name": "gh terminal",
+        "description": "Your GitHub as a terminal session: contributions, latest commits and repositories, from the gh CLI"
       }
     },
     "rat0sh1/tty0": {
