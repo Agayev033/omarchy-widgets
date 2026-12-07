@@ -4,17 +4,19 @@ panel "fan" {
   // hand or the right. The idea of apps on an arc within the thumb's reach comes from radial launchers such as
   // Octopi's reachability mode; see README.md.
   meta { description: "An app drawer for one thumb: apps on arcs around the corner your thumb rests in, letters on the outer ring. Slide along the letters, swing the arcs for more; left or right hand"; version: "1.0"; license: "MIT"; category: "drawer"; owl: 27 }
+  // The launcher's gear, as the stock drawer draws it; currentColor takes the accent.
+  asset gear = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTkuMTQsMTIuOTRjMC4wNCwtMC4zIDAuMDYsLTAuNjEgMC4wNiwtMC45NGMwLC0wLjMyIC0wLjAyLC0wLjY0IC0wLjA3LC0wLjk0bDIuMDMsLTEuNThjMC4xOCwtMC4xNCAwLjIzLC0wLjQxIDAuMTIsLTAuNjFsLTEuOTIsLTMuMzJjLTAuMTIsLTAuMjIgLTAuMzcsLTAuMjkgLTAuNTksLTAuMjJsLTIuMzksMC45NmMtMC41LC0wLjM4IC0xLjAzLC0wLjcgLTEuNjIsLTAuOTRMMTQuNCwyLjgxYy0wLjA0LC0wLjI0IC0wLjI0LC0wLjQxIC0wLjQ4LC0wLjQxaC0zLjg0Yy0wLjI0LDAgLTAuNDMsMC4xNyAtMC40NywwLjQxTDkuMjUsNS4zNUM4LjY2LDUuNTkgOC4xMiw1LjkyIDcuNjMsNi4yOUw1LjI0LDUuMzNjLTAuMjIsLTAuMDggLTAuNDcsMCAtMC41OSwwLjIyTDIuNzQsOC44N0MyLjYyLDkuMDggMi42Niw5LjM0IDIuODYsOS40OGwyLjAzLDEuNThDNC44NCwxMS4zNiA0LjgsMTEuNjkgNC44LDEyczAuMDIsMC42NCAwLjA3LDAuOTRsLTIuMDMsMS41OGMtMC4xOCwwLjE0IC0wLjIzLDAuNDEgLTAuMTIsMC42MWwxLjkyLDMuMzJjMC4xMiwwLjIyIDAuMzcsMC4yOSAwLjU5LDAuMjJsMi4zOSwtMC45NmMwLjUsMC4zOCAxLjAzLDAuNyAxLjYyLDAuOTRsMC4zNiwyLjU0YzAuMDUsMC4yNCAwLjI0LDAuNDEgMC40OCwwLjQxaDMuODRjMC4yNCwwIDAuNDQsLTAuMTcgMC40NywtMC40MWwwLjM2LC0yLjU0YzAuNTksLTAuMjQgMS4xMywtMC41NiAxLjYyLC0wLjk0bDIuMzksMC45NmMwLjIyLDAuMDggMC40NywwIDAuNTksLTAuMjJsMS45MiwtMy4zMmMwLjEyLC0wLjIyIDAuMDcsLTAuNDcgLTAuMTIsLTAuNjFMMTkuMTQsMTIuOTR6TTEyLDE1LjZjLTEuOTgsMCAtMy42LC0xLjYyIC0zLjYsLTMuNnMxLjYyLC0zLjYgMy42LC0zLjZzMy42LDEuNjIgMy42LDMuNlMxMy45OCwxNS42IDEyLDE1LjZ6Ii8+PC9zdmc+"
   strings {
-    en { pin: "add to home"; info: "app info"; uninstall: "uninstall"; remove: "remove"; edit: "edit"; voice: "edit by voice"; share: "share"; open: "open"; ask: "ask"; askAgent: (bin, text) => "ask ${bin}: ${text}"; noAgent: "ask an agent · install one"; most: "most used"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; left: "left hand"; right: "right hand" }
-    de { pin: "zum startbildschirm hinzufügen"; info: "app-info"; uninstall: "deinstallieren"; remove: "entfernen"; edit: "bearbeiten"; voice: "per sprache bearbeiten"; share: "teilen"; open: "öffnen"; ask: "fragen"; askAgent: (bin, text) => "${bin} fragen: ${text}"; noAgent: "einen agenten fragen · einen installieren"; most: "meistgenutzt"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; left: "linke hand"; right: "rechte hand" }
-    es { pin: "agregar a inicio"; info: "info de la app"; uninstall: "desinstalar"; remove: "quitar"; edit: "editar"; voice: "editar por voz"; share: "compartir"; open: "abrir"; ask: "preguntar"; askAgent: (bin, text) => "preguntar a ${bin}: ${text}"; noAgent: "preguntar a un agente · instalar uno"; most: "más usadas"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; left: "mano izquierda"; right: "mano derecha" }
-    fr { pin: "ajouter à l'accueil"; info: "infos de l'appli"; uninstall: "désinstaller"; remove: "retirer"; edit: "modifier"; voice: "modifier à la voix"; share: "partager"; open: "ouvrir"; ask: "demander"; askAgent: (bin, text) => "demander à ${bin} : ${text}"; noAgent: "demander à un agent · en installer un"; most: "les plus utilisées"; apps: (n) => n == 1 ? "1 appli" : "${n} applis"; left: "main gauche"; right: "main droite" }
-    it { pin: "aggiungi alla home"; info: "info app"; uninstall: "disinstalla"; remove: "rimuovi"; edit: "modifica"; voice: "modifica a voce"; share: "condividi"; open: "apri"; ask: "chiedi"; askAgent: (bin, text) => "chiedi a ${bin}: ${text}"; noAgent: "chiedi a un agente · installane uno"; most: "più usate"; apps: (n) => n == 1 ? "1 app" : "${n} app"; left: "mano sinistra"; right: "mano destra" }
-    pt { pin: "adicionar à tela inicial"; info: "informações do app"; uninstall: "desinstalar"; remove: "remover"; edit: "editar"; voice: "editar por voz"; share: "compartilhar"; open: "abrir"; ask: "perguntar"; askAgent: (bin, text) => "perguntar ao ${bin}: ${text}"; noAgent: "perguntar a um agente · instalar um"; most: "mais usados"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; left: "mão esquerda"; right: "mão direita" }
-    ru { pin: "добавить на главный экран"; info: "о приложении"; uninstall: "удалить"; remove: "убрать"; edit: "изменить"; voice: "изменить голосом"; share: "поделиться"; open: "открыть"; ask: "спросить"; askAgent: (bin, text) => "спросить ${bin}: ${text}"; noAgent: "спросить агента · установить агента"; most: "частые"; apps: (n) => "приложений: ${n}"; left: "левая рука"; right: "правая рука" }
-    tr { pin: "ana ekrana ekle"; info: "uygulama bilgisi"; uninstall: "kaldır"; remove: "çıkar"; edit: "düzenle"; voice: "sesle düzenle"; share: "paylaş"; open: "aç"; ask: "sor"; askAgent: (bin, text) => "${bin} ile sor: ${text}"; noAgent: "bir ajana sor · önce ajan yükle"; most: "en çok kullanılan"; apps: (n) => "${n} uygulama"; left: "sol el"; right: "sağ el" }
-    id { pin: "tambah ke layar utama"; info: "info aplikasi"; uninstall: "uninstal"; remove: "hapus"; edit: "edit"; voice: "edit dengan suara"; share: "bagikan"; open: "buka"; ask: "tanya"; askAgent: (bin, text) => "tanya ${bin}: ${text}"; noAgent: "tanya agen · instal satu"; most: "paling sering"; apps: (n) => "${n} aplikasi"; left: "tangan kiri"; right: "tangan kanan" }
-    zh { pin: "添加到主屏幕"; info: "应用信息"; uninstall: "卸载"; remove: "移除"; edit: "编辑"; voice: "语音编辑"; share: "分享"; open: "打开"; ask: "提问"; askAgent: (bin, text) => "问 ${bin}：${text}"; noAgent: "问智能体 · 先装一个"; most: "最常用"; apps: (n) => "${n} 个应用"; left: "左手"; right: "右手" }
+    en { settings: "settings"; pin: "add to home"; info: "app info"; uninstall: "uninstall"; remove: "remove"; edit: "edit"; voice: "edit by voice"; share: "share"; open: "open"; ask: "ask"; askAgent: (bin, text) => "ask ${bin}: ${text}"; noAgent: "ask an agent · install one"; most: "most used"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; left: "left hand"; right: "right hand" }
+    de { settings: "einstellungen"; pin: "zum startbildschirm hinzufügen"; info: "app-info"; uninstall: "deinstallieren"; remove: "entfernen"; edit: "bearbeiten"; voice: "per sprache bearbeiten"; share: "teilen"; open: "öffnen"; ask: "fragen"; askAgent: (bin, text) => "${bin} fragen: ${text}"; noAgent: "einen agenten fragen · einen installieren"; most: "meistgenutzt"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; left: "linke hand"; right: "rechte hand" }
+    es { settings: "configuración"; pin: "agregar a inicio"; info: "info de la app"; uninstall: "desinstalar"; remove: "quitar"; edit: "editar"; voice: "editar por voz"; share: "compartir"; open: "abrir"; ask: "preguntar"; askAgent: (bin, text) => "preguntar a ${bin}: ${text}"; noAgent: "preguntar a un agente · instalar uno"; most: "más usadas"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; left: "mano izquierda"; right: "mano derecha" }
+    fr { settings: "paramètres"; pin: "ajouter à l'accueil"; info: "infos de l'appli"; uninstall: "désinstaller"; remove: "retirer"; edit: "modifier"; voice: "modifier à la voix"; share: "partager"; open: "ouvrir"; ask: "demander"; askAgent: (bin, text) => "demander à ${bin} : ${text}"; noAgent: "demander à un agent · en installer un"; most: "les plus utilisées"; apps: (n) => n == 1 ? "1 appli" : "${n} applis"; left: "main gauche"; right: "main droite" }
+    it { settings: "impostazioni"; pin: "aggiungi alla home"; info: "info app"; uninstall: "disinstalla"; remove: "rimuovi"; edit: "modifica"; voice: "modifica a voce"; share: "condividi"; open: "apri"; ask: "chiedi"; askAgent: (bin, text) => "chiedi a ${bin}: ${text}"; noAgent: "chiedi a un agente · installane uno"; most: "più usate"; apps: (n) => n == 1 ? "1 app" : "${n} app"; left: "mano sinistra"; right: "mano destra" }
+    pt { settings: "configurações"; pin: "adicionar à tela inicial"; info: "informações do app"; uninstall: "desinstalar"; remove: "remover"; edit: "editar"; voice: "editar por voz"; share: "compartilhar"; open: "abrir"; ask: "perguntar"; askAgent: (bin, text) => "perguntar ao ${bin}: ${text}"; noAgent: "perguntar a um agente · instalar um"; most: "mais usados"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; left: "mão esquerda"; right: "mão direita" }
+    ru { settings: "настройки"; pin: "добавить на главный экран"; info: "о приложении"; uninstall: "удалить"; remove: "убрать"; edit: "изменить"; voice: "изменить голосом"; share: "поделиться"; open: "открыть"; ask: "спросить"; askAgent: (bin, text) => "спросить ${bin}: ${text}"; noAgent: "спросить агента · установить агента"; most: "частые"; apps: (n) => "приложений: ${n}"; left: "левая рука"; right: "правая рука" }
+    tr { settings: "ayarlar"; pin: "ana ekrana ekle"; info: "uygulama bilgisi"; uninstall: "kaldır"; remove: "çıkar"; edit: "düzenle"; voice: "sesle düzenle"; share: "paylaş"; open: "aç"; ask: "sor"; askAgent: (bin, text) => "${bin} ile sor: ${text}"; noAgent: "bir ajana sor · önce ajan yükle"; most: "en çok kullanılan"; apps: (n) => "${n} uygulama"; left: "sol el"; right: "sağ el" }
+    id { settings: "setelan"; pin: "tambah ke layar utama"; info: "info aplikasi"; uninstall: "uninstal"; remove: "hapus"; edit: "edit"; voice: "edit dengan suara"; share: "bagikan"; open: "buka"; ask: "tanya"; askAgent: (bin, text) => "tanya ${bin}: ${text}"; noAgent: "tanya agen · instal satu"; most: "paling sering"; apps: (n) => "${n} aplikasi"; left: "tangan kiri"; right: "tangan kanan" }
+    zh { settings: "设置"; pin: "添加到主屏幕"; info: "应用信息"; uninstall: "卸载"; remove: "移除"; edit: "编辑"; voice: "语音编辑"; share: "分享"; open: "打开"; ask: "提问"; askAgent: (bin, text) => "问 ${bin}：${text}"; noAgent: "问智能体 · 先装一个"; most: "最常用"; apps: (n) => "${n} 个应用"; left: "左手"; right: "右手" }
   }
   source d = android.drawer
   source ag = android.agents
@@ -86,6 +88,8 @@ panel "fan" {
   // The switch between hands, at the top on the far side.
   let handX = lefty ? W - 140 : 16
   let handY = 18
+  // The settings button, at the top on the thumb's side, across from the switch; its tap isn't one on empty space.
+  let gearX = lefty ? 12 : W - 56
 
   let hits = searching ? rank(d.apps, typed) : []
   let opens = len(hits) > 0 && strongMatch(hits[0], typed)
@@ -141,6 +145,19 @@ panel "fan" {
     }
   }
 
+  // The launcher's settings, as the stock drawer's button has them; the dot says system updates are waiting.
+  component SettingsButton() {
+    Box {
+      size: 44
+      radius: 22 * corners
+      background: surface
+      align: center
+      onTap: launcher("settings")
+      Image { src: gear; size: 22; tint: accent; label: str.settings }
+      Box { visible: d.updates > 0; align: topEnd; size: 44; padding: 8; Box { size: 8; radius: 4; background: red } }
+    }
+  }
+
   component Face(a, s) {
     Box {
       size: s
@@ -175,7 +192,8 @@ panel "fan" {
   if searching {
     Column {
       gap: 0
-      padding: [8, 8, 8, 0]
+      padding: [8, 0, 8, 0]
+      Row { fill: width; gap: 0; padding: [0, 12, 4, 0]; Spacer { weight: 1 }; SettingsButton { } }
       Column {
         lazy: true
         reverse: true
@@ -247,7 +265,7 @@ panel "fan" {
             } else {
               close()
             }
-          } else if mode == "empty" && !moved {
+          } else if mode == "empty" && !moved && !(p.x >= gearX - 4 && p.x <= gearX + 48 && p.y <= 60) {
             if p.x >= handX - 8 && p.x <= handX + 140 && p.y <= handY + 40 {
               haptic("light")
               lefty = !lefty
@@ -272,6 +290,7 @@ panel "fan" {
         Text { text: letter == "★" ? "" : str.apps(len(list)) + (pages > 1 ? "  ·  ${turn + 1}/${pages}" : ""); style: label; fill: width; align: lefty ? "end" : "start" }
       }
       Text { text: "⇆  " + (lefty ? str.left : str.right); style: label; offset: [handX, handY]; width: 124; align: lefty ? "end" : "start" }
+      Box { offset: [gearX, 12]; SettingsButton { } }
       // A faint track under each arc, so the shape reads before the apps fill it.
       Canvas {
         fill: true

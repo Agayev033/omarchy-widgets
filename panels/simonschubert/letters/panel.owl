@@ -1,16 +1,18 @@
 panel "letters" {
   meta { description: "An app drawer by first letter: tap a letter for its apps, the ones you used last along the top, and search as you type"; version: "1.0"; license: "MIT"; category: "drawer"; owl: 27 }
+  // The launcher's gear, as the stock drawer draws it; currentColor takes the accent.
+  asset gear = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTkuMTQsMTIuOTRjMC4wNCwtMC4zIDAuMDYsLTAuNjEgMC4wNiwtMC45NGMwLC0wLjMyIC0wLjAyLC0wLjY0IC0wLjA3LC0wLjk0bDIuMDMsLTEuNThjMC4xOCwtMC4xNCAwLjIzLC0wLjQxIDAuMTIsLTAuNjFsLTEuOTIsLTMuMzJjLTAuMTIsLTAuMjIgLTAuMzcsLTAuMjkgLTAuNTksLTAuMjJsLTIuMzksMC45NmMtMC41LC0wLjM4IC0xLjAzLC0wLjcgLTEuNjIsLTAuOTRMMTQuNCwyLjgxYy0wLjA0LC0wLjI0IC0wLjI0LC0wLjQxIC0wLjQ4LC0wLjQxaC0zLjg0Yy0wLjI0LDAgLTAuNDMsMC4xNyAtMC40NywwLjQxTDkuMjUsNS4zNUM4LjY2LDUuNTkgOC4xMiw1LjkyIDcuNjMsNi4yOUw1LjI0LDUuMzNjLTAuMjIsLTAuMDggLTAuNDcsMCAtMC41OSwwLjIyTDIuNzQsOC44N0MyLjYyLDkuMDggMi42Niw5LjM0IDIuODYsOS40OGwyLjAzLDEuNThDNC44NCwxMS4zNiA0LjgsMTEuNjkgNC44LDEyczAuMDIsMC42NCAwLjA3LDAuOTRsLTIuMDMsMS41OGMtMC4xOCwwLjE0IC0wLjIzLDAuNDEgLTAuMTIsMC42MWwxLjkyLDMuMzJjMC4xMiwwLjIyIDAuMzcsMC4yOSAwLjU5LDAuMjJsMi4zOSwtMC45NmMwLjUsMC4zOCAxLjAzLDAuNyAxLjYyLDAuOTRsMC4zNiwyLjU0YzAuMDUsMC4yNCAwLjI0LDAuNDEgMC40OCwwLjQxaDMuODRjMC4yNCwwIDAuNDQsLTAuMTcgMC40NywtMC40MWwwLjM2LC0yLjU0YzAuNTksLTAuMjQgMS4xMywtMC41NiAxLjYyLC0wLjk0bDIuMzksMC45NmMwLjIyLDAuMDggMC40NywwIDAuNTksLTAuMjJsMS45MiwtMy4zMmMwLjEyLC0wLjIyIDAuMDcsLTAuNDcgLTAuMTIsLTAuNjFMMTkuMTQsMTIuOTR6TTEyLDE1LjZjLTEuOTgsMCAtMy42LC0xLjYyIC0zLjYsLTMuNnMxLjYyLC0zLjYgMy42LC0zLjZzMy42LDEuNjIgMy42LDMuNlMxMy45OCwxNS42IDEyLDE1LjZ6Ii8+PC9zdmc+"
   strings {
-    en { recent: "recent"; letters: "letters"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; open: "open"; ask: "ask"; askAgent: (bin, text) => "ask ${bin}: ${text}"; noAgent: "ask an agent · install one" }
-    de { recent: "zuletzt"; letters: "buchstaben"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; open: "öffnen"; ask: "fragen"; askAgent: (bin, text) => "${bin} fragen: ${text}"; noAgent: "einen agenten fragen · einen installieren" }
-    es { recent: "recientes"; letters: "letras"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; open: "abrir"; ask: "preguntar"; askAgent: (bin, text) => "preguntar a ${bin}: ${text}"; noAgent: "preguntar a un agente · instalar uno" }
-    fr { recent: "récentes"; letters: "lettres"; apps: (n) => n == 1 ? "1 appli" : "${n} applis"; open: "ouvrir"; ask: "demander"; askAgent: (bin, text) => "demander à ${bin} : ${text}"; noAgent: "demander à un agent · en installer un" }
-    it { recent: "recenti"; letters: "lettere"; apps: (n) => n == 1 ? "1 app" : "${n} app"; open: "apri"; ask: "chiedi"; askAgent: (bin, text) => "chiedi a ${bin}: ${text}"; noAgent: "chiedi a un agente · installane uno" }
-    pt { recent: "recentes"; letters: "letras"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; open: "abrir"; ask: "perguntar"; askAgent: (bin, text) => "perguntar ao ${bin}: ${text}"; noAgent: "perguntar a um agente · instalar um" }
-    ru { recent: "недавние"; letters: "буквы"; apps: (n) => "приложений: ${n}"; open: "открыть"; ask: "спросить"; askAgent: (bin, text) => "спросить ${bin}: ${text}"; noAgent: "спросить агента · установить агента" }
-    tr { recent: "son kullanılanlar"; letters: "harfler"; apps: (n) => "${n} uygulama"; open: "aç"; ask: "sor"; askAgent: (bin, text) => "${bin} ile sor: ${text}"; noAgent: "bir ajana sor · önce ajan yükle" }
-    id { recent: "terbaru"; letters: "huruf"; apps: (n) => "${n} aplikasi"; open: "buka"; ask: "tanya"; askAgent: (bin, text) => "tanya ${bin}: ${text}"; noAgent: "tanya agen · instal satu" }
-    zh { recent: "最近使用"; letters: "字母"; apps: (n) => "${n} 个应用"; open: "打开"; ask: "提问"; askAgent: (bin, text) => "问 ${bin}：${text}"; noAgent: "问智能体 · 先装一个" }
+    en { settings: "settings"; recent: "recent"; letters: "letters"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; open: "open"; ask: "ask"; askAgent: (bin, text) => "ask ${bin}: ${text}"; noAgent: "ask an agent · install one" }
+    de { settings: "einstellungen"; recent: "zuletzt"; letters: "buchstaben"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; open: "öffnen"; ask: "fragen"; askAgent: (bin, text) => "${bin} fragen: ${text}"; noAgent: "einen agenten fragen · einen installieren" }
+    es { settings: "configuración"; recent: "recientes"; letters: "letras"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; open: "abrir"; ask: "preguntar"; askAgent: (bin, text) => "preguntar a ${bin}: ${text}"; noAgent: "preguntar a un agente · instalar uno" }
+    fr { settings: "paramètres"; recent: "récentes"; letters: "lettres"; apps: (n) => n == 1 ? "1 appli" : "${n} applis"; open: "ouvrir"; ask: "demander"; askAgent: (bin, text) => "demander à ${bin} : ${text}"; noAgent: "demander à un agent · en installer un" }
+    it { settings: "impostazioni"; recent: "recenti"; letters: "lettere"; apps: (n) => n == 1 ? "1 app" : "${n} app"; open: "apri"; ask: "chiedi"; askAgent: (bin, text) => "chiedi a ${bin}: ${text}"; noAgent: "chiedi a un agente · installane uno" }
+    pt { settings: "configurações"; recent: "recentes"; letters: "letras"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; open: "abrir"; ask: "perguntar"; askAgent: (bin, text) => "perguntar ao ${bin}: ${text}"; noAgent: "perguntar a um agente · instalar um" }
+    ru { settings: "настройки"; recent: "недавние"; letters: "буквы"; apps: (n) => "приложений: ${n}"; open: "открыть"; ask: "спросить"; askAgent: (bin, text) => "спросить ${bin}: ${text}"; noAgent: "спросить агента · установить агента" }
+    tr { settings: "ayarlar"; recent: "son kullanılanlar"; letters: "harfler"; apps: (n) => "${n} uygulama"; open: "aç"; ask: "sor"; askAgent: (bin, text) => "${bin} ile sor: ${text}"; noAgent: "bir ajana sor · önce ajan yükle" }
+    id { settings: "setelan"; recent: "terbaru"; letters: "huruf"; apps: (n) => "${n} aplikasi"; open: "buka"; ask: "tanya"; askAgent: (bin, text) => "tanya ${bin}: ${text}"; noAgent: "tanya agen · instal satu" }
+    zh { settings: "设置"; recent: "最近使用"; letters: "字母"; apps: (n) => "${n} 个应用"; open: "打开"; ask: "提问"; askAgent: (bin, text) => "问 ${bin}：${text}"; noAgent: "问智能体 · 先装一个" }
   }
   source d = android.drawer
   source ag = android.agents
@@ -54,6 +56,19 @@ panel "letters" {
       } else {
         ask(value)
       }
+    }
+  }
+
+  // The launcher's settings, as the stock drawer's button has them; the dot says system updates are waiting.
+  component SettingsButton() {
+    Box {
+      size: 44
+      radius: 22 * corners
+      background: surface
+      align: center
+      onTap: launcher("settings")
+      Image { src: gear; size: 22; tint: accent; label: str.settings }
+      Box { visible: d.updates > 0; align: topEnd; size: 44; padding: 8; Box { size: 8; radius: 4; background: red } }
     }
   }
 
@@ -149,6 +164,7 @@ panel "letters" {
   Column {
     gap: 10
     padding: [12, 12, 12, 0]
+    Row { fill: width; gap: 0; Spacer { weight: 1 }; SettingsButton { } }
     if searching {
       Column {
         lazy: true

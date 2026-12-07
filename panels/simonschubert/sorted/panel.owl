@@ -1,25 +1,27 @@
 panel "sorted" {
   meta { description: "An app drawer that sorts itself into folders by kind of app, the busiest first, with suggestions and new apps on top; an app can sit in several"; version: "1.0"; license: "MIT"; category: "drawer"; owl: 27 }
+  // The launcher's gear, as the stock drawer draws it; currentColor takes the accent.
+  asset gear = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTkuMTQsMTIuOTRjMC4wNCwtMC4zIDAuMDYsLTAuNjEgMC4wNiwtMC45NGMwLC0wLjMyIC0wLjAyLC0wLjY0IC0wLjA3LC0wLjk0bDIuMDMsLTEuNThjMC4xOCwtMC4xNCAwLjIzLC0wLjQxIDAuMTIsLTAuNjFsLTEuOTIsLTMuMzJjLTAuMTIsLTAuMjIgLTAuMzcsLTAuMjkgLTAuNTksLTAuMjJsLTIuMzksMC45NmMtMC41LC0wLjM4IC0xLjAzLC0wLjcgLTEuNjIsLTAuOTRMMTQuNCwyLjgxYy0wLjA0LC0wLjI0IC0wLjI0LC0wLjQxIC0wLjQ4LC0wLjQxaC0zLjg0Yy0wLjI0LDAgLTAuNDMsMC4xNyAtMC40NywwLjQxTDkuMjUsNS4zNUM4LjY2LDUuNTkgOC4xMiw1LjkyIDcuNjMsNi4yOUw1LjI0LDUuMzNjLTAuMjIsLTAuMDggLTAuNDcsMCAtMC41OSwwLjIyTDIuNzQsOC44N0MyLjYyLDkuMDggMi42Niw5LjM0IDIuODYsOS40OGwyLjAzLDEuNThDNC44NCwxMS4zNiA0LjgsMTEuNjkgNC44LDEyczAuMDIsMC42NCAwLjA3LDAuOTRsLTIuMDMsMS41OGMtMC4xOCwwLjE0IC0wLjIzLDAuNDEgLTAuMTIsMC42MWwxLjkyLDMuMzJjMC4xMiwwLjIyIDAuMzcsMC4yOSAwLjU5LDAuMjJsMi4zOSwtMC45NmMwLjUsMC4zOCAxLjAzLDAuNyAxLjYyLDAuOTRsMC4zNiwyLjU0YzAuMDUsMC4yNCAwLjI0LDAuNDEgMC40OCwwLjQxaDMuODRjMC4yNCwwIDAuNDQsLTAuMTcgMC40NywtMC40MWwwLjM2LC0yLjU0YzAuNTksLTAuMjQgMS4xMywtMC41NiAxLjYyLC0wLjk0bDIuMzksMC45NmMwLjIyLDAuMDggMC40NywwIDAuNTksLTAuMjJsMS45MiwtMy4zMmMwLjEyLC0wLjIyIDAuMDcsLTAuNDcgLTAuMTIsLTAuNjFMMTkuMTQsMTIuOTR6TTEyLDE1LjZjLTEuOTgsMCAtMy42LC0xLjYyIC0zLjYsLTMuNnMxLjYyLC0zLjYgMy42LC0zLjZzMy42LDEuNjIgMy42LDMuNlMxMy45OCwxNS42IDEyLDE1LjZ6Ii8+PC9zdmc+"
   strings {
-    en { suggested: "suggested"; fresh: "new"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; open: "open"; ask: "ask"; askAgent: (bin, text) => "ask ${bin}: ${text}"; noAgent: "ask an agent · install one"; tags: "folders…"; tagsOf: (name) => "${name} goes in"; auto: "sort by itself"
+    en { settings: "settings"; suggested: "suggested"; fresh: "new"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; open: "open"; ask: "ask"; askAgent: (bin, text) => "ask ${bin}: ${text}"; noAgent: "ask an agent · install one"; tags: "folders…"; tagsOf: (name) => "${name} goes in"; auto: "sort by itself"
       talk: "chat & mail"; social: "social"; media: "watch & listen"; photos: "photos & create"; games: "games"; travel: "maps & travel"; shop: "shopping & food"; money: "money"; work: "work"; tools: "tools"; web: "web"; read: "news & reading"; health: "health"; omarchy: "omarchy"; linux: "linux"; other: "other" }
-    de { suggested: "vorschläge"; fresh: "neu"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; open: "öffnen"; ask: "fragen"; askAgent: (bin, text) => "${bin} fragen: ${text}"; noAgent: "einen agenten fragen · einen installieren"; tags: "ordner…"; tagsOf: (name) => "${name} gehört zu"; auto: "selbst sortieren"
+    de { settings: "einstellungen"; suggested: "vorschläge"; fresh: "neu"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; open: "öffnen"; ask: "fragen"; askAgent: (bin, text) => "${bin} fragen: ${text}"; noAgent: "einen agenten fragen · einen installieren"; tags: "ordner…"; tagsOf: (name) => "${name} gehört zu"; auto: "selbst sortieren"
       talk: "chat & mail"; social: "soziales"; media: "sehen & hören"; photos: "fotos & gestalten"; games: "spiele"; travel: "karten & reisen"; shop: "einkaufen & essen"; money: "geld"; work: "arbeit"; tools: "werkzeuge"; web: "web"; read: "nachrichten & lesen"; health: "gesundheit"; omarchy: "omarchy"; linux: "linux"; other: "sonstiges" }
-    es { suggested: "sugerencias"; fresh: "nuevas"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; open: "abrir"; ask: "preguntar"; askAgent: (bin, text) => "preguntar a ${bin}: ${text}"; noAgent: "preguntar a un agente · instalar uno"; tags: "carpetas…"; tagsOf: (name) => "${name} va en"; auto: "ordenar sola"
+    es { settings: "configuración"; suggested: "sugerencias"; fresh: "nuevas"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; open: "abrir"; ask: "preguntar"; askAgent: (bin, text) => "preguntar a ${bin}: ${text}"; noAgent: "preguntar a un agente · instalar uno"; tags: "carpetas…"; tagsOf: (name) => "${name} va en"; auto: "ordenar sola"
       talk: "chat y correo"; social: "social"; media: "ver y escuchar"; photos: "fotos y crear"; games: "juegos"; travel: "mapas y viajes"; shop: "compras y comida"; money: "dinero"; work: "trabajo"; tools: "herramientas"; web: "web"; read: "noticias y lectura"; health: "salud"; omarchy: "omarchy"; linux: "linux"; other: "otras" }
-    fr { suggested: "suggestions"; fresh: "nouvelles"; apps: (n) => n == 1 ? "1 appli" : "${n} applis"; open: "ouvrir"; ask: "demander"; askAgent: (bin, text) => "demander à ${bin} : ${text}"; noAgent: "demander à un agent · en installer un"; tags: "dossiers…"; tagsOf: (name) => "${name} va dans"; auto: "trier toute seule"
+    fr { settings: "paramètres"; suggested: "suggestions"; fresh: "nouvelles"; apps: (n) => n == 1 ? "1 appli" : "${n} applis"; open: "ouvrir"; ask: "demander"; askAgent: (bin, text) => "demander à ${bin} : ${text}"; noAgent: "demander à un agent · en installer un"; tags: "dossiers…"; tagsOf: (name) => "${name} va dans"; auto: "trier toute seule"
       talk: "chat et mail"; social: "social"; media: "voir et écouter"; photos: "photos et création"; games: "jeux"; travel: "cartes et voyages"; shop: "achats et repas"; money: "argent"; work: "travail"; tools: "outils"; web: "web"; read: "actu et lecture"; health: "santé"; omarchy: "omarchy"; linux: "linux"; other: "autres" }
-    it { suggested: "suggerite"; fresh: "nuove"; apps: (n) => n == 1 ? "1 app" : "${n} app"; open: "apri"; ask: "chiedi"; askAgent: (bin, text) => "chiedi a ${bin}: ${text}"; noAgent: "chiedi a un agente · installane uno"; tags: "cartelle…"; tagsOf: (name) => "${name} va in"; auto: "ordina da sola"
+    it { settings: "impostazioni"; suggested: "suggerite"; fresh: "nuove"; apps: (n) => n == 1 ? "1 app" : "${n} app"; open: "apri"; ask: "chiedi"; askAgent: (bin, text) => "chiedi a ${bin}: ${text}"; noAgent: "chiedi a un agente · installane uno"; tags: "cartelle…"; tagsOf: (name) => "${name} va in"; auto: "ordina da sola"
       talk: "chat e posta"; social: "social"; media: "guarda e ascolta"; photos: "foto e creatività"; games: "giochi"; travel: "mappe e viaggi"; shop: "acquisti e cibo"; money: "soldi"; work: "lavoro"; tools: "strumenti"; web: "web"; read: "notizie e lettura"; health: "salute"; omarchy: "omarchy"; linux: "linux"; other: "altre" }
-    pt { suggested: "sugestões"; fresh: "novos"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; open: "abrir"; ask: "perguntar"; askAgent: (bin, text) => "perguntar ao ${bin}: ${text}"; noAgent: "perguntar a um agente · instalar um"; tags: "pastas…"; tagsOf: (name) => "${name} fica em"; auto: "ordenar sozinho"
+    pt { settings: "configurações"; suggested: "sugestões"; fresh: "novos"; apps: (n) => n == 1 ? "1 app" : "${n} apps"; open: "abrir"; ask: "perguntar"; askAgent: (bin, text) => "perguntar ao ${bin}: ${text}"; noAgent: "perguntar a um agente · instalar um"; tags: "pastas…"; tagsOf: (name) => "${name} fica em"; auto: "ordenar sozinho"
       talk: "chat e e-mail"; social: "social"; media: "ver e ouvir"; photos: "fotos e criar"; games: "jogos"; travel: "mapas e viagens"; shop: "compras e comida"; money: "dinheiro"; work: "trabalho"; tools: "ferramentas"; web: "web"; read: "notícias e leitura"; health: "saúde"; omarchy: "omarchy"; linux: "linux"; other: "outros" }
-    ru { suggested: "предложения"; fresh: "новые"; apps: (n) => "приложений: ${n}"; open: "открыть"; ask: "спросить"; askAgent: (bin, text) => "спросить ${bin}: ${text}"; noAgent: "спросить агента · установить агента"; tags: "папки…"; tagsOf: (name) => "${name} лежит в"; auto: "сортировать само"
+    ru { settings: "настройки"; suggested: "предложения"; fresh: "новые"; apps: (n) => "приложений: ${n}"; open: "открыть"; ask: "спросить"; askAgent: (bin, text) => "спросить ${bin}: ${text}"; noAgent: "спросить агента · установить агента"; tags: "папки…"; tagsOf: (name) => "${name} лежит в"; auto: "сортировать само"
       talk: "чаты и почта"; social: "соцсети"; media: "смотреть и слушать"; photos: "фото и творчество"; games: "игры"; travel: "карты и поездки"; shop: "покупки и еда"; money: "деньги"; work: "работа"; tools: "инструменты"; web: "веб"; read: "новости и чтение"; health: "здоровье"; omarchy: "omarchy"; linux: "linux"; other: "другое" }
-    tr { suggested: "öneriler"; fresh: "yeni"; apps: (n) => "${n} uygulama"; open: "aç"; ask: "sor"; askAgent: (bin, text) => "${bin} ile sor: ${text}"; noAgent: "bir ajana sor · önce ajan yükle"; tags: "klasörler…"; tagsOf: (name) => "${name} şurada"; auto: "kendisi sıralasın"
+    tr { settings: "ayarlar"; suggested: "öneriler"; fresh: "yeni"; apps: (n) => "${n} uygulama"; open: "aç"; ask: "sor"; askAgent: (bin, text) => "${bin} ile sor: ${text}"; noAgent: "bir ajana sor · önce ajan yükle"; tags: "klasörler…"; tagsOf: (name) => "${name} şurada"; auto: "kendisi sıralasın"
       talk: "sohbet ve posta"; social: "sosyal"; media: "izle ve dinle"; photos: "fotoğraf ve yaratım"; games: "oyunlar"; travel: "harita ve seyahat"; shop: "alışveriş ve yemek"; money: "para"; work: "iş"; tools: "araçlar"; web: "web"; read: "haber ve okuma"; health: "sağlık"; omarchy: "omarchy"; linux: "linux"; other: "diğer" }
-    id { suggested: "saran"; fresh: "baru"; apps: (n) => "${n} aplikasi"; open: "buka"; ask: "tanya"; askAgent: (bin, text) => "tanya ${bin}: ${text}"; noAgent: "tanya agen · instal satu"; tags: "folder…"; tagsOf: (name) => "${name} masuk ke"; auto: "urutkan sendiri"
+    id { settings: "setelan"; suggested: "saran"; fresh: "baru"; apps: (n) => "${n} aplikasi"; open: "buka"; ask: "tanya"; askAgent: (bin, text) => "tanya ${bin}: ${text}"; noAgent: "tanya agen · instal satu"; tags: "folder…"; tagsOf: (name) => "${name} masuk ke"; auto: "urutkan sendiri"
       talk: "obrolan & surel"; social: "sosial"; media: "tonton & dengar"; photos: "foto & kreasi"; games: "game"; travel: "peta & perjalanan"; shop: "belanja & makanan"; money: "uang"; work: "kerja"; tools: "alat"; web: "web"; read: "berita & bacaan"; health: "kesehatan"; omarchy: "omarchy"; linux: "linux"; other: "lainnya" }
-    zh { suggested: "建议"; fresh: "新安装"; apps: (n) => "${n} 个应用"; open: "打开"; ask: "提问"; askAgent: (bin, text) => "问 ${bin}：${text}"; noAgent: "问智能体 · 先装一个"; tags: "文件夹…"; tagsOf: (name) => "${name} 放在"; auto: "自动分类"
+    zh { settings: "设置"; suggested: "建议"; fresh: "新安装"; apps: (n) => "${n} 个应用"; open: "打开"; ask: "提问"; askAgent: (bin, text) => "问 ${bin}：${text}"; noAgent: "问智能体 · 先装一个"; tags: "文件夹…"; tagsOf: (name) => "${name} 放在"; auto: "自动分类"
       talk: "聊天与邮件"; social: "社交"; media: "影音"; photos: "照片与创作"; games: "游戏"; travel: "地图与出行"; shop: "购物与美食"; money: "理财"; work: "工作"; tools: "工具"; web: "网页"; read: "新闻与阅读"; health: "健康"; omarchy: "omarchy"; linux: "linux"; other: "其他" }
   }
   source d = android.drawer
@@ -128,6 +130,19 @@ panel "sorted" {
       } else {
         ask(value)
       }
+    }
+  }
+
+  // The launcher's settings, as the stock drawer's button has them; the dot says system updates are waiting.
+  component SettingsButton() {
+    Box {
+      size: 44
+      radius: 22 * corners
+      background: surface
+      align: center
+      onTap: launcher("settings")
+      Image { src: gear; size: 22; tint: accent; label: str.settings }
+      Box { visible: d.updates > 0; align: topEnd; size: 44; padding: 8; Box { size: 8; radius: 4; background: red } }
     }
   }
 
@@ -284,6 +299,7 @@ panel "sorted" {
   Column {
     gap: 12
     padding: [20, 12, 20, 0]
+    Row { fill: width; gap: 0; Spacer { weight: 1 }; SettingsButton { } }
     if searching {
       Column {
         lazy: true
