@@ -1754,10 +1754,10 @@
     },
     "mindlosted/ticktick": {
       "name": "ticktick",
-      "description": "主屏上的 TickTick 任务：按日期分组、筛选标签、快速添加、轻点完成，并可在 TickTick 应用中打开任意任务。",
+      "description": "主屏幕上的 TickTick 任务：按清单和日期筛选、日历视图、实时搜索、滑动完成并可撤销、检查清单、直接编辑和快速添加。",
       "source": {
         "name": "ticktick",
-        "description": "TickTick tasks on your home screen: grouped by date, filter chips, quick add, complete with a tap, and open any task in the TickTick app."
+        "description": "TickTick tasks on your home screen: list & date filters, calendar view, live search, swipe-to-complete with undo, checklists, inline editing, and quick add."
       }
     },
     "misikovich/earbuds": {

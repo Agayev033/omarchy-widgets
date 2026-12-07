@@ -1754,10 +1754,10 @@
     },
     "mindlosted/ticktick": {
       "name": "ticktick",
-      "description": "Задачи TickTick на главном экране: по датам, фильтры-чипы, быстрое добавление, выполнение одним нажатием и открытие любой задачи в приложении TickTick.",
+      "description": "Задачи TickTick на главном экране: фильтры по спискам и датам, календарь, живой поиск, выполнение свайпом с отменой, чек-листы, правка на месте и быстрое добавление.",
       "source": {
         "name": "ticktick",
-        "description": "TickTick tasks on your home screen: grouped by date, filter chips, quick add, complete with a tap, and open any task in the TickTick app."
+        "description": "TickTick tasks on your home screen: list & date filters, calendar view, live search, swipe-to-complete with undo, checklists, inline editing, and quick add."
       }
     },
     "misikovich/earbuds": {

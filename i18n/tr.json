@@ -1754,10 +1754,10 @@
     },
     "mindlosted/ticktick": {
       "name": "ticktick",
-      "description": "Ana ekranında TickTick görevleri: tarihe göre gruplu, filtre çipleri, hızlı ekleme, tek dokunuşla tamamlama ve herhangi bir görevi TickTick uygulamasında açma.",
+      "description": "Ana ekranında TickTick görevleri: liste ve tarih filtreleri, takvim görünümü, canlı arama, geri almalı kaydırarak tamamlama, kontrol listeleri, yerinde düzenleme ve hızlı ekleme.",
       "source": {
         "name": "ticktick",
-        "description": "TickTick tasks on your home screen: grouped by date, filter chips, quick add, complete with a tap, and open any task in the TickTick app."
+        "description": "TickTick tasks on your home screen: list & date filters, calendar view, live search, swipe-to-complete with undo, checklists, inline editing, and quick add."
       }
     },
     "misikovich/earbuds": {
