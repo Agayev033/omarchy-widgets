@@ -4717,6 +4717,14 @@
         "name": "sorted",
         "description": "An app drawer that sorts itself into folders by kind of app, the busiest first, with suggestions and new apps on top; an app can sit in several"
       }
+    },
+    "simonschubert/spectrum": {
+      "name": "spektrum",
+      "description": "Aplikasimu diurutkan menurut warna ikonnya, jadi laci aplikasi terlihat seperti pelangi: merah sampai ungu, lalu putih sampai hitam. Geser jempol di sepanjang strip warna di tepi untuk lompat ke satu warna",
+      "source": {
+        "name": "spectrum",
+        "description": "Your apps sorted by the colour of their icons, so the drawer reads as a rainbow: red to violet, then white to black. Run a thumb down the colour strip on the edge to jump to a colour"
+      }
     }
   }
 }

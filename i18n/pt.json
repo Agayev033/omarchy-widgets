@@ -4717,6 +4717,14 @@
         "name": "sorted",
         "description": "An app drawer that sorts itself into folders by kind of app, the busiest first, with suggestions and new apps on top; an app can sit in several"
       }
+    },
+    "simonschubert/spectrum": {
+      "name": "espectro",
+      "description": "Seus apps ordenados pela cor dos ícones, para a gaveta parecer um arco-íris: do vermelho ao violeta, depois do branco ao preto. Passe o polegar pela faixa de cores na borda para pular para uma cor",
+      "source": {
+        "name": "spectrum",
+        "description": "Your apps sorted by the colour of their icons, so the drawer reads as a rainbow: red to violet, then white to black. Run a thumb down the colour strip on the edge to jump to a colour"
+      }
     }
   }
 }
