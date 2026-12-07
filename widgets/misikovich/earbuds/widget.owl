@@ -1,10 +1,10 @@
-widget "airpods status" {
+widget "earbuds" {
   page: 1
   order: 30
   size: 6x3
   minSize: 5x3
 
-  meta { owl: 23; description: "AirPods stats widget and controls"; version: "1.0"; license: "MIT"; author: "misikovich.dev"; category: "system" }
+  meta { owl: 23; description: "Battery, listening mode and now playing for AirPods, with mode controls"; version: "1.0.1"; license: "MIT"; author: "misikovich.dev"; category: "system" }
 
   // No Linux commands: everything comes from the phone, so no packages are required.
   source a = android.airpods
