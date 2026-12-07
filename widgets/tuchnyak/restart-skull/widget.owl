@@ -4,10 +4,10 @@ widget "restart skull" {
   padding: 0
   background: transparent              // the background and frost are on the Box below
 
-  meta { owl: 23; description: "A pixel skull that restarts a hung Omalauncher on two taps. Every Linux terminal, server and agent closes with it."; version: "1.0"; license: "MIT"; category: "system" }
+  meta { owl: 23; description: "A pixel skull that restarts a hung Omalauncher on two taps. Every Linux terminal, server and agent closes with it."; version: "1.0.1"; license: "MIT"; category: "system" }
 
-  // only the animation after the second tap needs a higher rate
-  fps: dying ? 30 : 10
+  // only the animation after the second tap moves; the rest redraws on a tap
+  fps: dying ? 30 : 0
 
   requires { pacman: ["procps-ng", "gawk", "coreutils"] }
 
