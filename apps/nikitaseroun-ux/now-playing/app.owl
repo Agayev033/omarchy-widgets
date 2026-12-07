@@ -1,14 +1,38 @@
 app "now playing" {
   meta {
     owl: 23
-    description: "Что играет: обложка, трек, прогресс с перемоткой и кнопки плеера из уведомления Яндекс Музыки."
-    version: "1.0"
+    description: "What's playing, full screen: cover art, the track, a seek bar and the player's own buttons from its notification. Made for Yandex Music, works with any player."
+    version: "1.0.1"
     license: "MIT"
-    category: "fun"
+    category: "media"
   }
-  title: "сейчас играет"
+  title: str.title
   edge: true
-  fps: 30
+  // only the equalizer moves, and only while music plays
+  fps: playing ? 30 : 0
+
+  strings {
+    en {
+      title: "now playing"
+      art: "cover"
+      hidden: "can't see the player"
+      needAccess: "Give the launcher notification access: without it, it can't tell what's playing."
+      openSettings: "open settings"
+      nothing: "nothing playing"
+      startMusic: "play some music and the track shows up here"
+      openPlayer: "open Yandex Music"
+    }
+    ru {
+      title: "сейчас играет"
+      art: "обложка"
+      hidden: "плеер не виден"
+      needAccess: "Разреши лаунчеру доступ к уведомлениям — без него он не узнает, что играет."
+      openSettings: "открыть настройки"
+      nothing: "ничего не играет"
+      startMusic: "включи музыку — трек появится здесь"
+      openPlayer: "открыть Яндекс Музыку"
+    }
+  }
   icon: """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
     <rect width="256" height="256" rx="56" fill="#1A1B26"/>
     <circle cx="128" cy="126" r="92" fill="#262B3D"/>
@@ -47,7 +71,7 @@ app "now playing" {
       background: alpha(foreground, 0.06)
       onTap: media("open")
       if src != null {
-        Image { src: src; fit: cover; fill: true; label: "обложка" }
+        Image { src: src; fit: cover; fill: true; label: str.art }
       } else {
         Canvas {
           rect(0, 0, width, height, fill: linear(0, 0, width, height, [alpha(accent, 0.5), alpha(magenta, 0.35)]))
@@ -165,9 +189,9 @@ app "now playing" {
         weight: 1
         justify: center
         gap: 12
-        Text { text: "плеер не виден"; style: title; align: center }
+        Text { text: str.hidden; style: title; align: center }
         Text {
-          text: "Разреши лаунчеру доступ к уведомлениям — без него он не узнает, что играет."
+          text: str.needAccess
           style: body
           color: muted
           maxLines: 4
@@ -177,14 +201,14 @@ app "now playing" {
           fill: width
           justify: center
           Text {
-            text: "открыть настройки"
+            text: str.openSettings
             style: body
             color: accent
             maxLines: 1
             padding: [18, 10]
             radius: 999
             background: alpha(accent, 0.15)
-            onTap: media("open")
+            onTap: notification("open", "")
           }
         }
       }
@@ -195,13 +219,13 @@ app "now playing" {
         justify: center
         gap: 12
         Art { src: null; d: clamp(artSize * 0.5, 100, 200) }
-        Text { text: "ничего не играет"; style: title; color: muted; align: center }
-        Text { text: "включи музыку — трек появится здесь"; style: small; color: muted; align: center }
+        Text { text: str.nothing; style: title; color: muted; align: center }
+        Text { text: str.startMusic; style: small; color: muted; align: center }
         Row {
           fill: width
           justify: center
           Text {
-            text: "открыть Яндекс Музыку"
+            text: str.openPlayer
             style: body
             color: accent
             maxLines: 1
