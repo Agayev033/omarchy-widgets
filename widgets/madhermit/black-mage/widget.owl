@@ -1,5 +1,5 @@
 widget "black mage" {
-  meta { owl: 18; description: "A pixel-art RPG that lives on your home screen. A little black mage fights monsters, brews Ethers, fishes and raids dungeons while you are away, and his crystal shows your next calendar event."; version: "8.0"; license: "MIT"; category: "fun" }
+  meta { owl: 18; description: "A pixel-art RPG on your home screen: a mage, archer or druid fights monsters, fishes and raids dungeons while you're away. Weather from wttr.in, mail from notifications, events from your calendar."; version: "8.0.1"; license: "MIT"; category: "fun" }
   requires { pacman: [] }
   // Text a person reads. The phone uses this English set.
   strings {
