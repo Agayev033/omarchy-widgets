@@ -3,7 +3,7 @@ widget "pda" {
   order: 3
   size: 6x3
   minSize: 4x2
-  meta { owl: 21; description: "A S.T.A.L.K.E.R. PDA panel: two pixel equalizer traces for mobile signal and Wi-Fi traffic, a Bluetooth status line, and the phone's charge and temperature, in amber on dark olive"; version: "1.2"; license: "MIT"; category: "fun" }
+  meta { owl: 21; description: "A PDA panel from the Zone: two pixel equalizer traces for mobile signal and Wi-Fi traffic, a Bluetooth status line, and the phone's charge and temperature, in amber on dark olive"; version: "1.3"; license: "MIT"; category: "fun" }
 
   strings {
     en {
@@ -12,6 +12,7 @@ widget "pda" {
       gamma: "GAMMA RADIATION"
       rate: (r, p) => "${fmtBytes(r)}/s · PEAK ${fmtBytes(p)}"
       device: "PDA-2M"
+      brand: "DOSIMETER"
       bluetoothOn: "BLUETOOTH ON"
       bluetoothOff: "BLUETOOTH OFF"
       zone: "ZONE · CHERNOBYL"
@@ -28,6 +29,7 @@ widget "pda" {
       gamma: "ИЗЛУЧЕНИЕ ГАММА"
       rate: (r, p) => "${fmtBytes(r)}/с · ПИК ${fmtBytes(p)}"
       device: "ПДА-2М"
+      brand: "ДОЗИМЕТР"
       bluetoothOn: "БЛЮТУЗ ВКЛ"
       bluetoothOff: "БЛЮТУЗ ВЫКЛ"
       zone: "ЗОНА · ЧАЭС"
@@ -165,7 +167,7 @@ widget "pda" {
       Row {
         align: center
         gap: 6
-        Text { text: "S.T.A.L.K.E.R."; style: label; color: accent; bold: true; letterSpacing: 1; maxLines: 1; offset: [0, -halfS] }
+        Text { text: str.brand; style: label; color: accent; bold: true; letterSpacing: 1; maxLines: 1; offset: [0, -halfS] }
         Box { width: 6; height: 6; background: now % 2 == 0 ? accent : alpha(accent, 0.2); radius: 0 }
         Text { text: str.device; style: label; color: muted; weight: 1; maxLines: 1; offset: [0, -halfS] }
         Text { text: btOn ? (btAudio ? "🎧" : str.bluetoothOn) : str.bluetoothOff; style: label; color: btAudio ? cyan : btOn ? green : muted; weight: 1; maxLines: 1 }
