@@ -12,6 +12,8 @@ An app drawer for swiping up: your apps as one quiet column of names, no icons, 
   The keyboard stays down until you tap the bar.
 - A dot after a name while the app has a notification.
 
+Needs launcher 1.18 or newer for the rail's jumps; on older launchers the list scrolls but the rail doesn't move it.
+
 ## Credits
 
 - The idea of a text list scrubbed by its letters, the letters bending toward the thumb and skipping those with no

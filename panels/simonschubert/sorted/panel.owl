@@ -212,7 +212,9 @@ panel "sorted" {
       if note != "" {
         Text { text: note; style: label; align: center; color: accent; fill: width; maxLines: 1 }
       }
-      Menu { a: a }
+      if menu == a.key || editing == a.key {
+        Menu { a: a }
+      }
     }
   }
 
@@ -225,7 +227,9 @@ panel "sorted" {
       onTap: { folder = ""; open(a.key) }
       onLongPress: { haptic(); menu = a.key }
       AppIcon { a: a; s: big }
-      Menu { a: a }
+      if menu == a.key || editing == a.key {
+        Menu { a: a }
+      }
     }
   }
 
@@ -287,11 +291,11 @@ panel "sorted" {
         weight: 1
         fill: width
         gap: 0
-        for row, r in chunk(hits, cols) {
+        for row, r in chunk(hits, cols) key row[0].key {
           Row {
             fill: width
             gap: 0
-            for a, i in row { Cell { a: a; picked: r * cols + i == chosen } }
+            for a, i in row key a.key { Cell { a: a; picked: r * cols + i == chosen } }
             for s in range(0, cols - len(row)) { Spacer { weight: 1 } }
           }
         }

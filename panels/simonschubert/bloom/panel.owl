@@ -110,7 +110,9 @@ panel "bloom" {
       if s >= 64 {
         Text { text: a.name; fontSize: clamp(s / 6, 11, 15); align: center; maxLines: 1; fill: width; color: foreground }
       }
-      Menu { a: a }
+      if menu == a.key {
+        Menu { a: a }
+      }
     }
   }
 

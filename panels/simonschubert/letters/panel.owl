@@ -102,7 +102,9 @@ panel "letters" {
       onLongPress: { haptic(); menu = a.key }
       AppIcon { a: a; s: 52 }
       Text { text: a.name; fontSize: 12; align: center; maxLines: 1; fill: width }
-      Menu { a: a }
+      if menu == a.key {
+        Menu { a: a }
+      }
     }
   }
 
@@ -120,7 +122,9 @@ panel "letters" {
       AppIcon { a: a; s: 44 }
       Text { text: a.name; fontSize: 17; weight: 1; maxLines: 1 }
       Text { text: a.last != null ? fmtAgo(a.last, now) : ""; color: muted; fontSize: 12 }
-      Menu { a: a }
+      if menu == a.key {
+        Menu { a: a }
+      }
     }
   }
 
@@ -152,11 +156,11 @@ panel "letters" {
         weight: 1
         fill: width
         gap: 0
-        for row, r in chunk(hits, cols) {
+        for row, r in chunk(hits, cols) key row[0].key {
           Row {
             fill: width
             gap: 0
-            for a, i in row { Cell { a: a; picked: r * cols + i == chosen } }
+            for a, i in row key a.key { Cell { a: a; picked: r * cols + i == chosen } }
             for s in range(0, cols - len(row)) { Spacer { weight: 1 } }
           }
         }
