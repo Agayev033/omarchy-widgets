@@ -5,8 +5,8 @@ face "leitor" {
 
   meta {
     owl: 23
-    description: "Leitor de livros técnicos em PDF e EPUB estilo Kindle: troca instantânea de páginas, diagramas inline com zoom, fonte/tema ajustáveis (Auto/Escuro/Sépia/Claro) e progresso salvo por livro"
-    version: "2.2"
+    description: "An e-reader for technical books in PDF and EPUB: instant page turns, inline diagrams with zoom, adjustable font and theme (auto, dark, sepia, light) and progress saved per book"
+    version: "2.2.1"
     license: "MIT"
     category: "productivity"
   }
@@ -1066,7 +1066,7 @@ print(json.dumps({
 
   source now = clock every 1m
   source modes = android.modes
-  source books = cmd("python3 -c ${sh(pyScan)}") every 60s json timeout 20s
+  source books = cmd("python3 -c ${sh(pyScan)}") every 30m json timeout 20s
 
   let bookList = books ?? []
   let activeBook = currentBook != "" ? bookList.find(b => b.path == currentBook) : null
@@ -1113,6 +1113,7 @@ print(json.dumps({
 
   on picked {
     if value != null && trim(value) != "" {
+      refresh()
       let arr = parseJson(value)
       if arr != null && len(arr) > 0 {
         let book = arr.find(p => endsWith(lower(p), ".pdf") || endsWith(lower(p), ".epub"))
@@ -1788,7 +1789,7 @@ print(json.dumps({
                 }
                 if pageData != null && pageData.hasText != false {
                   Text {
-                    text: "Voltar ao texto Kindle"
+                    text: "Voltar ao texto fluído"
                     style: label
                     bold: true
                     color: pageAccent
@@ -2275,7 +2276,7 @@ print(json.dumps({
                     gap: 8
                     Text { text: "Leitura"; style: label; color: muted; width: 54 }
                     Text {
-                      text: "Texto Kindle"
+                      text: "Texto fluído"
                       style: small
                       bold: readStyle == "kindle"
                       color: readStyle == "kindle" ? background : foreground
@@ -2954,7 +2955,7 @@ print(json.dumps({
             Text { text: "PDF · EPUB"; fontSize: 24; bold: true; color: accent; letterSpacing: 3; align: center }
             Text { text: "Sua estante técnica está vazia"; style: title; align: center; maxLines: 2 }
             Text {
-              text: "Importe seus livros em PDF ou EPUB para ler no estilo Kindle, com texto fluído, diagramas ampliáveis e progresso salvo por livro."
+              text: "Importe seus livros em PDF ou EPUB para ler com texto fluído, diagramas ampliáveis e progresso salvo por livro."
               style: small
               color: muted
               align: center
