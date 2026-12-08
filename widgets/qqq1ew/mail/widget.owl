@@ -3,7 +3,7 @@ widget "Mail" {
   // или через API Microsoft Graph, виджет показывает непрочитанные и даёт
   // читать, отвечать и писать. Конфиг и токены лежат зашифрованными (age),
   // в файле виджета секретов нет.
-  meta { owl: 27; description: "Read, search, reply to and send mail from IMAP or Microsoft 365 accounts with encrypted local credentials"; version: "1.2"; license: "MIT"; category: "productivity" }
+  meta { owl: 27; description: "Read, search, reply to and send mail from IMAP or Microsoft 365 accounts with encrypted local credentials"; version: "1.2.1"; license: "MIT"; category: "productivity" }
   requires { pacman: ["himalaya", "python", "age"] }
   size: 6x5
   minSize: 4x3
@@ -957,7 +957,7 @@ widget "Mail" {
   source helper = cmd("""
 t="$HOME/.cache/owl-mail"
 mkdir -p "$t"
-if [ "$(cat "$t/tag" 2>/dev/null)" = "owl-mail-30" ]; then echo ok; exit 0; fi
+if [ "$(cat "$t/tag" 2>/dev/null)" = "owl-mail-31" ]; then echo ok; exit 0; fi
 cat > "$t/mail.py" <<'OWLMAIL'
 #!/usr/bin/env python3
 '''owl-mail: a small bridge between the owl mail widget and himalaya.
@@ -1579,7 +1579,6 @@ def _fetch_image_via_curl(url, timeout=15):
             curl, "-L", "--silent", "--show-error", "--fail",
             "--max-time", str(int(timeout)),
             "--connect-timeout", "8",
-            "-A", "Mozilla/5.0",
             "-H", "Accept: image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
             "-H", "Accept-Language: en-US,en;q=0.9,ru;q=0.8",
             "--output", "-",
@@ -1616,7 +1615,6 @@ def fetch_image(url, timeout=15):
         req = urllib.request.Request(
             url,
             headers={
-                "User-Agent": "Mozilla/5.0",
                 "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
                 "Accept-Language": "en-US,en;q=0.9,ru;q=0.8",
             },
@@ -3844,7 +3842,7 @@ if __name__ == "__main__":
         sys.exit(1)
 
 OWLMAIL
-if [ -s "$t/mail.py" ]; then chmod 700 "$t/mail.py"; echo owl-mail-30 > "$t/tag"; echo ok; else echo fail; fi
+if [ -s "$t/mail.py" ]; then chmod 700 "$t/mail.py"; echo owl-mail-31 > "$t/tag"; echo ok; else echo fail; fi
 """) every 1h
 
   source now = clock every 30s
@@ -3883,9 +3881,9 @@ if [ -s "$t/mail.py" ]; then chmod 700 "$t/mail.py"; echo owl-mail-30 > "$t/tag"
   let helperFailed = helper == "fail"
 
   source st = cmd(ready ? "python3 $HOME/.cache/owl-mail/mail.py status" + (account == "" ? "" : " --account " + sh(account)) : "true") every 5m json timeout 30s
-  source inbox = cmd(ready ? "python3 $HOME/.cache/owl-mail/mail.py list --limit 30 --folder " + sh(folder) + (account == "" ? "" : " --account " + sh(account)) : "true") every 2m json timeout 120s
-  source allInbox = cmd(ready ? "python3 $HOME/.cache/owl-mail/mail.py list-all --limit 30 --folder " + sh(folder) : "true") every 2m json timeout 120s
-  source cnt = cmd(ready ? "python3 $HOME/.cache/owl-mail/mail.py count" + (account == "" ? "" : " --account " + sh(account)) : "true") every 2m json timeout 150s
+  source inbox = cmd(ready ? "python3 $HOME/.cache/owl-mail/mail.py list --limit 30 --folder " + sh(folder) + (account == "" ? "" : " --account " + sh(account)) : "true") every 5m json timeout 120s
+  source allInbox = cmd(ready ? "python3 $HOME/.cache/owl-mail/mail.py list-all --limit 30 --folder " + sh(folder) : "true") every 5m json timeout 120s
+  source cnt = cmd(ready ? "python3 $HOME/.cache/owl-mail/mail.py count" + (account == "" ? "" : " --account " + sh(account)) : "true") every 5m json timeout 150s
   let openAccount = open != null && (open.account ?? "") != "" ? open.account : account
   let openEmail = (st.accounts ?? []).filter(a => a.name == openAccount).map(a => a.email ?? "")[0] ?? ""
   source openMsg = cmd(ready && openId != "" ? "python3 $HOME/.cache/owl-mail/mail.py read " + sh(openId) + " --cache-limit ${int(cacheLimit)} --remote-images " + sh(remoteImages ? "1" : "0") + (openAccount == "" ? "" : " --account " + sh(openAccount)) : "true") every 5m json timeout 150s
@@ -3914,7 +3912,7 @@ if [ -s "$t/mail.py" ]; then chmod 700 "$t/mail.py"; echo owl-mail-30 > "$t/tag"
   let listed = view == "unread" ? filtered.filter(e => e.unread) : filtered
   let cachedMode = (allInbox != null && allInbox.cached == true) || (inbox != null && inbox.cached == true)
   let tileAccountRows = len((st.accounts ?? [])) > 1 ? 1 : 0
-  let tileLines = max(1, min(len(tileEnvs), (rows ?? 5) - tileAccountRows))
+  let tileLines = max(1, min(len(tileEnvs), floor(((tileHeight ?? 400) - 100 - tileAccountRows * 22) / 72)))
   let iconBg = unread != null && unread > 0 ? accent : alpha(muted, 0.16)
   let iconInk = unread != null && unread > 0 ? background : muted
   let unreadBadge = unread == null ? "" : unread >= 100 && !exact ? "100+" : "${unread}"
