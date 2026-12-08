@@ -2096,6 +2096,14 @@
         "description": "Unofficial ArchiSteamFarm controller: bots, farming, Steam Guard codes, games, items and the web interface"
       }
     },
+    "qqq1ew/mail": {
+      "name": "surel",
+      "description": "Baca, cari, balas, dan kirim email dari akun IMAP atau Microsoft 365, dengan kredensial lokal yang terenkripsi",
+      "source": {
+        "name": "Mail",
+        "description": "Read, search, reply to and send mail from IMAP or Microsoft 365 accounts with encrypted local credentials"
+      }
+    },
     "qqq1ew/omagram": {
       "name": "OmaGram Widget",
       "description": "Klien Telegram tidak resmi dengan kunci API-mu sendiri: folder, chat, feed kanal, media, reaksi, proxy, login QR",
@@ -3006,6 +3014,14 @@
       "source": {
         "name": "AstroQuest",
         "description": "Offline naked-eye astronomy instrument: real-time overhead sky chart, azimuth/altitude finder, 24h observability planner, Sun/Moon almanac, and observation logbook"
+      }
+    },
+    "thamaago/radio": {
+      "name": "radio",
+      "description": "Pemutar radio internet mandiri dengan judul lagu ICY langsung, stasiun yang bisa dicari, preset sendiri, dan alarm radio terjadwal dengan volume naik perlahan",
+      "source": {
+        "name": "radio",
+        "description": "Standalone internet radio player with live ICY tracks, searchable stations, custom presets, and a scheduled Radio Alarm with smooth fade-in"
       }
     },
     "thedavidcoen/cursor-plan": {

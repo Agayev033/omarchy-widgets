@@ -2096,6 +2096,14 @@
         "description": "Unofficial ArchiSteamFarm controller: bots, farming, Steam Guard codes, games, items and the web interface"
       }
     },
+    "qqq1ew/mail": {
+      "name": "邮件",
+      "description": "阅读、搜索、回复和发送 IMAP 或 Microsoft 365 账户的邮件，凭据加密保存在本机",
+      "source": {
+        "name": "Mail",
+        "description": "Read, search, reply to and send mail from IMAP or Microsoft 365 accounts with encrypted local credentials"
+      }
+    },
     "qqq1ew/omagram": {
       "name": "OmaGram Widget",
       "description": "使用你自己 API 密钥的非官方 Telegram 客户端：文件夹、聊天、频道动态、媒体、表情回应、代理、扫码登录",
@@ -3006,6 +3014,14 @@
       "source": {
         "name": "AstroQuest",
         "description": "Offline naked-eye astronomy instrument: real-time overhead sky chart, azimuth/altitude finder, 24h observability planner, Sun/Moon almanac, and observation logbook"
+      }
+    },
+    "thamaago/radio": {
+      "name": "电台",
+      "description": "独立的网络电台播放器：实时 ICY 曲目信息、可搜索的电台、自定义预设，以及音量渐强的定时电台闹钟",
+      "source": {
+        "name": "radio",
+        "description": "Standalone internet radio player with live ICY tracks, searchable stations, custom presets, and a scheduled Radio Alarm with smooth fade-in"
       }
     },
     "thedavidcoen/cursor-plan": {

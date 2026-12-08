@@ -2096,6 +2096,14 @@
         "description": "Unofficial ArchiSteamFarm controller: bots, farming, Steam Guard codes, games, items and the web interface"
       }
     },
+    "qqq1ew/mail": {
+      "name": "posta",
+      "description": "IMAP veya Microsoft 365 hesaplarından e-posta okuyun, arayın, yanıtlayın ve gönderin; giriş bilgileri telefonda şifreli saklanır",
+      "source": {
+        "name": "Mail",
+        "description": "Read, search, reply to and send mail from IMAP or Microsoft 365 accounts with encrypted local credentials"
+      }
+    },
     "qqq1ew/omagram": {
       "name": "OmaGram Widget",
       "description": "Kendi API anahtarlarınla resmî olmayan Telegram istemcisi: klasörler, sohbetler, kanal akışı, medya, tepkiler, proxy, QR ile giriş",
@@ -3006,6 +3014,14 @@
       "source": {
         "name": "AstroQuest",
         "description": "Offline naked-eye astronomy instrument: real-time overhead sky chart, azimuth/altitude finder, 24h observability planner, Sun/Moon almanac, and observation logbook"
+      }
+    },
+    "thamaago/radio": {
+      "name": "radyo",
+      "description": "Canlı ICY parça bilgisi, aranabilir istasyonlar, kendi ön ayarları ve sesi yavaşça yükselen zamanlanmış radyo alarmı olan bağımsız internet radyosu",
+      "source": {
+        "name": "radio",
+        "description": "Standalone internet radio player with live ICY tracks, searchable stations, custom presets, and a scheduled Radio Alarm with smooth fade-in"
       }
     },
     "thedavidcoen/cursor-plan": {
