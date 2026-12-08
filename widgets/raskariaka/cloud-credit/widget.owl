@@ -1,10 +1,10 @@
-widget "ollama" {
+widget "cloud credit" {
   // Ollama Cloud credit: how much of the period's allowance is left, what it spent, when
   // it resets, and — in the screen — which models used it over the last 30 days.
   // The key is typed in on the phone and kept in a secret state; the numbers come from
   // ollama.com's two documented endpoints over http(), so the widget needs no Linux and
   // installs nothing. Get a key at ollama.com → settings → API keys.
-  meta { description: "Remaining Ollama Cloud credit, this period's spend, when it resets, and the models you used"; version: "1.0"; license: "MIT"; category: "dev"; owl: 19 }
+  meta { description: "Remaining Ollama Cloud credit, this period's spend, when it resets, and the models you used"; version: "1.0.1"; license: "MIT"; category: "dev"; owl: 19 }
   size: 3x3
   minSize: 1x1
   fps: 6
@@ -88,79 +88,46 @@ widget "ollama" {
 
   let w = tileWidth ?? 190
   let h = tileHeight ?? 260
-  let tiny = h < 95 && w < 130       // one cell: the llama and the balance
+  let tiny = h < 95 && w < 130       // one cell: the coin and the balance
   let rowly = h < 95 && w >= 130     // one row, wider: the header only
 
   let money = remaining == null ? "…" : "$${fixed(remaining, 2)}"
   let spentTxt = spent == null ? "…" : "$${fixed(spent, 2)}"
   let resetTxt = reset == null ? "…" : fmtTime(parseTime(reset), "d MMM")
 
-  // the ollama llama: white with a black edge, 14x16 (and 14x12 without the neck).
-  // o = the edge, b = the body, e = eyes and the V muzzle; the second set flicks the left ear.
-  let llamaOpen = """
-.obbo....obbo.
-.obboo..oobbo.
-.obbboooobbbo.
-.oobbbbbbbboo.
-oobbbbbbbbbboo
-obbbbbbbbbbbbo
-obbeebbbbeebbo
-obbbbbbbbbbbbo
-oobbbbbbbbbboo
-.obbbebbebbbo.
-.oobbbeebbboo.
+  // a gold coin with a dollar sign, 14x13: o = the rim and the sign, b = the gold, e = the glint;
+  // the second one moves the glint.
+  let coin = """
+....oooooo....
 ..oobbbbbboo..
-...oobboooo...
-....obbo......
-....obbo......
-....obbo......
-"""
-  let llamaFlick = """
-.oooo....obbo.
-.obboo..oobbo.
-.obbboooobbbo.
-.oobbbbbbbboo.
-oobbbbbbbbbboo
-obbbbbbbbbbbbo
-obbeebbbbeebbo
-obbbbbbbbbbbbo
-oobbbbbbbbbboo
-.obbbebbebbbo.
-.oobbbeebbboo.
+.obebbbobbbbo.
+.obbbooooobbo.
+obbbbobobbbbbo
+obbbbobobbbbbo
+obbbbooooobbbo
+obbbbbbobobbbo
+obbbbbbobobbbo
+.obbbooooobbo.
+.obbbbbobbbbo.
 ..oobbbbbboo..
-...oobboooo...
-....obbo......
-....obbo......
-....obbo......
+....oooooo....
 """
-  let headOpen = """
-.obbo....obbo.
-.obboo..oobbo.
-.obbboooobbbo.
-.oobbbbbbbboo.
-oobbbbbbbbbboo
-obbbbbbbbbbbbo
-obbeebbbbeebbo
-obbbbbbbbbbbbo
-oobbbbbbbbbboo
-.obbbebbebbbo.
-.oobbbeebbboo.
+  let coinShine = """
+....oooooo....
 ..oobbbbbboo..
-"""
-  let headFlick = """
-.oooo....obbo.
-.obboo..oobbo.
-.obbboooobbbo.
-.oobbbbbbbboo.
-oobbbbbbbbbboo
-obbbbbbbbbbbbo
-obbeebbbbeebbo
-obbbbbbbbbbbbo
-oobbbbbbbbbboo
-.obbbebbebbbo.
-.oobbbeebbboo.
+.obbbbbobbbbo.
+.obbbooooobbo.
+obebbobobbbbbo
+obbbbobobbbbbo
+obbbbooooobbbo
+obbbbbbobobbbo
+obbbbbbobobbbo
+.obbbooooobbo.
+.obbbbbobbbbo.
 ..oobbbbbboo..
+....oooooo....
 """
+  let coinPal = {o: #7a4f00, b: #f0b429, e: #fff6c8}
 
   onTap: screen()
 
@@ -170,7 +137,7 @@ oobbbbbbbbbboo
     gap: 4
 
     if tiny {
-      // one cell: a big llama to refresh, the balance small under it
+      // one cell: a big coin to refresh, the balance small under it
       Column {
         fill: true
         align: center
@@ -178,9 +145,9 @@ oobbbbbbbbbboo
         gap: 0
         Canvas {
           width: 28
-          height: 24
+          height: 26
           let flick = floor(time * 3) % 15 == 0
-          sprite(flick ? headFlick : headOpen, 0, 0, 2, palette: {o: black, b: white, e: black})
+          sprite(flick ? coinShine : coin, 0, 0, 2, palette: coinPal)
           onTap: refresh()
         }
         Text {
@@ -192,7 +159,7 @@ oobbbbbbbbbboo
         }
       }
     } else if rowly {
-      // one row, wider: the llama, the name, what is left and what is spent
+      // one row, wider: the coin, the name, what is left and what is spent
       Row {
         gap: 8
         align: center
@@ -201,13 +168,13 @@ oobbbbbbbbbboo
           width: 28
           height: 32
           let flick = floor(time * 3) % 15 == 0
-          sprite(flick ? llamaFlick : llamaOpen, 0, 0, 2, palette: {o: black, b: white, e: black})
+          sprite(flick ? coinShine : coin, 0, 0, 2, palette: coinPal)
           onTap: refresh()
         }
         Column {
           gap: 0
           weight: 1
-          Text { text: "ollama"; style: label; color: muted; maxLines: 1 }
+          Text { text: "cloud credit"; style: label; color: muted; maxLines: 1 }
           Text {
             text: money
             style: title
@@ -235,10 +202,10 @@ oobbbbbbbbbboo
           width: 42
           height: 48
           let flick = floor(time * 3) % 15 == 0
-          sprite(flick ? llamaFlick : llamaOpen, 0, 0, 3, palette: {o: black, b: white, e: black})
+          sprite(flick ? coinShine : coin, 0, 0, 3, palette: coinPal)
           onTap: refresh()
         }
-        Text { text: "ollama"; style: muted; weight: 1; maxLines: 1 }
+        Text { text: "cloud credit"; style: muted; weight: 1; maxLines: 1 }
       }
 
       Column {
@@ -285,7 +252,7 @@ oobbbbbbbbbboo
 
   // ---------------------------------------------------------------- the screen
   screen {
-    title: "ollama"
+    title: "cloud credit"
 
     Column {
       scroll: true
