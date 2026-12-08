@@ -664,6 +664,14 @@
         "description": "The NIV verse of the day. Tap for the full verse with copy and share. Needs no packages and keeps the last verse when offline."
       }
     },
+    "erickwendel/world-clock": {
+      "name": "世界时钟",
+      "description": "显示你所在地和所选城市的模拟时钟，附当前天气和一周预报",
+      "source": {
+        "name": "world clock",
+        "description": "Analog clocks for where you are and the cities you pick, with the weather now and a week's forecast"
+      }
+    },
     "erzkanzler2k/subq-media": {
       "name": "subq media",
       "description": "终端风格的正在播放：标题、艺人和应用，一条细细的进度线和纯文字控制",
@@ -1438,6 +1446,14 @@
       "source": {
         "name": "xfeed",
         "description": "Latest posts from only the X accounts you choose, no login or API key, with a notification when they post. A feed without the timeline"
+      }
+    },
+    "juandevgado/key-app-launcher-t9": {
+      "name": "t9 应用启动器",
+      "description": "输入数字即可查找应用和联系人的 T9 键盘，带固定位置，并可对电话号码拨号、发短信或用 WhatsApp 联系",
+      "source": {
+        "name": "key app launcher t9",
+        "description": "A T9 keypad that finds apps and contacts as you type digits, with pinned slots and dial, message and WhatsApp actions for phone numbers"
       }
     },
     "jubudge/duolingo": {

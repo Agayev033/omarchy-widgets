@@ -664,6 +664,14 @@
         "description": "The NIV verse of the day. Tap for the full verse with copy and share. Needs no packages and keeps the last verse when offline."
       }
     },
+    "erickwendel/world-clock": {
+      "name": "relógio mundial",
+      "description": "Relógios analógicos para onde você está e as cidades que escolher, com o tempo agora e a previsão da semana",
+      "source": {
+        "name": "world clock",
+        "description": "Analog clocks for where you are and the cities you pick, with the weather now and a week's forecast"
+      }
+    },
     "erzkanzler2k/subq-media": {
       "name": "subq media",
       "description": "O que está tocando em estilo terminal: título, artista e app, um progresso fininho e controles em texto puro",
@@ -1438,6 +1446,14 @@
       "source": {
         "name": "xfeed",
         "description": "Latest posts from only the X accounts you choose, no login or API key, with a notification when they post. A feed without the timeline"
+      }
+    },
+    "juandevgado/key-app-launcher-t9": {
+      "name": "lançador de apps t9",
+      "description": "Um teclado T9 que encontra apps e contatos enquanto você digita números, com atalhos fixados e ações de ligar, mensagem e WhatsApp para números de telefone",
+      "source": {
+        "name": "key app launcher t9",
+        "description": "A T9 keypad that finds apps and contacts as you type digits, with pinned slots and dial, message and WhatsApp actions for phone numbers"
       }
     },
     "jubudge/duolingo": {

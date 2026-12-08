@@ -664,6 +664,14 @@
         "description": "The NIV verse of the day. Tap for the full verse with copy and share. Needs no packages and keeps the last verse when offline."
       }
     },
+    "erickwendel/world-clock": {
+      "name": "jam dunia",
+      "description": "Jam analog untuk lokasimu dan kota pilihanmu, dengan cuaca saat ini dan prakiraan seminggu",
+      "source": {
+        "name": "world clock",
+        "description": "Analog clocks for where you are and the cities you pick, with the weather now and a week's forecast"
+      }
+    },
     "erzkanzler2k/subq-media": {
       "name": "subq media",
       "description": "Lagu yang diputar bergaya terminal: judul, artis, dan aplikasi, progres setipis rambut, dan kontrol teks polos",
@@ -1438,6 +1446,14 @@
       "source": {
         "name": "xfeed",
         "description": "Latest posts from only the X accounts you choose, no login or API key, with a notification when they post. A feed without the timeline"
+      }
+    },
+    "juandevgado/key-app-launcher-t9": {
+      "name": "peluncur aplikasi t9",
+      "description": "Papan tombol T9 yang menemukan aplikasi dan kontak saat kamu mengetik angka, dengan slot tersemat serta aksi panggil, pesan, dan WhatsApp untuk nomor telepon",
+      "source": {
+        "name": "key app launcher t9",
+        "description": "A T9 keypad that finds apps and contacts as you type digits, with pinned slots and dial, message and WhatsApp actions for phone numbers"
       }
     },
     "jubudge/duolingo": {
