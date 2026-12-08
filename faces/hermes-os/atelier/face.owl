@@ -11,7 +11,7 @@
 // the latest ones to pick up again, and Arch's packages and updates, after the
 // console face.
 face "atelier" {
-  meta { owl: 29; description: "Your whole home on one sheet of paper: tap a mark and it turns into that page, the AI you talk to, today, your day, replies, journeys, focus, switches or a workbench."; version: "4.0"; license: "MIT"; category: "home" }
+  meta { owl: 29; description: "Your whole home on one sheet of paper: tap a mark and it turns into that page, the AI you talk to, today, your day, replies, journeys, focus, switches or a workbench."; version: "4.0.1"; license: "MIT"; category: "home" }
   requires { pacman: ["jq", "curl", "python", "rhvoice", "rhvoice-language-english", "rhvoice-voice-slt", "rhvoice-voice-clb", "libpulse", "util-linux", "procps-ng"] }
   edge: true
   statusBar: false
@@ -2720,10 +2720,10 @@ esac
          mtime: ($m | tonumber)}' "$f" 2>/dev/null
     done | jq -cs --argjson n "$n" '{running: $n, sessions: .}'
   """
-  source bLxS = cmd(benchOn ? bLxCmd : "echo null") every 30m json optional
-  source bCsS = cmd(benchOn ? bCsCmd : "echo null") every 10s json optional
-  source bChS = cmd(benchOn ? bChCmd : "echo null") every 60s json timeout 20s optional
-  source bXsS = cmd(benchOn ? bXsCmd : "echo null") every 30s json timeout 20s optional
+  source bLxS = cmd(benchOn ? bLxCmd : null) every 30m json optional
+  source bCsS = cmd(benchOn ? bCsCmd : null) every 10s json optional
+  source bChS = cmd(benchOn ? bChCmd : null) every 60s json timeout 20s optional
+  source bXsS = cmd(benchOn ? bXsCmd : null) every 30s json timeout 20s optional
   let bAgents = ag.installed ?? []
   let bUpdates = num(drawer.updates, 0)
   // (the limits are left out of this copy: they need the logins Claude Code and Codex keep)

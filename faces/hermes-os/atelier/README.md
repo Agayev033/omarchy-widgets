@@ -20,6 +20,8 @@ turn by itself to the page that fits the moment. By night the paper is dark, fol
 - **Replies**: the messages waiting on you, with a reply drafted in the tone you pick; nothing is sent until
   you tap Send. Under **Recent**, each message stays after its notification goes (two weeks at most, on the
   phone only), so you can still answer later: the reply is copied and the app opens on that conversation.
+  Where the launcher may read texts, your text conversations are listed too, and Send sends the reply as a
+  text from your number.
 - **Journey**: your next trip from the calendar, over a sea of seigaiha waves.
 - **Focus**: what's playing, a clay dial for the volume, and 50 minutes of deep work with Do Not Disturb.
 - **Switches**: torch, Do Not Disturb, ringer, night paper, and a good-night suggestion.
@@ -41,8 +43,10 @@ face then runs `bash ~/.local/share/atelier/ai ...`. Read it there before you in
   question may use web search; a brief, or a question with notifications in it, runs with no tools at all
   (notification text is written by others), and so do drafts and the day's suggestions. Without Claude Code
   the face says so and everything else carries on.
-- What it sends to Claude, through your own Claude Code: what you said; for a brief, the titles of the
-  notifications waiting (up to eight); for a draft, the message being answered (from Recent, the last few of that conversation); your calendar's next three
+- What it sends to Claude, through your own Claude Code: what you said; with every question, the
+  notifications waiting (up to eight: app, title and up to 160 characters of text); for a draft, the message
+  being answered (from Recent, the last few of that conversation; for a text conversation, its last four
+  texts); your calendar's next three
   days, the weather and the phone's rough location. Nothing else leaves the phone, and nothing is stored
   outside `~/.local/share/atelier`.
 - It needs jq, curl and python, and speaks with RHVoice through PulseAudio. Those packages are in `requires`,
