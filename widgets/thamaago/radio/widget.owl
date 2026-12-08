@@ -5,12 +5,12 @@ widget "radio" {
   meta {
     owl: 24
     description: "Standalone internet radio player with live ICY tracks, searchable stations, custom presets, and a scheduled Radio Alarm with smooth fade-in"
-    version: "1.1"
+    version: "1.1.1"
     license: "MIT"
     category: "media"
   }
   requires { pacman: ["mpv", "python"] }
-  fps: isLivePlaying ? (modes.saver ? 15 : 24) : 1
+  fps: isLivePlaying ? (modes.saver ? 10 : 20) : 1
 
   strings {
     en {
