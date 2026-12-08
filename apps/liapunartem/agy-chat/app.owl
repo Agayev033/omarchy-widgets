@@ -1,5 +1,5 @@
 app "Agy Chat" {
-  meta { owl: 29; description: "Interactive GUI chat for Antigravity CLI (agy) via ACP with live tool approvals, projects, parallel sessions, model and thinking controls, quotas, and attachments."; version: "1.0.0"; license: "MIT"; category: "productivity" }
+  meta { owl: 29; description: "Interactive GUI chat for Antigravity CLI (agy) via ACP with live tool approvals, projects, parallel sessions, model and thinking controls, quotas, and attachments."; version: "1.0.1"; license: "MIT"; category: "productivity" }
 
   title: ""
   edge: true
@@ -353,7 +353,7 @@ CONV_LINE_RE = re.compile(
     r"(.*)$"
 )
 
-VALID_MODES = ("auto", "accept-edits", "default", "plan", "full")
+VALID_MODES = ("auto", "accept-edits", "default", "plan")
 VALID_THOUGHT_LEVELS = ("low", "medium", "high", "xhigh")
 
 DEFAULT_THOUGHT_LEVELS = [
@@ -1520,9 +1520,9 @@ CommandFactory = Callable[[str, bool, list[str]], list[str]]
 
 
 def default_acp_command(cwd: str, full_permissions: bool, extra_dirs: list[str]) -> list[str]:
+    # agy always asks before risky steps here: the agent reads files and web pages, so it never
+    # runs with --dangerously-skip-permissions.
     args = ["agy", "acp", "--stdio"]
-    if full_permissions:
-        args.append("--dangerously-skip-permissions")
     for d in extra_dirs:
         if d:
             args.extend(["--add-dir", d])
@@ -2296,7 +2296,7 @@ LOCK_FILE = CACHE_DIR / "daemon.lock"
 PID_FILE = CACHE_DIR / "daemon.pid"
 VIEWER_HB_FILE = CACHE_DIR / "viewer.hb"
 
-IDLE_EXIT_SECONDS = 45 * 60
+IDLE_EXIT_SECONDS = 5 * 60
 REAP_INTERVAL_SECONDS = 15.0
 MAX_STREAM_TEXT_CHARS = 12_000
 MAX_STREAM_THINKING_CHARS = 3_000
@@ -3958,7 +3958,7 @@ class Daemon:
                 self.persist_state(force=True)
                 if should_push:
                     notify_phone(
-                        tr("Antigravity · Permission required", "Antigravity · Потрібен дозвіл"),
+                        tr("Agy Chat · Permission required", "Agy Chat · Потрібен дозвіл"),
                         approval.get("description") or approval.get("title") or "",
                     )
 
@@ -4003,7 +4003,7 @@ class Daemon:
                     run.pending_approval = None
 
             should_notify = False
-            notify_title = "Antigravity"
+            notify_title = "Agy Chat"
             notify_body = ""
             save_key = ""
             save_title = ""
@@ -4030,9 +4030,9 @@ class Daemon:
                     should_notify = True
                     proj_obj = self._find_project(run.project_id) if run.project_id else None
                     notify_title = (
-                        f"Antigravity · {proj_obj['name']}"
+                        f"Agy Chat · {proj_obj['name']}"
                         if proj_obj
-                        else f"Antigravity · {run.title[:28]}"
+                        else f"Agy Chat · {run.title[:28]}"
                     )
                     notify_body = text_out
 
@@ -4135,7 +4135,7 @@ class Daemon:
                 ):
                     break
 
-                time.sleep(0.06 if any_running or self.picking or is_viewer_active() else 0.25)
+                time.sleep(0.06 if any_running or self.picking else (0.15 if is_viewer_active() else 1.0))
             except KeyboardInterrupt:
                 break
 
@@ -4523,7 +4523,7 @@ def main() -> int:
         except Exception:
             pass
 
-        time.sleep(0.08)
+        time.sleep(0.12)
 
     return 0
 
@@ -7182,30 +7182,6 @@ if __name__ == "__main__":
                   Text { text: md.label; fontSize: 13; bold: true; color: mode == md.id ? accent : foreground; maxLines: 1 }
                   Text { text: md.desc; style: label; color: muted; maxLines: 1 }
                 }
-              }
-            }
-            Row {
-              fill: width
-              gap: 8
-              align: center
-              padding: [10, 8]
-              radius: 11 * corners
-              background: mode == "full" ? alpha(yellow, 0.16) : surface
-              border: 1
-              borderColor: mode == "full" ? yellow : border
-              onTap: {
-                haptic("light")
-                run("python3 ~/.cache/agy-chat/ctl.py set_mode full")
-              }
-              Text { text: "⚡"; fontSize: 14; color: mode == "full" ? yellow : muted }
-              Column {
-                weight: 1
-                gap: 1
-                Text { text: str.modeFull; fontSize: 13; bold: true; color: mode == "full" ? yellow : foreground }
-                Text { text: str.modeFullDesc; style: label; color: muted; maxLines: 1 }
-              }
-              if mode == "full" {
-                Text { text: "✓"; fontSize: 14; bold: true; color: yellow }
               }
             }
           }
