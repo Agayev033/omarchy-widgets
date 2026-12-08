@@ -1,5 +1,5 @@
 widget "black mage" {
-  meta { owl: 28; description: "A pixel-art RPG on your home screen: a mage, archer, druid or knight fights monsters, fishes and raids dungeons while you're away. Weather from wttr.in, mail from notifications, calendar events."; version: "9.0"; license: "MIT"; category: "fun" }
+  meta { owl: 28; description: "A pixel-art RPG on your home screen: a mage, archer, druid or knight fights monsters, fishes and raids dungeons while you're away. Weather from wttr.in, mail from notifications, calendar events."; version: "9.0.1"; license: "MIT"; category: "fun" }
   requires { pacman: [] }
   // Text a person reads. The phone uses this English set.
   strings {
@@ -645,6 +645,9 @@ widget "black mage" {
   minSize: 4x2
   padding: 0
   background: #120e1c
+  // idle at 20 fps, 30 on adventures, 10 in battery saver: the HD sprites make every frame heavy
+  fps: modes.saver ? 10 : mode == "adventure" || advPhase != "" ? 30 : 20
+  source modes = android.modes
 
   state castAt = -100
   // when the cellar's cauldron last bottled an Ether
