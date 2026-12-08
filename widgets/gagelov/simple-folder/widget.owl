@@ -3,13 +3,14 @@ widget "simple-folder" {
   // over home, growing out of the tile and fading in. Tapping outside it or Back closes it, as a native folder does.
   // In the open folder an icon dragged across the grid takes the place it's let go on, the rest closing up around it;
   // the ✕ on an icon takes it out, and a long hold on an empty spot offers to add an app. The order and the apps stay.
-  meta { description: "A folder like home's own: a 2×2 grid of app icons, a tap opens a panel of the apps under the tile; drag icons to reorder, ✕ to remove, hold an empty spot to add"; version: "1.4"; license: "MIT"; category: "home"; owl: 29 }
+  meta { description: "A folder like home's own: a 2×2 grid of app icons, a tap opens a panel of the apps under the tile; drag icons to reorder, ✕ to remove, hold an empty spot to add"; version: "1.0.0"; license: "MIT"; category: "home"; owl: 29 }
   size: 1x1
   padding: 4
   // A tap can come at any moment, and the panel starts on the next frame the tile draws: at one frame a second that
-  // was up to a second of nothing before it opened. So 30 at rest, and 60 while the folder opens or closes, while an
-  // icon is dragged, or a finger is on the tile. The tile is a handful of icons, cheap to redraw.
-  fps: pressed || closing || (open && opening < 14) || dragging >= 0 ? 60 : 30
+  // was up to a second of nothing before it opened. So 20 at rest (10 in battery saver), and 60 while the folder opens
+  // or closes, while an icon is dragged, or a finger is on the tile. The tile is a handful of icons, cheap to redraw.
+  fps: pressed || closing || (open && opening < 14) || dragging >= 0 ? 60 : (modes.saver ? 10 : 20)
+  source modes = android.modes
 
   // What the menus and the picker say, in the phone's language where it has a set, and in English where it doesn't.
   strings {
