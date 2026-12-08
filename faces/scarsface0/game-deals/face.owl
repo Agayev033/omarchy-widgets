@@ -1,8 +1,8 @@
-face "Steam Deals" {
+face "Game Deals" {
   meta {
     owl: 13
     description: "Steam's top featured discounts with cover art, local prices and a one-tap region switcher."
-    version: "1.0.0"
+    version: "1.0.1"
     license: "MIT"
     category: "games"
   }
@@ -82,7 +82,7 @@ face "Steam Deals" {
           Column {
             weight: 1
             gap: 2
-            Text { text: "STEAM DEALS"; style: label; color: "#66c0f4"; maxLines: 1 }
+            Text { text: "GAME DEALS"; style: label; color: "#66c0f4"; maxLines: 1 }
             Text { text: "Top 10 featured discounts"; style: title; color: "#ffffff"; maxLines: 1 }
           }
           Box {
