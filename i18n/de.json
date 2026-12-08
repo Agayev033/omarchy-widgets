@@ -1514,10 +1514,10 @@
     },
     "lev333-loh/live-visualizer": {
       "name": "live-visualizer",
-      "description": "Echtzeit-Spektrumvisualisierung mit 60 fps (Balken & Punktmatrix, normal & gespiegelt); braucht die separate Android-App VisBridge aus deren GitHub-Releases, um den Ton abzugreifen",
+      "description": "Echtzeit-Spektrumvisualizer mit 60 fps (Hi-Fi- und 16-Bit-Pixel-Modus, 5 Stile, Peak-Hold, Paletten, Studio-Rack und Titel-HUD); braucht die VisBridge-Android-App aus den GitHub-Releases.",
       "source": {
         "name": "live-visualizer",
-        "description": "60fps real-time spectrum visualizer (bars & dot-matrix, normal & mirrored); needs the separate VisBridge Android app, from its GitHub releases, to capture the audio"
+        "description": "Real-time 60fps spectrum visualizer (Hi-Fi & 16-bit Pixel modes, 5 styles, peak hold, palettes, studio rack & track HUD); needs the VisBridge Android app from GitHub releases."
       }
     },
     "lev333-loh/receipt-printer": {

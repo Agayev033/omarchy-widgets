@@ -1514,10 +1514,10 @@
     },
     "lev333-loh/live-visualizer": {
       "name": "live-visualizer",
-      "description": "60fps gerçek zamanlı spektrum görselleştirici (çubuk & nokta matris, normal & aynalı); sesi yakalamak için GitHub sürümlerinden ayrı VisBridge Android uygulaması gerekir",
+      "description": "Gerçek zamanlı 60 fps spektrum görselleştirici (Hi-Fi ve 16-bit Pixel, 5 stil, tepe tutma, paletler, stüdyo rafı ve parça HUD'u); GitHub'daki VisBridge Android uygulaması gerekir.",
       "source": {
         "name": "live-visualizer",
-        "description": "60fps real-time spectrum visualizer (bars & dot-matrix, normal & mirrored); needs the separate VisBridge Android app, from its GitHub releases, to capture the audio"
+        "description": "Real-time 60fps spectrum visualizer (Hi-Fi & 16-bit Pixel modes, 5 styles, peak hold, palettes, studio rack & track HUD); needs the VisBridge Android app from GitHub releases."
       }
     },
     "lev333-loh/receipt-printer": {
