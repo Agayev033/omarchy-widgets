@@ -1,5 +1,5 @@
 widget "black mage" {
-  meta { owl: 28; description: "A pixel-art RPG on your home screen: a mage, archer, druid or knight fights monsters, fishes and raids dungeons while you're away. Weather from wttr.in, mail from notifications, calendar events."; version: "9.0.2"; license: "MIT"; category: "fun" }
+  meta { owl: 28; description: "A pixel-art RPG on your home screen: a mage, archer, druid or knight fights monsters, fishes and raids dungeons while you're away. Weather from wttr.in, mail from notifications, calendar events."; version: "9.0.3"; license: "MIT"; category: "fun" }
   requires { pacman: [] }
   // Text a person reads. The phone uses this English set.
   strings {
@@ -443,7 +443,6 @@ widget "black mage" {
       levelUp: "LEVEL UP!"
       goHome: "go home"
       freeBonus: "free time ×1.5"
-      fpsLine: n => "${n} fps"
       walkHint: "tap to walk · tap a monster to cast"
       kupo: "thank you~!"
       bardThanks: "♪ many thanks!"
@@ -650,25 +649,8 @@ widget "black mage" {
   minSize: 4x2
   padding: 0
   background: #120e1c
-  // the frames drawn in the last second, by the clock: dt stops at 0.1, so it can't tell 10 fps from 5.
-  // After a while off screen it starts over
-  state fpsNow = 0
-  state fpsN = 0
-  state fpsAt = 0
-  every frame {
-    fpsN = fpsN + 1
-    if T < fpsAt || T - fpsAt > 2 {
-      fpsN = 0
-      fpsAt = T
-    } else if T - fpsAt >= 1 {
-      fpsNow = round(fpsN / (T - fpsAt))
-      fpsN = 0
-      fpsAt = T
-    }
-  }
-  // 60 fps on adventures and while he walks, 30 at home. Battery saver too: where a phone is slow, the launcher
-  // halves this, and half of 60 still looks smooth
-  fps: mode == "adventure" || advPhase != "" || walking ? 60 : 30
+  // 60 fps while he's out on an adventure or walking, 20 standing at home, 10 in battery saver
+  fps: modes.saver ? 10 : mode == "adventure" || advPhase != "" || walking ? 60 : 20
   source modes = android.modes
 
   state castAt = -100
@@ -7570,10 +7552,6 @@ widget "black mage" {
       let xpOut = q_mode == "adventure"
       let xpY = xpOut && q_fx + 2 + q_av.maxHp * q_heartStep > q_W / 2 - 60 ? 22 : 5
       if q_roomy && (hudTall || !xpOut) && !(zEnding && !outThere) {
-        if fpsNow > 0 {
-          text(str.fpsLine(fpsNow), q_W - q_wall - 5, 72, size: 13, color: alpha(#000000, 0.7), align: end, font: pixfont)
-          text(str.fpsLine(fpsNow), q_W - q_wall - 6, 71, size: 13, color: #f8f8ff, align: end, font: pixfont)
-        }
         let xpX = q_W / 2 - 54
         rect(xpX, xpY, 108, 18, radius: 5, fill: alpha(#0a0a24, 0.75))
         text(str.lvTight(level), xpX + 7, xpY + 9, size: 12, color: lvlFlash && floor(q_T * 8) % 2 == 0 ? #ffffff : #ffe070, align: start, font: pixfont)
