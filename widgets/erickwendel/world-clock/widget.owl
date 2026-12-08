@@ -2,7 +2,7 @@ widget "world clock" {
   size: 6x3
   minSize: 4x2
 
-  meta { owl: 18; description: "Analog clocks for where you are and the cities you pick, with the weather now and a week's forecast"; version: "1.0"; license: "MIT"; category: "time" }
+  meta { owl: 18; description: "Analog clocks for where you are and the cities you pick, with the weather now and a week's forecast"; version: "1.0.1"; license: "MIT"; category: "time" }
 
   // The cities shown, kept across restarts. Tap the tile to add, remove or reorder them.
   state cities = [
@@ -151,7 +151,7 @@ widget "world clock" {
   let all = (showHere ? [here.available ? {name: hereName, zone: null, here: true, lat: here.lat, lon: here.lon} : {name: "My location", zone: null, here: true, none: true}] : []) + cities
   let placed = all.map(c => c.lat != null ? c : (find(catalog, x => x.name == c.name) ?? find(catalog, x => x.zone == c.zone && x.lat != null) ?? {lat: 0, lon: 0, none: true}))
   // Current temperatures from Open-Meteo (no key), all cities in one request.
-  source wx = http(len(cities) == 0 ? null : "https://api.open-meteo.com/v1/forecast?latitude=${enc(join(placed.map(p => p.lat), ","))}&longitude=${enc(join(placed.map(p => p.lon), ","))}&current=temperature_2m,weather_code,is_day") every 15m json
+  source wx = http(len(all) == 0 ? null : "https://api.open-meteo.com/v1/forecast?latitude=${enc(join(placed.map(p => p.lat), ","))}&longitude=${enc(join(placed.map(p => p.lon), ","))}&current=temperature_2m,weather_code,is_day") every 15m json
   // One city gives one object, several a list.
   let temps = wx[0] != null ? wx : [wx]
 
