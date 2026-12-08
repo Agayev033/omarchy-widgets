@@ -1,8 +1,8 @@
-widget "plant bud" {
+widget "thirsty plants" {
   meta {
     owl: 19
     description: "Your Plant Bud plants that need water today, and a monstera that wilts as they get thirsty. Tap a plant to log its watering."
-    version: "1.0.0"
+    version: "1.0.1"
     license: "MIT"
     category: "home"
   }
@@ -189,7 +189,7 @@ widget "plant bud" {
   source signedIn = file("~/.config/plantbud/signed-in")
   source modes = android.modes
   state checked = {}
-  // Sample plants for the store's preview picture: owl-send plant-bud.owl set demo true.
+  // Sample plants for the store's preview picture: owl-send thirsty-plants.owl set demo true.
   state demo = false
 
   on due { checked = {} }
@@ -1102,7 +1102,7 @@ widget "plant bud" {
   }
 
   screen {
-    title: "plant bud"
+    title: "thirsty plants"
     Column {
       scroll: true
       fill: width
