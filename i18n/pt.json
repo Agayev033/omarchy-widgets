@@ -464,6 +464,14 @@
         "description": "A little clicker game: tap the dial for points, buy more per tap and bots, and rebirth for a permanent +1x multiplier each time."
       }
     },
+    "dadof0/thirsty-plants": {
+      "name": "plantas com sede",
+      "description": "Suas plantas do Plant Bud que precisam de água hoje e uma costela-de-adão que murcha quando elas têm sede. Toque numa planta para registrar a rega.",
+      "source": {
+        "name": "thirsty plants",
+        "description": "Your Plant Bud plants that need water today, and a monstera that wilts as they get thirsty. Tap a plant to log its watering."
+      }
+    },
     "dadofsambonzuki/kagi": {
       "name": "kagi",
       "description": "Uma barra de busca do Kagi: toque, digite e os resultados abrem no navegador, com sugestões ao vivo do Kagi.",
@@ -806,6 +814,14 @@
       "source": {
         "name": "pihole",
         "description": "Pi-hole v6 monitor: blocked and queries today, % blocked, clients, system stats, top domains, pause blocking, updates, admin panel and reboot"
+      }
+    },
+    "gagelov/simple-folder": {
+      "name": "pasta simples",
+      "description": "Uma pasta como a da tela inicial: grade 2×2 de ícones; um toque abre os apps sob o bloco; arraste para reordenar, ✕ para remover, segure um espaço vazio para adicionar",
+      "source": {
+        "name": "simple-folder",
+        "description": "A folder like home's own: a 2×2 grid of app icons, a tap opens a panel of the apps under the tile; drag icons to reorder, ✕ to remove, hold an empty spot to add"
       }
     },
     "gbenselum/dns": {
@@ -1594,10 +1610,10 @@
     },
     "madhermit/black-mage": {
       "name": "mago negro",
-      "description": "Um RPG pixel art na tela inicial: um mago, arqueiro ou druida luta, pesca e invade masmorras enquanto você está fora. Clima do wttr.in, cartas das notificações, eventos da agenda.",
+      "description": "Um RPG em pixel art na tela inicial: mago, arqueira, druida ou cavaleiro luta, pesca e invade masmorras enquanto você está fora. Clima do wttr.in, e-mails das notificações, eventos.",
       "source": {
         "name": "black mage",
-        "description": "A pixel-art RPG on your home screen: a mage, archer or druid fights monsters, fishes and raids dungeons while you're away. Weather from wttr.in, mail from notifications, events from your calendar."
+        "description": "A pixel-art RPG on your home screen: a mage, archer, druid or knight fights monsters, fishes and raids dungeons while you're away. Weather from wttr.in, mail from notifications, calendar events."
       }
     },
     "madmasx/dino": {
@@ -2134,6 +2150,14 @@
       "source": {
         "name": "notes",
         "description": "Tasks, notes and meeting notes kept as text files, with optional two-way Google Drive sync"
+      }
+    },
+    "raskariaka/cloud-credit": {
+      "name": "crédito na nuvem",
+      "description": "Crédito restante do Ollama Cloud, o gasto deste período, quando ele renova e os modelos que você usou",
+      "source": {
+        "name": "cloud credit",
+        "description": "Remaining Ollama Cloud credit, this period's spend, when it resets, and the models you used"
       }
     },
     "rat0sh1/private-space": {
@@ -3682,6 +3706,14 @@
         "description": "Notes with a live graph in the ODDFRAME style: shared tags, mentions and [[links]] pull notes together; also opens the .md files of a folder you pick."
       }
     },
+    "liapunartem/agy-chat": {
+      "name": "Agy Chat",
+      "description": "Chat gráfico para o Antigravity CLI (agy) via ACP com aprovação de ferramentas, projetos, sessões paralelas, modelo e nível de raciocínio, cotas e anexos.",
+      "source": {
+        "name": "Agy Chat",
+        "description": "Interactive GUI chat for Antigravity CLI (agy) via ACP with live tool approvals, projects, parallel sessions, model and thinking controls, quotas, and attachments."
+      }
+    },
     "madness807/libre": {
       "name": "Libre",
       "description": "Acompanhe o que você está largando (vape, cigarro, álcool…): tempo livre, marcos de saúde, medalhas, dinheiro economizado, vontades resistidas e respiração guiada",
@@ -4308,6 +4340,14 @@
         "description": "Full-screen Pomodoro face with dial, Zen mode, task tracking, 7-day stats, 4-4-4-4 breathing guide, and media controls. The end-of-round chime is downloaded from Google (actions.google.com)."
       }
     },
+    "hemendrasinghshekhawat/quick-draw": {
+      "name": "acesso rápido",
+      "description": "Uma face de launcher inspirada no KISS com busca pelo histórico, calculadora na linha, atalhos do sistema e de apps, tags editáveis e busca em várias fontes",
+      "source": {
+        "name": "quick draw",
+        "description": "A KISS-inspired launcher face with history-first search, inline calculator, system toggles, app shortcuts, editable tags and cross-source search"
+      }
+    },
     "hermes-os/arcade": {
       "name": "arcade",
       "description": "Um fliperama na sua tela inicial: seus jogos numa tela de demo de 16 bits nas cores do tema, com barras de cobre, um texto em onda senoidal e um piso quadriculado.",
@@ -4318,10 +4358,10 @@
     },
     "hermes-os/atelier": {
       "name": "atelier",
-      "description": "Seu dia num relance em cartões de papel: clima, agenda, mensagens, alarmes. Mais seis páginas: uma IA para conversar, rascunhos de resposta, viagens, música e atalhos rápidos.",
+      "description": "Toda a sua tela inicial numa folha de papel: toque numa marca e ela vira essa página: a IA, hoje, seu dia, respostas, viagens, foco, interruptores ou uma bancada.",
       "source": {
         "name": "atelier",
-        "description": "Your day at a glance on paper cards: weather, calendar, messages, alarms. Six more pages: an AI you talk to, reply drafts, trips, music and quick switches."
+        "description": "Your whole home on one sheet of paper: tap a mark and it turns into that page, the AI you talk to, today, your day, replies, journeys, focus, switches or a workbench."
       }
     },
     "hermes-os/console": {
@@ -4538,6 +4578,14 @@
       "source": {
         "name": "rules",
         "description": "The rules and reminders you live by, filling a whole page. Hold anywhere to add, reorder and trim them."
+      }
+    },
+    "scarsface0/game-deals": {
+      "name": "ofertas de jogos",
+      "description": "Os maiores descontos em destaque da Steam com capas, preços locais e troca de região com um toque.",
+      "source": {
+        "name": "Game Deals",
+        "description": "Steam's top featured discounts with cover art, local prices and a one-tap region switcher."
       }
     },
     "schwartztps/meine-apps": {

@@ -464,6 +464,14 @@
         "description": "A little clicker game: tap the dial for points, buy more per tap and bots, and rebirth for a permanent +1x multiplier each time."
       }
     },
+    "dadof0/thirsty-plants": {
+      "name": "жаждущие растения",
+      "description": "Твои растения из Plant Bud, которым сегодня нужен полив, и монстера, которая вянет, когда они хотят пить. Коснись растения, чтобы отметить полив.",
+      "source": {
+        "name": "thirsty plants",
+        "description": "Your Plant Bud plants that need water today, and a monstera that wilts as they get thirsty. Tap a plant to log its watering."
+      }
+    },
     "dadofsambonzuki/kagi": {
       "name": "kagi",
       "description": "Строка поиска Kagi: нажмите, введите запрос — результаты откроются в браузере; есть живые подсказки Kagi.",
@@ -806,6 +814,14 @@
       "source": {
         "name": "pihole",
         "description": "Pi-hole v6 monitor: blocked and queries today, % blocked, clients, system stats, top domains, pause blocking, updates, admin panel and reboot"
+      }
+    },
+    "gagelov/simple-folder": {
+      "name": "простая папка",
+      "description": "Папка как на главном экране: сетка 2×2 из иконок, касание открывает приложения под плиткой; перетаскивай для порядка, ✕ — убрать, удерживай пустое место — добавить",
+      "source": {
+        "name": "simple-folder",
+        "description": "A folder like home's own: a 2×2 grid of app icons, a tap opens a panel of the apps under the tile; drag icons to reorder, ✕ to remove, hold an empty spot to add"
       }
     },
     "gbenselum/dns": {
@@ -1594,10 +1610,10 @@
     },
     "madhermit/black-mage": {
       "name": "чёрный маг",
-      "description": "Пиксельная RPG на главном экране: маг, лучник или друид сражается, рыбачит и штурмует подземелья, пока вас нет. Погода с wttr.in, почта из уведомлений, события из календаря.",
+      "description": "Пиксельная RPG на главном экране: маг, лучница, друид или рыцарь сражается, рыбачит и ходит в подземелья, пока тебя нет. Погода с wttr.in, почта из уведомлений, события календаря.",
       "source": {
         "name": "black mage",
-        "description": "A pixel-art RPG on your home screen: a mage, archer or druid fights monsters, fishes and raids dungeons while you're away. Weather from wttr.in, mail from notifications, events from your calendar."
+        "description": "A pixel-art RPG on your home screen: a mage, archer, druid or knight fights monsters, fishes and raids dungeons while you're away. Weather from wttr.in, mail from notifications, calendar events."
       }
     },
     "madmasx/dino": {
@@ -2134,6 +2150,14 @@
       "source": {
         "name": "notes",
         "description": "Tasks, notes and meeting notes kept as text files, with optional two-way Google Drive sync"
+      }
+    },
+    "raskariaka/cloud-credit": {
+      "name": "облачный баланс",
+      "description": "Остаток баланса Ollama Cloud, расходы за период, когда он обновится и какие модели ты использовал",
+      "source": {
+        "name": "cloud credit",
+        "description": "Remaining Ollama Cloud credit, this period's spend, when it resets, and the models you used"
       }
     },
     "rat0sh1/private-space": {
@@ -3682,6 +3706,14 @@
         "description": "Notes with a live graph in the ODDFRAME style: shared tags, mentions and [[links]] pull notes together; also opens the .md files of a folder you pick."
       }
     },
+    "liapunartem/agy-chat": {
+      "name": "Agy Chat",
+      "description": "Графический чат для Antigravity CLI (agy) через ACP: подтверждение инструментов, проекты, параллельные сессии, выбор модели и глубины размышлений, квоты и вложения.",
+      "source": {
+        "name": "Agy Chat",
+        "description": "Interactive GUI chat for Antigravity CLI (agy) via ACP with live tool approvals, projects, parallel sessions, model and thinking controls, quotas, and attachments."
+      }
+    },
     "madness807/libre": {
       "name": "Libre",
       "description": "Следите за тем, от чего отказываетесь (вейп, курение, алкоголь…): время без привычки, этапы для здоровья, значки, сэкономленные деньги, побеждённые тяги и дыхательные упражнения",
@@ -4308,6 +4340,14 @@
         "description": "Full-screen Pomodoro face with dial, Zen mode, task tracking, 7-day stats, 4-4-4-4 breathing guide, and media controls. The end-of-round chime is downloaded from Google (actions.google.com)."
       }
     },
+    "hemendrasinghshekhawat/quick-draw": {
+      "name": "быстрый доступ",
+      "description": "Лаунчер в духе KISS: поиск по истории, калькулятор в строке, системные переключатели, ярлыки приложений, редактируемые теги и поиск по всем источникам",
+      "source": {
+        "name": "quick draw",
+        "description": "A KISS-inspired launcher face with history-first search, inline calculator, system toggles, app shortcuts, editable tags and cross-source search"
+      }
+    },
     "hermes-os/arcade": {
       "name": "аркада",
       "description": "Аркада на главном экране: ваши игры на 16-битном демо-экране в цветах темы, с медными полосами, синусоидальной бегущей строкой и шахматным полом.",
@@ -4318,10 +4358,10 @@
     },
     "hermes-os/atelier": {
       "name": "atelier",
-      "description": "Ваш день на бумажных карточках: погода, календарь, сообщения, будильники. Ещё шесть страниц: ИИ для разговора, черновики ответов, поездки, музыка и быстрые переключатели.",
+      "description": "Весь главный экран на одном листе бумаги: коснись значка, и он станет этой страницей: ИИ, сегодня, твой день, ответы, поездки, фокус, переключатели или верстак.",
       "source": {
         "name": "atelier",
-        "description": "Your day at a glance on paper cards: weather, calendar, messages, alarms. Six more pages: an AI you talk to, reply drafts, trips, music and quick switches."
+        "description": "Your whole home on one sheet of paper: tap a mark and it turns into that page, the AI you talk to, today, your day, replies, journeys, focus, switches or a workbench."
       }
     },
     "hermes-os/console": {
@@ -4538,6 +4578,14 @@
       "source": {
         "name": "rules",
         "description": "The rules and reminders you live by, filling a whole page. Hold anywhere to add, reorder and trim them."
+      }
+    },
+    "scarsface0/game-deals": {
+      "name": "скидки на игры",
+      "description": "Лучшие скидки Steam с обложками, местными ценами и сменой региона в одно касание.",
+      "source": {
+        "name": "Game Deals",
+        "description": "Steam's top featured discounts with cover art, local prices and a one-tap region switcher."
       }
     },
     "schwartztps/meine-apps": {
