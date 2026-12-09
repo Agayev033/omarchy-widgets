@@ -1,5 +1,5 @@
 widget "katakana" {
-  meta { owl: 10; description: "Katakana gojūon chart with romaji; tap for voiced kana and yōon"; version: "1.1"; license: "MIT" }
+  meta { owl: 10; description: "Katakana gojūon chart with romaji; tap for voiced kana and yōon"; version: "1.1.1"; license: "MIT"; category: "productivity" }
   size: 6x4
   minSize: 3x2
   padding: 8
@@ -8,7 +8,7 @@ widget "katakana" {
   onTap: screen()
 
   // Type follows the tile: a 6x4 panel fits all eleven rows; a smaller one scrolls.
-  let ks = clamp((tileHeight ?? 734) / 23, 12, 40)
+  let ks = clamp(min((tileHeight ?? 734) / 23, ((tileWidth ?? 400) / 5 - 8) / 1.9), 12, 40)
   let rs = clamp(ks * 0.46, 7, 18)
   let hs = clamp(ks * 0.85, 13, 30)
 
