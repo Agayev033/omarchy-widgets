@@ -1,13 +1,13 @@
-widget "insta gate" {
+widget "feed gate" {
   // The door to Instagram. It never blocks: it counts opens (10 a day is fine), times each session,
   // nudges every 10 minutes with what the time could have been, and offers something better instead.
   page: 1
   order: 3
   size: 3x4
   minSize: 3x3
-  meta { owl: 19; description: "Open Instagram only through this: 10 opens a day, a nudge every 10 minutes with the time it costs, better things to do, and a pixel buddy that cheers once you delete the app"; version: "3.0"; license: "MIT"; category: "productivity" }
+  meta { owl: 19; description: "Open Instagram only through this: 10 opens a day, a nudge every 10 minutes with the time it costs, better things to do, and a pixel buddy that cheers once you delete the app"; version: "3.0.1"; license: "MIT"; category: "productivity" }
 
-  source now = clock every 1s
+  source now = clock every 5s
 
   // Change these to tune it.
   let limit = 10         // opens a day that are fine
@@ -30,7 +30,7 @@ widget "insta gate" {
   // What each 10 minutes cost, said as a loss: it lands about twice as hard as a gain.
   // What the feed does to me, said plainly, one at a time on the tile and in each nudge.
   let truths = [
-    "instagram is hacking my mind.",
+    "scrolling is hacking my mind.",
     "this feed is controlling me.",
     "watching this, i can't think.",
     "every scroll makes me weaker.",
@@ -246,7 +246,6 @@ widget "insta gate" {
       Row {
         gap: 8
         align: center
-        Image { src: "app:com.instagram.android"; size: 18 }
         Text { text: "instagram"; font: sans; fontWeight: 600; color: muted }
         Spacer { weight: 1 }
         Text { text: "${opens}/${limit}"; font: sans; fontWeight: 700; color: over ? red : muted }
