@@ -7,7 +7,7 @@ widget "terminals" {
   meta {
     owl: 16
     description: "Your terminal sessions, kept alive by tmux: a tap reopens one where you left it, with its program still running. Shows what each one is running and where."
-    version: "1.0"
+    version: "1.0.1"
     license: "MIT"
     category: "dev"
   }
@@ -58,7 +58,7 @@ widget "terminals" {
       | map(($m[.name].dir // $home) as $d | . + {dir: $d, short: (if ($d | startswith($home)) then "~" + ($d | ltrimstr($home)) else $d end)})
       | sort_by(-.activity)
       | {count: length, attached: ([.[] | select(.attached)] | length), windows: $wins, sessions: .}'
-  """) every 15s json timeout 20s
+  """) every 1m json timeout 20s
 
   state confirm = ""
 

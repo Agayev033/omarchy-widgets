@@ -7,7 +7,7 @@ widget "chats" {
   meta {
     owl: 16
     description: "Your chats with Claude Code, Codex and opencode: how many there are, which are live, and what was asked in each. A tap resumes one in a terminal."
-    version: "1.0"
+    version: "1.0.1"
     license: "MIT"
     category: "dev"
   }
@@ -126,7 +126,7 @@ widget "chats" {
           agents: ([.[].agent] | unique | length),
           dir: (.[0].dir // $home),
           sessions: (.[0:60]) }'
-  """) every 30s json timeout 30s
+  """) every 2m json timeout 30s
 
   state q = ""
 

@@ -1,10 +1,10 @@
-face "ai" {
+face "ai hub" {
   page: 0
 
   meta {
     owl: 24
     description: "A home page for your coding agents: tokens spent today, the chats you can resume with a tap, and the tmux terminals waiting to be reopened."
-    version: "1.0"
+    version: "1.0.1"
     license: "MIT"
     category: "dev"
   }
@@ -151,7 +151,7 @@ face "ai" {
       | map(. + {attached: (.attached != 0), dir: ($m[.name].dir // $home), cmd: ($m[.name].cmd // "bash")})
       | sort_by(-.activity)
       | {count: length, windows: $wins, sessions: .}'
-  """) every 30s json timeout 20s
+  """) every 1m json timeout 20s
 
   let chats = h.sessions ?? []
   let terms = t.sessions ?? []
