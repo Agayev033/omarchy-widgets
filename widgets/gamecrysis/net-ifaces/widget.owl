@@ -5,7 +5,7 @@ widget "net ifaces" {
   meta {
     owl: 16
     description: "Shows network interfaces and their IPv4 addresses, with a quick ping/TCP check"
-    version: "1.8"
+    version: "1.8.1"
     license: "MIT"
     category: "system"
   }
@@ -42,8 +42,8 @@ widget "net ifaces" {
   state host = ""
   state port = "443"
 
-  source raw = cmd("ip -j addr show 2>/dev/null || echo '[]'") every 5s
-  source check = cmd("cat /tmp/net-ifaces-check.txt 2>/dev/null || true") every 1s
+  source raw = cmd("ip -j addr show 2>/dev/null || echo '[]'") every 30s
+  source check = cmd("cat /tmp/net-ifaces-check.txt 2>/dev/null || true") every 1h
 
   let items = (parseJson(raw) ?? []).filter(i => i.ifname != "lo" && i.ifname != "dummy0" && !startsWith(i.ifname, "epdg"))
 
@@ -117,12 +117,12 @@ widget "net ifaces" {
           Button {
             text: str.ping
             color: accent
-            onTap: run("sh -lc 'h=\"$1\"; [ -n \"$h\" ] || { echo host? > /tmp/net-ifaces-check.txt; exit 0; }; ping -c 1 -W 2 \"$h\" 2>&1 | tail -n 2 > /tmp/net-ifaces-check.txt' _ ${sh(host)}")
+            onTap: run("sh -c 'h=\"$1\"; [ -n \"$h\" ] || { echo host? > /tmp/net-ifaces-check.txt; exit 0; }; ping -c 1 -W 2 \"$h\" 2>&1 | tail -n 2 > /tmp/net-ifaces-check.txt' _ ${sh(host)}")
           }
           Button {
             text: str.tcp
             color: muted
-            onTap: run("sh -lc 'h=\"$1\"; p=\"$2\"; [ -n \"$h\" ] || { echo host? > /tmp/net-ifaces-check.txt; exit 0; }; [ -n \"$p\" ] || p=443; if timeout 2 bash -lc \"</dev/tcp/$1/$2\" _ \"$h\" \"$p\" 2>/tmp/net-ifaces-check.err; then echo \"tcp $h:$p open\"; else echo \"tcp $h:$p closed\"; fi > /tmp/net-ifaces-check.txt' _ ${sh(host)} ${sh(port)}")
+            onTap: run("sh -c 'h=\"$1\"; p=\"$2\"; [ -n \"$h\" ] || { echo host? > /tmp/net-ifaces-check.txt; exit 0; }; [ -n \"$p\" ] || p=443; if timeout 2 bash -c \"exec 3<>/dev/tcp/\\$1/\\$2\" _ \"$h\" \"$p\" 2>/tmp/net-ifaces-check.err; then echo \"tcp $h:$p open\"; else echo \"tcp $h:$p closed\"; fi > /tmp/net-ifaces-check.txt' _ ${sh(host)} ${sh(port)}")
           }
           Text {
             text: check == "" ? str.result : check == "host?" ? str.hostMissing : check
