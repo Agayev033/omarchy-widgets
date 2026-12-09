@@ -1,10 +1,10 @@
-widget "mihon" {
+widget "manga stats" {
   size: 6x3
   minSize: 3x2
 
   meta {
     description: "Manga reading stats from Mihon backups (.tachibk): chapters read, reading time, 14-day activity, streaks, recent reads, and top series"
-    version: "1.0"
+    version: "1.0.1"
     license: "MIT"
     category: "media"
     owl: 17
@@ -14,7 +14,7 @@ widget "mihon" {
 
   strings {
     en {
-      screenTitle: "mihon · stats"
+      screenTitle: "manga stats"
       loading: "reading mihon backup…"
       noFolderTitle: "Mihon folder access needed"
       noFolderBody: "Tap to open Settings › Permissions and add Mihon"
@@ -62,7 +62,7 @@ widget "mihon" {
       capsProgress: (r, t) => "${r}/${t} ch"
     }
     es {
-      screenTitle: "mihon · estadísticas"
+      screenTitle: "estadísticas de manga"
       loading: "leyendo backup de mihon…"
       noFolderTitle: "Falta permiso a la carpeta Mihon"
       noFolderBody: "Toca para abrir Ajustes › Permisos y agrega Mihon"
@@ -460,7 +460,7 @@ def main():
 
 main()
 PY
-  """) every 15m json timeout 30s
+  """) every 1h json timeout 120s
 
   state tab = "resumen"
 
@@ -495,8 +495,7 @@ PY
       gap: 6
       align: center
       fill: width
-      Image { src: "app:app.mihon"; size: 18; radius: 4 * corners; label: "Mihon" }
-      Text { text: "mihon"; style: label; color: accent; bold: true }
+      Text { text: "manga"; style: label; color: accent; bold: true }
       Spacer { weight: 1 }
       if ok {
         Text { text: str.backupAgo(fmtAgo(data.backupTime, now)); style: small; color: muted; maxLines: 1 }

@@ -1,4 +1,4 @@
-# Mihon Reading Stats
+# Manga stats
 
 Home-screen widget and full-screen stats dashboard for [Mihon](https://mihon.app/), read directly from your local automatic `.tachibk` backups (no external tracker or account required).
 
