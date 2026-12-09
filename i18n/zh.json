@@ -120,6 +120,14 @@
         "description": "Pixel-terminal daily smoke tracker with animated ember sprite, smoke-free timer, 7/14-day pixel chart, and daily timestamp log"
       }
     },
+    "alexrodving/news": {
+      "name": "新闻",
+      "description": "来自俄罗斯 RSS 订阅的头条：磁贴显示最新标题，全屏列表可切换订阅源",
+      "source": {
+        "name": "news",
+        "description": "Headlines from Russian RSS feeds: a tile with the latest titles and a full-screen list with feed switching"
+      }
+    },
     "allapknoafk/arch-wiki": {
       "name": "arch wiki",
       "description": "随身离线的 Arch Wiki。浏览主题或搜索本地副本。",
@@ -374,6 +382,14 @@
       "source": {
         "name": "verse",
         "description": "Now playing with synchronized lyrics from lrclib.net: cover art, track, artist, progress, controls, the line being sung, and a full-screen player."
+      }
+    },
+    "brunozer0/cinearchive-recently-watched": {
+      "name": "CineArchive — 最近观看",
+      "description": "你在 Letterboxd 上记录的最近三部电影，来自其公开 RSS 订阅。",
+      "source": {
+        "name": "CineArchive — Recently Watched",
+        "description": "Your last three films logged on Letterboxd, from its public RSS feed."
       }
     },
     "bryanperdana/retro-amp": {
@@ -694,6 +710,14 @@
       "source": {
         "name": "week",
         "description": "Your week: a week strip, the day as a fitted timeline, now and next, and an agenda. Works from the phone's calendars; sign in to Google for Tasks and past events."
+      }
+    },
+    "flaviojmendes/caffeine": {
+      "name": "咖啡因",
+      "description": "咖啡因追踪：按性别、身高、体重和年龄个性化半衰期，快速记录咖啡和能量饮料，实时代谢曲线。",
+      "source": {
+        "name": "caffeine",
+        "description": "Caffeine tracker with personalized half-life based on gender, height, weight and age, quick coffee & energy drink logging, and live decay curve."
       }
     },
     "fortrest-jr/music-remote": {
@@ -1840,6 +1864,14 @@
         "description": "How much room this phone really has left, from the kernel: available RAM over the last ten minutes, swap, reclaimable cache, and the biggest process. Tap for the top ten and a stop button."
       }
     },
+    "mola-maker/code-profile": {
+      "name": "代码档案",
+      "description": "像素风 GitHub 个人资料卡，含实时统计、热门仓库和用户名切换",
+      "source": {
+        "name": "code profile",
+        "description": "Pixel-styled GitHub profile card with live stats, top repositories and username switcher"
+      }
+    },
     "moustaphawaguihh-hue/lights-out": {
       "name": "关灯",
       "description": "关灯谜题。点击一盏灯，翻转它和相邻的灯，直到所有灯都熄灭",
@@ -1854,6 +1886,14 @@
       "source": {
         "name": "script-launcher",
         "description": "A launcher widget for shell scripts"
+      }
+    },
+    "mrx-arafat/feed-gate": {
+      "name": "信息流之门",
+      "description": "只能通过这里打开 Instagram：每天 10 次，每 10 分钟提醒一次花掉的时间，推荐更好的事情，删掉应用后像素伙伴会为你欢呼",
+      "source": {
+        "name": "feed gate",
+        "description": "Open Instagram only through this: 10 opens a day, a nudge every 10 minutes with the time it costs, better things to do, and a pixel buddy that cheers once you delete the app"
       }
     },
     "mtolhuys/amp": {
@@ -2030,6 +2070,14 @@
       "source": {
         "name": "spotify",
         "description": "Spotify player with a compact home tile and a full-screen local favorites list."
+      }
+    },
+    "paelsam/manga-stats": {
+      "name": "漫画统计",
+      "description": "来自 Mihon 备份 (.tachibk) 的漫画阅读统计：已读章节、阅读时长、14 天活跃度、连续天数、最近阅读和热门作品",
+      "source": {
+        "name": "manga stats",
+        "description": "Manga reading stats from Mihon backups (.tachibk): chapters read, reading time, 14-day activity, streaks, recent reads, and top series"
       }
     },
     "palvenok/app-folder": {
@@ -3034,10 +3082,10 @@
     },
     "thamaago/radio": {
       "name": "电台",
-      "description": "独立的网络电台播放器：实时 ICY 曲目信息、可搜索的电台、自定义预设，以及音量渐强的定时电台闹钟",
+      "description": "独立的世界电台工作室：按国家和类型收录 40,000+ 电台，FM 调谐盘，实时 ICY 曲目，自定义预设，以及渐强的电台闹钟",
       "source": {
         "name": "radio",
-        "description": "Standalone internet radio player with live ICY tracks, searchable stations, custom presets, and a scheduled Radio Alarm with smooth fade-in"
+        "description": "Standalone world radio studio with 40,000+ stations by country & genre, FM tuner dial, live ICY tracks, custom presets, and fade-in Radio Alarm"
       }
     },
     "thedavidcoen/cursor-plan": {
@@ -3520,6 +3568,22 @@
         "description": "Local and public IP, network name, gateway, DNS and live upload/download speed. Tap an IP to copy it; open the screen for every detail and to name your Wi-Fi network."
       }
     },
+    "zukirugraphic/hiragana": {
+      "name": "平假名",
+      "description": "带罗马音的平假名五十音图；轻点查看浊音和拗音",
+      "source": {
+        "name": "hiragana",
+        "description": "Hiragana gojūon chart with romaji; tap for voiced kana and yōon"
+      }
+    },
+    "zukirugraphic/katakana": {
+      "name": "片假名",
+      "description": "带罗马音的片假名五十音图；轻点查看浊音和拗音",
+      "source": {
+        "name": "katakana",
+        "description": "Katakana gojūon chart with romaji; tap for voiced kana and yōon"
+      }
+    },
     "zyanmd/currency": {
       "name": "货币",
       "description": "汇率和全球外汇对比，附实时半透明图表。印尼语界面",
@@ -3608,6 +3672,14 @@
       "source": {
         "name": "Glass Happiness",
         "description": "A falling-sand terrarium: pour gravel, charcoal, perlite and soil, rake it level, water it and grow humidity-loving plants by a window with a day and night"
+      }
+    },
+    "brunozer0/cinearchive": {
+      "name": "CineArchive",
+      "description": "来自你公开 Letterboxd RSS 订阅的个人电影库：最近观看、片单、双片连映、观影日记和统计。",
+      "source": {
+        "name": "CineArchive",
+        "description": "Your personal film library from your public Letterboxd RSS feed: recent films, shelves, double features, diary and stats."
       }
     },
     "cuggewii2-88/kosakata": {
@@ -4268,6 +4340,14 @@
         "description": "Islamic home screen face with multi-tab prayer times, prayer habit tracker, verse of the day, hadith of the day, weather, notifications, pinnable apps, and full localization"
       }
     },
+    "allapknoafk/glass-system": {
+      "name": "glass system",
+      "description": "通过 ADB 的玻璃控制中心，root 可选：实时显示联网的应用及其更改的设置，另有终端、防火墙、日志和设置。",
+      "source": {
+        "name": "glass system",
+        "description": "Glass control center over ADB, root optional: a live feed of apps going online and settings they change, a terminal, firewall, log, settings."
+      }
+    },
     "codercat346/hex-nest": {
       "name": "hex nest",
       "description": "跟随主题的命令面板，下方是龙巢风格的六边形巢穴：拖动启动应用，切换模式可缩放和平移。基于 druspect 的 Hex Command。",
@@ -4554,6 +4634,14 @@
       "source": {
         "name": "voice full",
         "description": "A whole home page to talk to your agent: tap anywhere to open the built-in voice screen"
+      }
+    },
+    "pasqone/pixel-clock": {
+      "name": "像素时钟",
+      "description": "底部的大号像素时钟 (HH:mm:ss)，小像素字体显示星期和日期，还有电话、短信、相机和浏览器。轻点时钟打开闹钟，轻点日期打开日历。",
+      "source": {
+        "name": "pixel-clock",
+        "description": "A big pixel-art clock (HH:mm:ss) along the bottom, the weekday and date in a small pixel font, and phone, messages, camera and browser. Tap the clock for alarms, the date for the calendar."
       }
     },
     "paulohfs/leitor": {

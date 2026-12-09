@@ -120,6 +120,14 @@
         "description": "Pixel-terminal daily smoke tracker with animated ember sprite, smoke-free timer, 7/14-day pixel chart, and daily timestamp log"
       }
     },
+    "alexrodving/news": {
+      "name": "berita",
+      "description": "Judul berita dari feed RSS Rusia: ubin dengan judul terbaru dan daftar layar penuh dengan pilihan feed",
+      "source": {
+        "name": "news",
+        "description": "Headlines from Russian RSS feeds: a tile with the latest titles and a full-screen list with feed switching"
+      }
+    },
     "allapknoafk/arch-wiki": {
       "name": "arch wiki",
       "description": "Arch Wiki di sakumu, offline. Jelajahi topik atau cari di salinan lokal.",
@@ -374,6 +382,14 @@
       "source": {
         "name": "verse",
         "description": "Now playing with synchronized lyrics from lrclib.net: cover art, track, artist, progress, controls, the line being sung, and a full-screen player."
+      }
+    },
+    "brunozer0/cinearchive-recently-watched": {
+      "name": "CineArchive — baru ditonton",
+      "description": "Tiga film terakhir yang kamu catat di Letterboxd, dari feed RSS publiknya.",
+      "source": {
+        "name": "CineArchive — Recently Watched",
+        "description": "Your last three films logged on Letterboxd, from its public RSS feed."
       }
     },
     "bryanperdana/retro-amp": {
@@ -694,6 +710,14 @@
       "source": {
         "name": "week",
         "description": "Your week: a week strip, the day as a fitted timeline, now and next, and an agenda. Works from the phone's calendars; sign in to Google for Tasks and past events."
+      }
+    },
+    "flaviojmendes/caffeine": {
+      "name": "kafein",
+      "description": "Pelacak kafein dengan waktu paruh pribadi berdasarkan jenis kelamin, tinggi, berat, dan usia, pencatatan cepat kopi dan minuman energi, serta kurva peluruhan langsung.",
+      "source": {
+        "name": "caffeine",
+        "description": "Caffeine tracker with personalized half-life based on gender, height, weight and age, quick coffee & energy drink logging, and live decay curve."
       }
     },
     "fortrest-jr/music-remote": {
@@ -1840,6 +1864,14 @@
         "description": "How much room this phone really has left, from the kernel: available RAM over the last ten minutes, swap, reclaimable cache, and the biggest process. Tap for the top ten and a stop button."
       }
     },
+    "mola-maker/code-profile": {
+      "name": "profil kode",
+      "description": "Kartu profil GitHub bergaya piksel dengan statistik langsung, repositori teratas, dan pengganti nama pengguna",
+      "source": {
+        "name": "code profile",
+        "description": "Pixel-styled GitHub profile card with live stats, top repositories and username switcher"
+      }
+    },
     "moustaphawaguihh-hue/lights-out": {
       "name": "lights out",
       "description": "Puzzle Lights Out. Ketuk lampu untuk membaliknya beserta tetangganya sampai semua lampu padam",
@@ -1854,6 +1886,14 @@
       "source": {
         "name": "script-launcher",
         "description": "A launcher widget for shell scripts"
+      }
+    },
+    "mrx-arafat/feed-gate": {
+      "name": "gerbang feed",
+      "description": "Buka Instagram hanya lewat ini: 10 kali sehari, pengingat tiap 10 menit tentang waktu yang terbuang, hal lebih baik untuk dilakukan, dan teman piksel yang bersorak saat kamu menghapus aplikasinya",
+      "source": {
+        "name": "feed gate",
+        "description": "Open Instagram only through this: 10 opens a day, a nudge every 10 minutes with the time it costs, better things to do, and a pixel buddy that cheers once you delete the app"
       }
     },
     "mtolhuys/amp": {
@@ -2030,6 +2070,14 @@
       "source": {
         "name": "spotify",
         "description": "Spotify player with a compact home tile and a full-screen local favorites list."
+      }
+    },
+    "paelsam/manga-stats": {
+      "name": "statistik manga",
+      "description": "Statistik baca manga dari cadangan Mihon (.tachibk): bab dibaca, waktu baca, aktivitas 14 hari, rentetan, bacaan terbaru, dan seri teratas",
+      "source": {
+        "name": "manga stats",
+        "description": "Manga reading stats from Mihon backups (.tachibk): chapters read, reading time, 14-day activity, streaks, recent reads, and top series"
       }
     },
     "palvenok/app-folder": {
@@ -3034,10 +3082,10 @@
     },
     "thamaago/radio": {
       "name": "radio",
-      "description": "Pemutar radio internet mandiri dengan judul lagu ICY langsung, stasiun yang bisa dicari, preset sendiri, dan alarm radio terjadwal dengan volume naik perlahan",
+      "description": "Studio radio dunia mandiri dengan 40.000+ stasiun per negara dan genre, dial FM, lagu ICY langsung, preset sendiri, dan Alarm Radio dengan fade-in",
       "source": {
         "name": "radio",
-        "description": "Standalone internet radio player with live ICY tracks, searchable stations, custom presets, and a scheduled Radio Alarm with smooth fade-in"
+        "description": "Standalone world radio studio with 40,000+ stations by country & genre, FM tuner dial, live ICY tracks, custom presets, and fade-in Radio Alarm"
       }
     },
     "thedavidcoen/cursor-plan": {
@@ -3520,6 +3568,22 @@
         "description": "Local and public IP, network name, gateway, DNS and live upload/download speed. Tap an IP to copy it; open the screen for every detail and to name your Wi-Fi network."
       }
     },
+    "zukirugraphic/hiragana": {
+      "name": "hiragana",
+      "description": "Tabel gojūon hiragana dengan romaji; ketuk untuk kana bersuara dan yōon",
+      "source": {
+        "name": "hiragana",
+        "description": "Hiragana gojūon chart with romaji; tap for voiced kana and yōon"
+      }
+    },
+    "zukirugraphic/katakana": {
+      "name": "katakana",
+      "description": "Tabel gojūon katakana dengan romaji; ketuk untuk kana bersuara dan yōon",
+      "source": {
+        "name": "katakana",
+        "description": "Katakana gojūon chart with romaji; tap for voiced kana and yōon"
+      }
+    },
     "zyanmd/currency": {
       "name": "kurs",
       "description": "Kurs mata uang & perbandingan forex global dengan grafik live transparan",
@@ -3608,6 +3672,14 @@
       "source": {
         "name": "Glass Happiness",
         "description": "A falling-sand terrarium: pour gravel, charcoal, perlite and soil, rake it level, water it and grow humidity-loving plants by a window with a day and night"
+      }
+    },
+    "brunozer0/cinearchive": {
+      "name": "CineArchive",
+      "description": "Perpustakaan film pribadimu dari feed RSS publik Letterboxd: film terbaru, rak, double feature, catatan harian, dan statistik.",
+      "source": {
+        "name": "CineArchive",
+        "description": "Your personal film library from your public Letterboxd RSS feed: recent films, shelves, double features, diary and stats."
       }
     },
     "cuggewii2-88/kosakata": {
@@ -4268,6 +4340,14 @@
         "description": "Islamic home screen face with multi-tab prayer times, prayer habit tracker, verse of the day, hadith of the day, weather, notifications, pinnable apps, and full localization"
       }
     },
+    "allapknoafk/glass-system": {
+      "name": "glass system",
+      "description": "Pusat kontrol kaca lewat ADB, root opsional: feed langsung aplikasi yang online dan pengaturan yang mereka ubah, terminal, firewall, log, pengaturan.",
+      "source": {
+        "name": "glass system",
+        "description": "Glass control center over ADB, root optional: a live feed of apps going online and settings they change, a terminal, firewall, log, settings."
+      }
+    },
     "codercat346/hex-nest": {
       "name": "hex nest",
       "description": "Dek perintah yang mengikuti tema di atas sarang heks ala Dragon: seret untuk meluncurkan, ganti mode untuk zoom dan geser. Berdasarkan Hex Command karya druspect.",
@@ -4554,6 +4634,14 @@
       "source": {
         "name": "voice full",
         "description": "A whole home page to talk to your agent: tap anywhere to open the built-in voice screen"
+      }
+    },
+    "pasqone/pixel-clock": {
+      "name": "jam piksel",
+      "description": "Jam piksel besar (HH:mm:ss) di bagian bawah, hari dan tanggal dalam font piksel kecil, serta telepon, pesan, kamera, dan browser. Ketuk jam untuk alarm, tanggal untuk kalender.",
+      "source": {
+        "name": "pixel-clock",
+        "description": "A big pixel-art clock (HH:mm:ss) along the bottom, the weekday and date in a small pixel font, and phone, messages, camera and browser. Tap the clock for alarms, the date for the calendar."
       }
     },
     "paulohfs/leitor": {

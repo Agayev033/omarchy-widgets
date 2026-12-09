@@ -120,6 +120,14 @@
         "description": "Pixel-terminal daily smoke tracker with animated ember sprite, smoke-free timer, 7/14-day pixel chart, and daily timestamp log"
       }
     },
+    "alexrodving/news": {
+      "name": "noticias",
+      "description": "Titulares de feeds RSS rusos: un mosaico con los últimos títulos y una lista a pantalla completa para cambiar de feed",
+      "source": {
+        "name": "news",
+        "description": "Headlines from Russian RSS feeds: a tile with the latest titles and a full-screen list with feed switching"
+      }
+    },
     "allapknoafk/arch-wiki": {
       "name": "arch wiki",
       "description": "La Arch Wiki en tu bolsillo, sin conexión. Explora temas o busca en la copia local.",
@@ -374,6 +382,14 @@
       "source": {
         "name": "verse",
         "description": "Now playing with synchronized lyrics from lrclib.net: cover art, track, artist, progress, controls, the line being sung, and a full-screen player."
+      }
+    },
+    "brunozer0/cinearchive-recently-watched": {
+      "name": "CineArchive — vistas recientemente",
+      "description": "Tus tres últimas películas registradas en Letterboxd, desde su feed RSS público.",
+      "source": {
+        "name": "CineArchive — Recently Watched",
+        "description": "Your last three films logged on Letterboxd, from its public RSS feed."
       }
     },
     "bryanperdana/retro-amp": {
@@ -694,6 +710,14 @@
       "source": {
         "name": "week",
         "description": "Your week: a week strip, the day as a fitted timeline, now and next, and an agenda. Works from the phone's calendars; sign in to Google for Tasks and past events."
+      }
+    },
+    "flaviojmendes/caffeine": {
+      "name": "cafeína",
+      "description": "Registro de cafeína con vida media personalizada según sexo, altura, peso y edad, registro rápido de café y bebidas energéticas, y curva de eliminación en vivo.",
+      "source": {
+        "name": "caffeine",
+        "description": "Caffeine tracker with personalized half-life based on gender, height, weight and age, quick coffee & energy drink logging, and live decay curve."
       }
     },
     "fortrest-jr/music-remote": {
@@ -1840,6 +1864,14 @@
         "description": "How much room this phone really has left, from the kernel: available RAM over the last ten minutes, swap, reclaimable cache, and the biggest process. Tap for the top ten and a stop button."
       }
     },
+    "mola-maker/code-profile": {
+      "name": "perfil de código",
+      "description": "Tarjeta de perfil de GitHub estilo píxel con estadísticas en vivo, repositorios destacados y cambio de usuario",
+      "source": {
+        "name": "code profile",
+        "description": "Pixel-styled GitHub profile card with live stats, top repositories and username switcher"
+      }
+    },
     "moustaphawaguihh-hue/lights-out": {
       "name": "apaga las luces",
       "description": "El puzle Lights Out. Toca una luz para cambiarla junto con sus vecinas hasta que todas estén apagadas",
@@ -1854,6 +1886,14 @@
       "source": {
         "name": "script-launcher",
         "description": "A launcher widget for shell scripts"
+      }
+    },
+    "mrx-arafat/feed-gate": {
+      "name": "puerta del feed",
+      "description": "Abre Instagram solo desde aquí: 10 veces al día, un aviso cada 10 minutos con el tiempo que cuesta, mejores cosas que hacer y un amigo pixelado que celebra cuando borras la app",
+      "source": {
+        "name": "feed gate",
+        "description": "Open Instagram only through this: 10 opens a day, a nudge every 10 minutes with the time it costs, better things to do, and a pixel buddy that cheers once you delete the app"
       }
     },
     "mtolhuys/amp": {
@@ -2030,6 +2070,14 @@
       "source": {
         "name": "spotify",
         "description": "Spotify player with a compact home tile and a full-screen local favorites list."
+      }
+    },
+    "paelsam/manga-stats": {
+      "name": "estadísticas de manga",
+      "description": "Estadísticas de lectura de manga desde copias de Mihon (.tachibk): capítulos leídos, tiempo de lectura, actividad de 14 días, rachas, lecturas recientes y series principales",
+      "source": {
+        "name": "manga stats",
+        "description": "Manga reading stats from Mihon backups (.tachibk): chapters read, reading time, 14-day activity, streaks, recent reads, and top series"
       }
     },
     "palvenok/app-folder": {
@@ -3034,10 +3082,10 @@
     },
     "thamaago/radio": {
       "name": "radio",
-      "description": "Reproductor de radio por internet independiente con pistas ICY en directo, emisoras con búsqueda, favoritas propias y un radiodespertador con entrada suave",
+      "description": "Estudio de radio mundial con más de 40.000 emisoras por país y género, dial FM, pistas ICY en vivo, favoritos propios y despertador de radio con fundido",
       "source": {
         "name": "radio",
-        "description": "Standalone internet radio player with live ICY tracks, searchable stations, custom presets, and a scheduled Radio Alarm with smooth fade-in"
+        "description": "Standalone world radio studio with 40,000+ stations by country & genre, FM tuner dial, live ICY tracks, custom presets, and fade-in Radio Alarm"
       }
     },
     "thedavidcoen/cursor-plan": {
@@ -3520,6 +3568,22 @@
         "description": "Local and public IP, network name, gateway, DNS and live upload/download speed. Tap an IP to copy it; open the screen for every detail and to name your Wi-Fi network."
       }
     },
+    "zukirugraphic/hiragana": {
+      "name": "hiragana",
+      "description": "Tabla gojūon de hiragana con romaji; toca para ver kana sonoros y yōon",
+      "source": {
+        "name": "hiragana",
+        "description": "Hiragana gojūon chart with romaji; tap for voiced kana and yōon"
+      }
+    },
+    "zukirugraphic/katakana": {
+      "name": "katakana",
+      "description": "Tabla gojūon de katakana con romaji; toca para ver kana sonoros y yōon",
+      "source": {
+        "name": "katakana",
+        "description": "Katakana gojūon chart with romaji; tap for voiced kana and yōon"
+      }
+    },
     "zyanmd/currency": {
       "name": "divisa",
       "description": "Tipos de cambio y comparativas de divisas mundiales con un gráfico en vivo y transparente. En indonesio",
@@ -3608,6 +3672,14 @@
       "source": {
         "name": "Glass Happiness",
         "description": "A falling-sand terrarium: pour gravel, charcoal, perlite and soil, rake it level, water it and grow humidity-loving plants by a window with a day and night"
+      }
+    },
+    "brunozer0/cinearchive": {
+      "name": "CineArchive",
+      "description": "Tu filmoteca personal desde tu feed RSS público de Letterboxd: películas recientes, estantes, sesiones dobles, diario y estadísticas.",
+      "source": {
+        "name": "CineArchive",
+        "description": "Your personal film library from your public Letterboxd RSS feed: recent films, shelves, double features, diary and stats."
       }
     },
     "cuggewii2-88/kosakata": {
@@ -4268,6 +4340,14 @@
         "description": "Islamic home screen face with multi-tab prayer times, prayer habit tracker, verse of the day, hadith of the day, weather, notifications, pinnable apps, and full localization"
       }
     },
+    "allapknoafk/glass-system": {
+      "name": "glass system",
+      "description": "Centro de control de cristal por ADB, root opcional: un feed en vivo de apps que se conectan y ajustes que cambian, terminal, firewall, registro y ajustes.",
+      "source": {
+        "name": "glass system",
+        "description": "Glass control center over ADB, root optional: a live feed of apps going online and settings they change, a terminal, firewall, log, settings."
+      }
+    },
     "codercat346/hex-nest": {
       "name": "hex nest",
       "description": "Un panel de mando que sigue el tema, sobre un nido hexagonal estilo Dragon: arrastra para abrir, cambia de modo para hacer zoom y desplazarte. Basado en Hex Command de druspect.",
@@ -4554,6 +4634,14 @@
       "source": {
         "name": "voice full",
         "description": "A whole home page to talk to your agent: tap anywhere to open the built-in voice screen"
+      }
+    },
+    "pasqone/pixel-clock": {
+      "name": "reloj píxel",
+      "description": "Un gran reloj pixelado (HH:mm:ss) abajo, el día y la fecha en una pequeña fuente píxel, y teléfono, mensajes, cámara y navegador. Toca el reloj para alarmas y la fecha para el calendario.",
+      "source": {
+        "name": "pixel-clock",
+        "description": "A big pixel-art clock (HH:mm:ss) along the bottom, the weekday and date in a small pixel font, and phone, messages, camera and browser. Tap the clock for alarms, the date for the calendar."
       }
     },
     "paulohfs/leitor": {
