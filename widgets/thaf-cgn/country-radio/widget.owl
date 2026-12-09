@@ -1,11 +1,11 @@
-widget "hpr-radio" {
+widget "country radio" {
   size: 4x2
   minSize: 3x2
-  meta { description: "Heartland Public Radio: classic country, Christmas and bluegrass gospel streams with the current song, in the background"; version: "1.0"; license: "MIT"; category: "media"; owl: 19 }
+  meta { description: "Heartland Public Radio: classic country, Christmas and bluegrass gospel streams with the current song, in the background"; version: "1.0.1"; license: "MIT"; category: "media"; owl: 19 }
   fps: playing ? 10 : 1
 
   // mpg123 plays the MP3 streams (mpv and ffmpeg need bubblewrap, which can't run here) through the launcher's PulseAudio.
-  requires { pacman: ["mpg123", "libpulse", "util-linux", "coreutils", "grep", "bash", "curl"] }
+  requires { pacman: ["mpg123", "libpulse", "util-linux", "coreutils", "grep", "bash"] }
 
   // Prints the channel number while the player runs, else 0. A tap refreshes it at once.
   source alive = cmd('d=~/.cache/hpr-radio; p=$(cat $d/pid 2>/dev/null); [ -n "$p" ] && kill -0 $p 2>/dev/null && cat $d/chan || echo 0') every 20s
