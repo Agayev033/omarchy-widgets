@@ -6,7 +6,7 @@ face "glass system" {
   // and a firewall, the log with every setting any app changed (and an undo), and the power tools: the ADB link, tools
   // by group, root and Shizuku. Android's own readings need no setup; changes go over ADB to the phone itself, on a port
   // you pick, and root can lock that port so nothing else reaches it. Colors, corners and the font are the launcher's.
-  meta { description: "Glass control center over ADB, root optional: a live feed of apps going online and settings they change, a terminal, firewall, log, settings."; version: "5.7"; license: "MIT"; category: "system"; owl: 24 }
+  meta { description: "Glass control center over ADB, root optional: a live feed of apps going online and settings they change, a terminal, firewall, log, settings."; version: "5.7.1"; license: "MIT"; category: "system"; owl: 24 }
   statusBar: !(tab == "shell" && full)
   fps: glow ? 30 : !rolling ? 1 : modes.saver ? 6 : 20
   requires { pacman: ["android-tools", "iproute2", "jq", "gawk", "python"] }
@@ -253,6 +253,7 @@ face "glass system" {
   // to ADB only once the user has linked it here (LO=1).
   source phone = cmd("P=${int(P)} LO=${int(linkOn ? 1 : 0)}\n" + """
     D=127.0.0.1:$P
+    [ "$LO" = 1 ] || { echo '{"link":false}'; exit 0; }
     alive() { timeout 4 adb -s $D shell true >/dev/null 2>&1; }
     alive || { [ "$LO" = 1 ] && timeout 4 adb connect $D >/dev/null 2>&1; alive; } || { echo '{"link":false}'; exit 0; }
     timeout 20 adb -s $D shell sh 2>/dev/null <<'EOF' | tr -d '\r' | jq -Rsc '
