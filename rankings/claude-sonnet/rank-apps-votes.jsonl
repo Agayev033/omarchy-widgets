@@ -1088,3 +1088,13 @@
 {"a": "brunozer0/cinearchive", "b": "simonschubert/sprocket-park", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 45, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
 {"a": "brunozer0/cinearchive", "b": "simonschubert/gemblade", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 45, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
 {"a": "brunozer0/cinearchive", "b": "simonschubert/skyline-bay", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 45, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
+{"a": "simonschubert/pixel-quest", "b": "dgtwt/peg-pop-color-blindness-test", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 46, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "simonschubert/pixel-quest", "b": "simonschubert/warp-tube", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 46, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "simonschubert/pixel-quest", "b": "simonschubert/kart-kingdom", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 46, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "simonschubert/pixel-quest", "b": "bashln/mahjong", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 46, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "simonschubert/pixel-quest", "b": "simonschubert/fireteam", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 46, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "simonschubert/pixel-quest", "b": "simonschubert/pixel-park", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 46, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "simonschubert/pixel-quest", "b": "simonschubert/skyline-bay", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "B"}, "round": 46, "model": "claude-sonnet", "looks": 0.0, "useful": 0.5}
+{"a": "simonschubert/pixel-quest", "b": "simonschubert/climbing", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 46, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "simonschubert/pixel-quest", "b": "simonschubert/hn", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "A"}, "round": 46, "model": "claude-sonnet", "looks": 1.0, "useful": 0.5}
+{"a": "simonschubert/pixel-quest", "b": "simonschubert/pixel-pinball", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 46, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
