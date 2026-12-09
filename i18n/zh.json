@@ -1872,6 +1872,14 @@
         "description": "How much room this phone really has left, from the kernel: available RAM over the last ten minutes, swap, reclaimable cache, and the biggest process. Tap for the top ten and a stop button."
       }
     },
+    "mola-maker/aurora-moon": {
+      "name": "极光月亮",
+      "description": "鲜活的像素风极光月亮：本机上有 Kimi 会话工作时极光流动更快，空闲时归于平静。点按打开",
+      "source": {
+        "name": "aurora moon",
+        "description": "Living pixel-art aurora moon that flows faster while a Kimi session works on this machine and calms when idle. Tap to open"
+      }
+    },
     "mola-maker/code-profile": {
       "name": "代码档案",
       "description": "像素风 GitHub 个人资料卡，含实时统计、热门仓库和用户名切换",
@@ -2118,6 +2126,22 @@
       "source": {
         "name": "forest pets",
         "description": "Forest companions. Tap or swipe to launch the ball. Open the gear to choose pets."
+      }
+    },
+    "pedroeliascs/chats": {
+      "name": "对话",
+      "description": "你与 Claude Code、Codex 和 opencode 的对话：共有多少、哪些正在进行，以及每个问了什么。点按即可在终端中继续。",
+      "source": {
+        "name": "chats",
+        "description": "Your chats with Claude Code, Codex and opencode: how many there are, which are live, and what was asked in each. A tap resumes one in a terminal."
+      }
+    },
+    "pedroeliascs/terminals": {
+      "name": "终端",
+      "description": "由 tmux 保持运行的终端会话：点按即可回到上次离开的地方，程序仍在运行。显示每个会话在运行什么、位于何处。",
+      "source": {
+        "name": "terminals",
+        "description": "Your terminal sessions, kept alive by tmux: a tap reopens one where you left it, with its program still running. Shows what each one is running and where."
       }
     },
     "petllama/gestures": {
@@ -4698,6 +4722,14 @@
       "source": {
         "name": "leitor",
         "description": "An e-reader for technical books in PDF and EPUB: instant page turns, inline diagrams with zoom, adjustable font and theme (auto, dark, sepia, light) and progress saved per book"
+      }
+    },
+    "pedroeliascs/ai-hub": {
+      "name": "ai 中心",
+      "description": "为编程智能体准备的主页：今日消耗的 token、点按即可继续的对话，以及等待重新打开的 tmux 终端。",
+      "source": {
+        "name": "ai hub",
+        "description": "A home page for your coding agents: tokens spent today, the chats you can resume with a tap, and the tmux terminals waiting to be reopened."
       }
     },
     "petrzpav/snow-globe": {

@@ -1872,6 +1872,14 @@
         "description": "How much room this phone really has left, from the kernel: available RAM over the last ten minutes, swap, reclaimable cache, and the biggest process. Tap for the top ten and a stop button."
       }
     },
+    "mola-maker/aurora-moon": {
+      "name": "luna de aurora",
+      "description": "Luna pixel art viva con una aurora que fluye más rápido mientras una sesión de Kimi trabaja en este equipo y se calma en reposo. Toca para abrir",
+      "source": {
+        "name": "aurora moon",
+        "description": "Living pixel-art aurora moon that flows faster while a Kimi session works on this machine and calms when idle. Tap to open"
+      }
+    },
     "mola-maker/code-profile": {
       "name": "perfil de código",
       "description": "Tarjeta de perfil de GitHub estilo píxel con estadísticas en vivo, repositorios destacados y cambio de usuario",
@@ -2118,6 +2126,22 @@
       "source": {
         "name": "forest pets",
         "description": "Forest companions. Tap or swipe to launch the ball. Open the gear to choose pets."
+      }
+    },
+    "pedroeliascs/chats": {
+      "name": "chats",
+      "description": "Tus chats con Claude Code, Codex y opencode: cuántos hay, cuáles están activos y qué se preguntó en cada uno. Un toque retoma uno en una terminal.",
+      "source": {
+        "name": "chats",
+        "description": "Your chats with Claude Code, Codex and opencode: how many there are, which are live, and what was asked in each. A tap resumes one in a terminal."
+      }
+    },
+    "pedroeliascs/terminals": {
+      "name": "terminales",
+      "description": "Tus sesiones de terminal, mantenidas vivas por tmux: un toque reabre una donde la dejaste, con su programa aún en marcha. Muestra qué ejecuta cada una y dónde.",
+      "source": {
+        "name": "terminals",
+        "description": "Your terminal sessions, kept alive by tmux: a tap reopens one where you left it, with its program still running. Shows what each one is running and where."
       }
     },
     "petllama/gestures": {
@@ -4698,6 +4722,14 @@
       "source": {
         "name": "leitor",
         "description": "An e-reader for technical books in PDF and EPUB: instant page turns, inline diagrams with zoom, adjustable font and theme (auto, dark, sepia, light) and progress saved per book"
+      }
+    },
+    "pedroeliascs/ai-hub": {
+      "name": "centro de ia",
+      "description": "Una página de inicio para tus agentes de código: tokens gastados hoy, los chats que retomas con un toque y las terminales tmux esperando a reabrirse.",
+      "source": {
+        "name": "ai hub",
+        "description": "A home page for your coding agents: tokens spent today, the chats you can resume with a tap, and the tmux terminals waiting to be reopened."
       }
     },
     "petrzpav/snow-globe": {
