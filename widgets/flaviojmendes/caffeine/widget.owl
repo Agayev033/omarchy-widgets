@@ -5,7 +5,7 @@ widget "caffeine" {
   meta {
     owl: 23
     description: "Caffeine tracker with personalized half-life based on gender, height, weight and age, quick coffee & energy drink logging, and live decay curve."
-    version: "1.0"
+    version: "1.0.1"
     license: "MIT"
     category: "productivity"
   }
@@ -131,8 +131,8 @@ widget "caffeine" {
     {name: "Coffee", kind: "coffee", mg: 95, sub: "240 ml cup"},
     {name: "Double Latte", kind: "coffee", mg: 130, sub: "2 shots"},
     {name: "Cold Brew", kind: "coffee", mg: 180, sub: "350 ml"},
-    {name: "Red Bull", kind: "energy", mg: 80, sub: "250 ml can"},
-    {name: "Monster Energy", kind: "energy", mg: 160, sub: "500 ml can"},
+    {name: "Energy can", kind: "energy", mg: 80, sub: "250 ml"},
+    {name: "Large energy can", kind: "energy", mg: 160, sub: "500 ml"},
     {name: "Strong Energy", kind: "energy", mg: 200, sub: "high caf"},
     {name: "Green Tea", kind: "tea", mg: 35, sub: "240 ml cup"}
   ]
@@ -389,7 +389,7 @@ widget "caffeine" {
           }
         }
         Text {
-          text: wide ? "+ monster 160" : "+ monster"
+          text: wide ? "+ energy 160" : "+ energy"
           style: small
           align: center
           weight: 1
@@ -402,7 +402,7 @@ widget "caffeine" {
           maxLines: 1
           onTap: {
             haptic("light")
-            let entry = {id: nextId, name: "Monster Energy", kind: "energy", mg: 160, t: tNow}
+            let entry = {id: nextId, name: "Large energy can", kind: "energy", mg: 160, t: tNow}
             nextId = nextId + 1
             drinks = ([entry] + drinks.filter(d => tNow - d.t <= 172800)).take(40)
           }
@@ -1012,7 +1012,7 @@ widget "caffeine" {
 
               Input {
                 text: customName
-                placeholder: "drink name (e.g. Monster Ultra)"
+                placeholder: "drink name (e.g. energy shot)"
                 onChange: customName = value
               }
 
