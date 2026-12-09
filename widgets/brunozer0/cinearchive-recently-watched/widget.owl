@@ -1,5 +1,5 @@
 widget "CineArchive — Recently Watched" {
-  meta { owl: 19; version: "1.1"; license: "MIT"; category: "media"; description: "As últimas três sessões registradas no Letterboxd." }
+  meta { owl: 19; version: "1.2"; license: "MIT"; category: "media"; description: "Your last three films logged on Letterboxd, from its public RSS feed." }
   size: 6x4
   minSize: 3x3
   padding: 0
@@ -7,7 +7,7 @@ widget "CineArchive — Recently Watched" {
   onTap: screen()
 
   state language = "" persist
-  let english = language == "en" || (language == "" && lang() == "en")
+  let english = language == "en" || (language == "" && !startsWith(lang(), "pt"))
   let syncDateFormat = english ? "MM/dd HH:mm" : "dd/MM HH:mm"
   let pt = {
     cached: "Cache de",

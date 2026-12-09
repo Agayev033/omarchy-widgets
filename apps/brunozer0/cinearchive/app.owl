@@ -1,5 +1,5 @@
 app "CineArchive" {
-  meta { owl: 24; version: "1.4"; license: "MIT"; category: "media"; description: "Sua cinemateca pessoal a partir do RSS público do Letterboxd." }
+  meta { owl: 24; version: "1.5"; license: "MIT"; category: "media"; description: "Your personal film library from your public Letterboxd RSS feed: recent films, shelves, double features, diary and stats." }
   title: ""
   icon: """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
     <rect width="256" height="256" rx="45" fill="#191714"/>
@@ -33,10 +33,11 @@ app "CineArchive" {
   onBack: { selected = null; spoilers = false; managingShelves = false }
 
   state language = "" persist
-  let english = language == "en" || (language == "" && lang() == "en")
+  let english = language == "en" || (language == "" && !startsWith(lang(), "pt"))
   let diaryDateFormat = english ? "MM/dd/yyyy" : "dd/MM/yyyy"
   let syncDateFormat = english ? "MM/dd HH:mm" : "dd/MM HH:mm"
   let pt = {
+    tagline: "Sua cinemateca pessoal",
     cached: "Cache de",
     waiting: "Aguardando sincronização",
     unavailable: "Feed indisponível. Confira o username e se o perfil é público.",
@@ -130,6 +131,7 @@ app "CineArchive" {
     rewatch35: "Rever em 35 mm"
   }
   let en = {
+    tagline: "Your Personal Cinematheque",
     cached: "Cached on",
     waiting: "Waiting to sync",
     unavailable: "Feed unavailable. Check the username and make sure the profile is public.",
@@ -436,7 +438,7 @@ app "CineArchive" {
       Column {
         fill: width; padding: [16, 12]; gap: 4
         Text { text: "CineArchive"; font: serif; fontWeight: 700; letterSpacing: -0.7; fontSize: 37; color: cream }
-        Text { text: "Your Personal Cinematheque"; font: serif; italic: true; fontSize: 15; color: cream }
+        Text { text: ui.tagline; font: serif; italic: true; fontSize: 15; color: cream }
       }
     }
     Spacer { fill: width; height: 1; background: gold }
