@@ -1,5 +1,5 @@
 widget "aurora moon" {
-  meta { owl: 19; description: "Living pixel-art aurora moon that flows faster while a Kimi session works on this machine and calms when idle. Tap to open"; version: "1.0"; license: "MIT"; category: "fun" }
+  meta { owl: 19; description: "Living pixel-art aurora moon that flows faster while a Kimi session works on this machine and calms when idle. Tap to open"; version: "1.0.1"; license: "MIT"; category: "fun" }
 
   size: 3x3
   minSize: 2x2
@@ -14,12 +14,14 @@ widget "aurora moon" {
   source now = clock every 1s
 
   // One sample: how many Kimi sessions run, when the oldest started, how many
-  // tool children they have right now, and their CPU over the 1.5 s the sample
-  // takes (percent of one core). Every 3 s: tool runs are short, and a 5 s
-  // tick often lands between them.
+  // tool children they have right now, and the CPU ticks they have used so far.
+  // Their CPU share comes from this sample and the one before (prev), so the
+  // command never waits. Every 3 s: tool runs are short, and a 5 s tick often
+  // lands between them.
   source sess = cmd("""
     bt=$(awk '/^btime/{print $2}' /proc/stat)
     hz=$(getconf CLK_TCK)
+    up=$(awk '{printf "%d", $1 * 100}' /proc/uptime)
     pids=$(pgrep -x kimi-code || pgrep -x kimi)
     n=0; start=0; kids=0; ticks=0
     for pid in $pids; do
@@ -31,31 +33,24 @@ widget "aurora moon" {
       kids=$((kids + $(pgrep -P $pid | wc -l)))
       ticks=$((ticks + $(awk '{print $14 + $15}' /proc/$pid/stat)))
     done
-    sleep 1.5
-    left=0; ticks2=0
-    for pid in $pids; do
-      [ -r /proc/$pid/stat ] || continue
-      left=$((left + 1))
-      ticks2=$((ticks2 + $(awk '{print $14 + $15}' /proc/$pid/stat)))
-    done
-    busy=0
-    if [ $left -gt 0 ]; then busy=$(( (ticks2 - ticks) * 100 / (3 * hz / 2) )); fi
-    if [ $busy -lt 0 ]; then busy=0; fi
-    printf '{"n":%d,"start":%d,"kids":%d,"busy":%d}\n' $n $start $kids $busy
+    printf '{"n":%d,"start":%d,"kids":%d,"ticks":%d,"hz":%d,"up":%d}\n' $n $start $kids $ticks $hz $up
   """) every 3s json
+
+  // CPU of the sessions since the last sample, in percent of one core. A change
+  // in the session count makes the tick totals incomparable, so that sample reads 0.
+  let was = prev(sess)
+  let busy = sess == null || was == null || was.n != sess.n || sess.up <= was.up ? 0 : max(0, (sess.ticks - was.ticks) * 10000 / sess.hz / (sess.up - was.up))
 
   state lastHot = 0 persist   // last Unix time a sample caught Kimi mid-work
 
-  on sess {
-    if sess != null && (sess.kids > 0 || sess.busy >= 15) { lastHot = now }
-  }
+  let hot = sess != null && (sess.kids > 0 || busy >= 15)
+  on hot { lastHot = now }
 
   let active = sess != null && sess.n > 0
-  let hot = sess != null && (sess.kids > 0 || sess.busy >= 15)
   // A sample every 3 s blinks over short tasks: stay "working" a while after
   // the last hot one.
   let working = active && (hot || now - lastHot < 12)
-  let thinking = active && !working && sess.busy >= 8
+  let thinking = active && !working && busy >= 8
   // 0 off, 1 idle, 2 thinking, 3 working
   let level = !active ? 0 : working ? 3 : thinking ? 2 : 1
 
