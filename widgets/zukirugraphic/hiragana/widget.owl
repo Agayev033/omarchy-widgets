@@ -1,0 +1,213 @@
+widget "hiragana" {
+  meta { owl: 10; description: "Hiragana gojūon chart with romaji; tap for voiced kana and yōon"; version: "1.1"; license: "MIT" }
+  size: 6x4
+  minSize: 3x2
+  padding: 8
+
+  // The whole chart is on the tile; a tap opens the full one with voiced kana and yōon.
+  onTap: screen()
+
+  // Type follows the tile: a 6x4 panel fits all eleven rows; a smaller one scrolls.
+  let ks = clamp((tileHeight ?? 734) / 23, 12, 40)
+  let rs = clamp(ks * 0.46, 7, 18)
+  let hs = clamp(ks * 0.85, 13, 30)
+
+  // Rows of the gojūon: five cells under a/i/u/e/o. Empty cells keep the chart's
+  // gaps (yi, ye, wi, wu, we), and ん/ン has its own row.
+  let rows = [
+    { c: [
+      {c: "あ", r: "a"}, {c: "い", r: "i"}, {c: "う", r: "u"}, {c: "え", r: "e"}, {c: "お", r: "o"}
+    ]},
+    { c: [
+      {c: "か", r: "ka"}, {c: "き", r: "ki"}, {c: "く", r: "ku"}, {c: "け", r: "ke"}, {c: "こ", r: "ko"}
+    ]},
+    { c: [
+      {c: "さ", r: "sa"}, {c: "し", r: "shi"}, {c: "す", r: "su"}, {c: "せ", r: "se"}, {c: "そ", r: "so"}
+    ]},
+    { c: [
+      {c: "た", r: "ta"}, {c: "ち", r: "chi"}, {c: "つ", r: "tsu"}, {c: "て", r: "te"}, {c: "と", r: "to"}
+    ]},
+    { c: [
+      {c: "な", r: "na"}, {c: "に", r: "ni"}, {c: "ぬ", r: "nu"}, {c: "ね", r: "ne"}, {c: "の", r: "no"}
+    ]},
+    { c: [
+      {c: "は", r: "ha"}, {c: "ひ", r: "hi"}, {c: "ふ", r: "fu"}, {c: "へ", r: "he"}, {c: "ほ", r: "ho"}
+    ]},
+    { c: [
+      {c: "ま", r: "ma"}, {c: "み", r: "mi"}, {c: "む", r: "mu"}, {c: "め", r: "me"}, {c: "も", r: "mo"}
+    ]},
+    { c: [
+      {c: "や", r: "ya"}, {c: "", r: ""}, {c: "ゆ", r: "yu"}, {c: "", r: ""}, {c: "よ", r: "yo"}
+    ]},
+    { c: [
+      {c: "ら", r: "ra"}, {c: "り", r: "ri"}, {c: "る", r: "ru"}, {c: "れ", r: "re"}, {c: "ろ", r: "ro"}
+    ]},
+    { c: [
+      {c: "わ", r: "wa"}, {c: "", r: ""}, {c: "", r: ""}, {c: "", r: ""}, {c: "を", r: "wo"}
+    ]},
+    { c: [
+      {c: "ん", r: "n"}, {c: "", r: ""}, {c: "", r: ""}, {c: "", r: ""}, {c: "", r: ""}
+    ]},
+  ]
+
+  // Voiced kana: dakuten (g, z, d, b) and handakuten (p).
+  let voiced = [
+    {c: "が", r: "ga"}, {c: "ぎ", r: "gi"}, {c: "ぐ", r: "gu"}, {c: "げ", r: "ge"}, {c: "ご", r: "go"},
+    {c: "ざ", r: "za"}, {c: "じ", r: "ji"}, {c: "ず", r: "zu"}, {c: "ぜ", r: "ze"}, {c: "ぞ", r: "zo"},
+    {c: "だ", r: "da"}, {c: "ぢ", r: "ji"}, {c: "づ", r: "zu"}, {c: "で", r: "de"}, {c: "ど", r: "do"},
+    {c: "ば", r: "ba"}, {c: "び", r: "bi"}, {c: "ぶ", r: "bu"}, {c: "べ", r: "be"}, {c: "ぼ", r: "bo"},
+    {c: "ぱ", r: "pa"}, {c: "ぴ", r: "pi"}, {c: "ぷ", r: "pu"}, {c: "ぺ", r: "pe"}, {c: "ぽ", r: "po"},
+  ]
+
+  // Yōon: a kana with a small ゃ ゅ ょ, three to a row.
+  let yoon = [
+    {c: "きゃ", r: "kya"}, {c: "きゅ", r: "kyu"}, {c: "きょ", r: "kyo"},
+    {c: "しゃ", r: "sha"}, {c: "しゅ", r: "shu"}, {c: "しょ", r: "sho"},
+    {c: "ちゃ", r: "cha"}, {c: "ちゅ", r: "chu"}, {c: "ちょ", r: "cho"},
+    {c: "にゃ", r: "nya"}, {c: "にゅ", r: "nyu"}, {c: "にょ", r: "nyo"},
+    {c: "ひゃ", r: "hya"}, {c: "ひゅ", r: "hyu"}, {c: "ひょ", r: "hyo"},
+    {c: "みゃ", r: "mya"}, {c: "みゅ", r: "myu"}, {c: "みょ", r: "myo"},
+    {c: "りゃ", r: "rya"}, {c: "りゅ", r: "ryu"}, {c: "りょ", r: "ryo"},
+    {c: "ぎゃ", r: "gya"}, {c: "ぎゅ", r: "gyu"}, {c: "ぎょ", r: "gyo"},
+    {c: "じゃ", r: "ja"}, {c: "じゅ", r: "ju"}, {c: "じょ", r: "jo"},
+    {c: "びゃ", r: "bya"}, {c: "びゅ", r: "byu"}, {c: "びょ", r: "byo"},
+    {c: "ぴゃ", r: "pya"}, {c: "ぴゅ", r: "pyu"}, {c: "ぴょ", r: "pyo"},
+  ]
+
+  // Basic rows; on the screen a tap on a kana copies it.
+  component Gojuon(rows, ks, rs) {
+    Column {
+      gap: 2
+      Column {
+        gap: 0
+        for row, ri in rows {
+          Row {
+            align: center
+            background: ri % 2 == 0 ? alpha(foreground, 0.04) : null
+            for cell in row.c {
+              Column {
+                weight: 1
+                padding: [1, 2.5]
+                onTap: {
+                  if cell.r != "" {
+                    copy(cell.c)
+                    haptic()
+                  }
+                }
+                Row {
+                  justify: center
+                  align: center
+                  gap: 3
+                  Text { text: cell.c; fontSize: ks; maxLines: 1 }
+                  Text { text: cell.r; fontSize: rs; color: muted; maxLines: 1 }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Flat sections for voiced kana and yōon.
+  component Chart(cells, n = 5, labels = true) {
+    Column {
+      gap: 4
+      if labels {
+        Row {
+          gap: 0
+          for v in ["a", "i", "u", "e", "o"] {
+            Text { text: v; style: label; color: muted; align: center; weight: 1 }
+          }
+        }
+      }
+      Grid {
+        columns: n
+        gap: 2
+        for c in cells {
+          Column {
+            gap: 1
+            padding: [0, 2]
+            onTap: {
+              if c.r != "" {
+                copy(c.c)
+                haptic()
+              }
+            }
+            Text { text: c.c; fontSize: 26; align: center; maxLines: 1 }
+            Text { text: c.r; fontSize: 11; color: muted; align: center; maxLines: 1 }
+          }
+        }
+      }
+    }
+  }
+
+  // The tile carries the whole chart; only a small tile scrolls.
+  Column {
+    gap: 7
+
+    Row {
+      align: center
+      gap: 5
+      Text { text: "ひらがな"; fontSize: hs; bold: true; color: accent; maxLines: 1 }
+      Spacer { weight: 1 }
+      Text { text: "↗"; fontSize: hs; color: muted; padding: 2; onTap: screen() }
+    }
+
+    Column {
+      scroll: true
+      weight: 1
+      gap: 2
+
+      Column {
+        gap: 0
+        for row, ri in rows {
+          Row {
+            align: center
+            background: ri % 2 == 0 ? alpha(foreground, 0.04) : null
+            for cell in row.c {
+              Column {
+                weight: 1
+                padding: [1, 2.5]
+                Row {
+                  justify: center
+                  align: center
+                  gap: 3
+                  Text { text: cell.c; fontSize: ks; maxLines: 1 }
+                  Text { text: cell.r; fontSize: rs; color: muted; maxLines: 1 }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  screen {
+    title: "hiragana"
+    Column {
+      padding: 20
+      gap: 18
+      scroll: true
+
+      Row {
+        align: center
+        gap: 8
+        Text { text: "ひらがな"; style: title; color: accent }
+        Text { text: "hiragana · romaji"; style: small; color: muted }
+        Spacer { weight: 1 }
+      }
+      Text { text: "tap a kana to copy it"; style: small; color: muted }
+
+      Text { text: "gojūon · the basic 46"; style: label; color: accent }
+      Gojuon { rows: rows; ks: 26; rs: 12 }
+
+      Text { text: "dakuten · handakuten"; style: label; color: accent }
+      Chart { cells: voiced }
+
+      Text { text: "yōon · small ゃ ゅ ょ"; style: label; color: accent }
+      Chart { cells: yoon; n: 3; labels: false }
+    }
+  }
+}
