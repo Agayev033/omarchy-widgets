@@ -3,8 +3,8 @@ widget "server-control" {
   minSize: 3x3
 
   meta {
-    description: "Server Control — game server from your phone: TPS, players, memory, worlds and console · Управление сервером с телефона"
-    version: "1.8"
+    description: "Server Control — game server from your phone: TPS, players, memory, worlds and console"
+    version: "1.8.1"
     license: "MIT"
     category: "games"
     owl: 24
@@ -481,9 +481,9 @@ print(url)
   let tabs = [["ov", str.tab_overview], ["pl", str.tab_players], ["wo", str.tab_worlds], ["lg", str.tab_logs], ["md", str.tab_moderation], ["cn", str.tab_console], ["set", str.tab_settings]]
   let lvls = [["TRACE", str.lvl_all], ["INFO", str.lvl_info], ["WARN", str.lvl_warn], ["ERROR", str.lvl_error]]
 
-  source st = http(token == null ? null : "${api}/api/v1/status?lang=${enc(lang())}", {Authorization: "Bearer ${token}"}, pin: certpin) every 10s timeout 15s json status
-  source pl = http(token == null ? null : "${api}/api/v1/players?lang=${enc(lang())}", {Authorization: "Bearer ${token}"}, pin: certpin) every 20s timeout 15s json status
-  source wo = http(token == null ? null : "${api}/api/v1/worlds?lang=${enc(lang())}", {Authorization: "Bearer ${token}"}, pin: certpin) every 60s timeout 15s json status
+  source st = http(token == null ? null : "${api}/api/v1/status?lang=${enc(lang())}", {Authorization: "Bearer ${token}"}, pin: certpin) every 30s timeout 15s json status
+  source pl = http(token == null || tab != "pl" ? null : "${api}/api/v1/players?lang=${enc(lang())}", {Authorization: "Bearer ${token}"}, pin: certpin) every 20s timeout 15s json status
+  source wo = http(token == null || tab != "wo" ? null : "${api}/api/v1/worlds?lang=${enc(lang())}", {Authorization: "Bearer ${token}"}, pin: certpin) every 60s timeout 15s json status
   source mx = http(token == null ? null : "${api}/api/v1/metrics?minutes=15&lang=${enc(lang())}", {Authorization: "Bearer ${token}"}, pin: certpin) every 2m timeout 15s json status
   source ch = http(token == null || tab != "cn" ? null : "${api}/api/v1/chat?limit=15&lang=${enc(lang())}", {Authorization: "Bearer ${token}"}, pin: certpin) every 15s timeout 15s json status
   source ev = http(token == null || tab != "cn" ? null : "${api}/api/v1/events/history?types=join,quit,death&limit=6&lang=${enc(lang())}", {Authorization: "Bearer ${token}"}, pin: certpin) every 30s timeout 15s json status
