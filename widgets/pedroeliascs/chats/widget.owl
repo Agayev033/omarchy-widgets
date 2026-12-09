@@ -7,7 +7,7 @@ widget "chats" {
   meta {
     owl: 16
     description: "Your chats with Claude Code, Codex and opencode: how many there are, which are live, and what was asked in each. A tap resumes one in a terminal."
-    version: "1.0.1"
+    version: "1.0.2"
     license: "MIT"
     category: "dev"
   }
@@ -136,7 +136,7 @@ widget "chats" {
   let needle = lower(trim(q))
   let shown = needle == "" ? sessions : sessions.filter(s => contains(lower(s.label), needle) || contains(lower(s.file), needle) || contains(s.kind, needle) || contains(s.agent, needle))
   // how many rows the tile has room for, so it still fits when the user resizes it
-  let fits = clamp(floor(((tileHeight ?? 200) - 74) / 15), 1, 12)
+  let fits = clamp(floor(((tileHeight ?? 200) - 74) / 17), 1, 12)
 
   onTap: screen()
 
