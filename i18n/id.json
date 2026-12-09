@@ -3224,6 +3224,14 @@
         "description": "Claude Code's 5-hour and weekly usage limits as pixel rings, with the 5-hour reset time. Uses the Claude Code login on this phone's Linux"
       }
     },
+    "tuchnyak/currency-rate": {
+      "name": "kurs mata uang",
+      "description": "Kurs pasangan mata uang dari Google Finance, dengan grafik untuk sehari, seminggu, atau sebulan",
+      "source": {
+        "name": "currency rate",
+        "description": "Exchange rate of a currency pair from Google Finance, with a chart for a day, a week or a month"
+      }
+    },
     "tuchnyak/disk-bars": {
       "name": "bilah disk",
       "description": "Penyimpanan ponsel dibagi antara Android dan Linux, beserta ruang kosong, sebagai bilah atau cincin piksel yang menyesuaikan bentuk ubin",

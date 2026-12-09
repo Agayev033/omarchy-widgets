@@ -3224,6 +3224,14 @@
         "description": "Claude Code's 5-hour and weekly usage limits as pixel rings, with the 5-hour reset time. Uses the Claude Code login on this phone's Linux"
       }
     },
+    "tuchnyak/currency-rate": {
+      "name": "wechselkurs",
+      "description": "Wechselkurs eines Währungspaars von Google Finance, mit einem Diagramm für einen Tag, eine Woche oder einen Monat",
+      "source": {
+        "name": "currency rate",
+        "description": "Exchange rate of a currency pair from Google Finance, with a chart for a day, a week or a month"
+      }
+    },
     "tuchnyak/disk-bars": {
       "name": "speicherbalken",
       "description": "Der Handyspeicher aufgeteilt in Android und Linux, dazu der freie Platz, als Pixelbalken oder Ringe, die sich der Kachelform anpassen",
