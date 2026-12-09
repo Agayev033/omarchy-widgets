@@ -1,4 +1,4 @@
-widget "github profile" {
+widget "code profile" {
   size: 6x4
   minSize: 6x4
   padding: 0
@@ -8,7 +8,7 @@ widget "github profile" {
   meta {
     owl: 17
     description: "Pixel-styled GitHub profile card with live stats, top repositories and username switcher"
-    version: "1.0.0"
+    version: "1.0.1"
     license: "MIT"
     category: "dev"
   }
@@ -16,7 +16,7 @@ widget "github profile" {
   let pixel = "https://raw.githubusercontent.com/google/fonts/main/ofl/silkscreen/Silkscreen-Regular.ttf"
   let pixelBold = "https://raw.githubusercontent.com/google/fonts/main/ofl/silkscreen/Silkscreen-Bold.ttf"
 
-  state user = "Mola-maker" persist
+  state user = "SimonSchubert" persist
   state draft = ""
   let mu = match(trim(user), "([A-Za-z0-9-]+)")
   let u = mu == null ? "" : mu[0]
@@ -206,7 +206,7 @@ widget "github profile" {
   }
 
   screen {
-    title: "github profile"
+    title: "code profile"
 
     Box {
       fill: true
