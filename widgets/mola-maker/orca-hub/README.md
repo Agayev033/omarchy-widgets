@@ -10,18 +10,16 @@ Install the system packages declared in `requires`:
 pacman -S --needed tmux python-pyarrow python-zstandard
 ```
 
-Then install the companion `orca-hub` CLI package yourself via `pipx` (recommended) or `pip`:
+Then install the companion `orca-hub` CLI package yourself with `pipx`:
 
 ```bash
 pipx install git+https://github.com/Mola-maker/orca-layerfs.git
-# or:
-pip install --user --break-system-packages git+https://github.com/Mola-maker/orca-layerfs.git
 ```
 
 Optional SQL analytics support (`orca-hub sql`):
 
 ```bash
-pip install --user --break-system-packages "orca-layerfs[sql] @ git+https://github.com/Mola-maker/orca-layerfs.git"
+pipx install --force "orca-layerfs[sql] @ git+https://github.com/Mola-maker/orca-layerfs.git"
 ```
 
 Verify installation:

@@ -7,7 +7,7 @@ widget "orca hub" {
   meta {
     owl: 29
     description: "Pixel-art Orca × LayerFS-Arrow multi-agent command center with original ocean-squad mascots"
-    version: "1.1.0"
+    version: "1.1.1"
     license: "MIT"
     category: "dev"
   }
@@ -85,7 +85,7 @@ widget "orca hub" {
   let canLaunch = len(picked) > 0 && trim(taskDraft) != ""
 
   // Smooth pixel animation: higher fps when agents are working, battery-saving when idle
-  fps: modes.saver ? 4 : (workingCnt + askCnt > 0 ? 10 : 6)
+  fps: modes.saver ? 2 : (workingCnt + askCnt > 0 ? 10 : 3)
 
   // ---- Original Pixel-Art Deep-Sea Ocean Squad Mascots (10x10 / 12x8) -------
   // 100% original characters using Omalauncher theme palette colors (no 3rd-party logos)
