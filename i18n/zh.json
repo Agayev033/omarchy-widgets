@@ -3072,6 +3072,14 @@
         "description": "Live football scores, standings and fixtures for your favourite clubs and national teams — matchday browsing, rivals, Europe tabs, Top-5 leagues and match reminders (ESPN)."
       }
     },
+    "thaf-cgn/country-radio": {
+      "name": "乡村电台",
+      "description": "Heartland Public Radio：经典乡村、圣诞和蓝草福音音乐流，显示当前歌曲，可在后台播放",
+      "source": {
+        "name": "country radio",
+        "description": "Heartland Public Radio: classic country, Christmas and bluegrass gospel streams with the current song, in the background"
+      }
+    },
     "thamaago/astroquest": {
       "name": "AstroQuest",
       "description": "离线肉眼天文观测工具：实时头顶星图、方位角/高度角查找、24 小时可见性规划、日月历和观测日志",
