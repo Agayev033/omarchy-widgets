@@ -4218,6 +4218,14 @@
         "description": "Pixel art pinball on four tables in space: bumpers, slingshots, lanes, targets, a black hole that warps you to the next table, light shows and a dot-matrix score"
       }
     },
+    "simonschubert/pixel-quest": {
+      "name": "pixel quest",
+      "description": "Ein Dark-Fantasy-Pixel-RPG für Touch: Steuere einen Hexenjäger mit dem Daumen, kämpfe, zaubere, steige auf; sieben Dorfbewohner mit Quests, Ausrüstung und Laden, ein Goblin-Häuptling und ein Lindwurm",
+      "source": {
+        "name": "pixel quest",
+        "description": "A dark-fantasy pixel art RPG made for touch: steer a witch hunter with your thumb, fight, cast and level up; seven villagers with quests, gear and a shop, a goblin chief and a wyrm"
+      }
+    },
     "simonschubert/pocket-links": {
       "name": "pocket links",
       "description": "Pixel-Minigolf: neun Löcher mit Wänden, Banden, Bumpern, Sand, Hängen und Wasser; zurückziehen zum Zielen, loslassen zum Putten, und schlag deine beste Runde",

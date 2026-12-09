@@ -4218,6 +4218,14 @@
         "description": "Pixel art pinball on four tables in space: bumpers, slingshots, lanes, targets, a black hole that warps you to the next table, light shows and a dot-matrix score"
       }
     },
+    "simonschubert/pixel-quest": {
+      "name": "pixel quest",
+      "description": "为触屏打造的暗黑奇幻像素 RPG：用拇指操控女巫猎人，战斗、施法、升级；七位村民提供任务、装备和商店，还有哥布林首领与一条巨龙",
+      "source": {
+        "name": "pixel quest",
+        "description": "A dark-fantasy pixel art RPG made for touch: steer a witch hunter with your thumb, fight, cast and level up; seven villagers with quests, gear and a shop, a goblin chief and a wyrm"
+      }
+    },
     "simonschubert/pocket-links": {
       "name": "pocket links",
       "description": "像素风迷你高尔夫：九个球洞，有墙壁、斜角反弹、缓冲器、沙坑、斜坡和水障；向后拖动瞄准，松手推杆，刷新你的最佳成绩",

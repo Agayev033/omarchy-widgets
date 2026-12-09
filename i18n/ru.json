@@ -4218,6 +4218,14 @@
         "description": "Pixel art pinball on four tables in space: bumpers, slingshots, lanes, targets, a black hole that warps you to the next table, light shows and a dot-matrix score"
       }
     },
+    "simonschubert/pixel-quest": {
+      "name": "pixel quest",
+      "description": "Пиксельная RPG в духе тёмного фэнтези для сенсорного экрана: веди охотника на ведьм пальцем, сражайся, колдуй, расти в уровне; семь жителей с заданиями, снаряжением и лавкой, вождь гоблинов и змей",
+      "source": {
+        "name": "pixel quest",
+        "description": "A dark-fantasy pixel art RPG made for touch: steer a witch hunter with your thumb, fight, cast and level up; seven villagers with quests, gear and a shop, a goblin chief and a wyrm"
+      }
+    },
     "simonschubert/pocket-links": {
       "name": "pocket links",
       "description": "Пиксельный мини-гольф: девять лунок со стенками, угловыми бортами, бамперами, песком, склонами и водой; тяните назад, чтобы прицелиться, отпустите для удара и побейте свой рекорд",

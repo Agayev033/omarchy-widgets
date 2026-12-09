@@ -4218,6 +4218,14 @@
         "description": "Pixel art pinball on four tables in space: bumpers, slingshots, lanes, targets, a black hole that warps you to the next table, light shows and a dot-matrix score"
       }
     },
+    "simonschubert/pixel-quest": {
+      "name": "pixel quest",
+      "description": "RPG pixel art de fantasía oscura para pantalla táctil: guía a un cazador de brujas con el pulgar, lucha, lanza hechizos, sube de nivel; siete aldeanos con misiones y tienda, un jefe goblin y un wyrm",
+      "source": {
+        "name": "pixel quest",
+        "description": "A dark-fantasy pixel art RPG made for touch: steer a witch hunter with your thumb, fight, cast and level up; seven villagers with quests, gear and a shop, a goblin chief and a wyrm"
+      }
+    },
     "simonschubert/pocket-links": {
       "name": "pocket links",
       "description": "Minigolf en pixel art: nueve hoyos con paredes, esquinas, bumpers, arena, pendientes y agua; arrastra hacia atrás para apuntar, suelta para golpear y supera tu mejor ronda",

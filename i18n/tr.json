@@ -4218,6 +4218,14 @@
         "description": "Pixel art pinball on four tables in space: bumpers, slingshots, lanes, targets, a black hole that warps you to the next table, light shows and a dot-matrix score"
       }
     },
+    "simonschubert/pixel-quest": {
+      "name": "pixel quest",
+      "description": "Dokunmatik için karanlık fantastik piksel sanatı RPG: bir cadı avcısını başparmağınla yönet, savaş, büyü yap, seviye atla; görevleri, teçhizatı ve dükkânıyla yedi köylü, bir goblin şefi ve bir ejder",
+      "source": {
+        "name": "pixel quest",
+        "description": "A dark-fantasy pixel art RPG made for touch: steer a witch hunter with your thumb, fight, cast and level up; seven villagers with quests, gear and a shop, a goblin chief and a wyrm"
+      }
+    },
     "simonschubert/pocket-links": {
       "name": "pocket links",
       "description": "Piksel sanatı mini golf: duvarlar, köşe bantları, bumper'lar, kum, eğimler ve suyla dokuz delik; nişan için geri sürükle, vurmak için bırak, en iyi turunu geç",
