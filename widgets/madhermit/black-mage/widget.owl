@@ -1,5 +1,5 @@
 widget "black mage" {
-  meta { owl: 28; description: "A pixel-art RPG on your home screen: a mage, archer, druid or knight fights monsters, fishes and raids dungeons while you're away. Weather from wttr.in, mail from notifications, calendar events."; version: "9.0.5"; license: "MIT"; category: "fun" }
+  meta { owl: 28; description: "A pixel-art RPG on your home screen: a mage, archer, druid or knight fights monsters, fishes and raids dungeons while you're away. Weather from wttr.in, mail from notifications, calendar events."; version: "9.0.6"; license: "MIT"; category: "fun" }
   requires { pacman: [] }
   // Text a person reads. The phone uses this English set.
   strings {
@@ -703,7 +703,7 @@ widget "black mage" {
   // is read. Keep news[0].v the same as meta's version.
   state seenNews = "" persist
   let news = [
-    {v: "9.0.5", date: str.d8dec, items: [str.n905a, str.n905b, str.n905c, str.n905d, str.n905e, str.n905f, str.n905g]},
+    {v: "9.0.6", date: str.d8dec, items: [str.n905a, str.n905b, str.n905c, str.n905d, str.n905e, str.n905f, str.n905g]},
     {v: "9.0.4", date: str.d8dec, items: [str.n904a, str.n904b]},
     {v: "9.0.2", date: str.d8dec, items: [str.n902a, str.n902b, str.n902c]},
     {v: "9.0", date: str.d7dec, items: [str.n90a, str.n90b, str.n90c, str.n90d, str.n90e, str.n90f, str.n90g]},
@@ -1775,7 +1775,7 @@ widget "black mage" {
   let nightSky = hour >= 19 || hour < 6
   let clearSky = !rainy && !snowy
   // the stars are out, whatever the weather: it's real, and a rainy month shouldn't keep him from them
-  let starry = hour >= 19 || hour < 4
+  let starry = nightSky
   // a night runs from one evening to the next morning
   let starKey = fmtTime(nowS - 43200, "yyyy-MM-dd")
   let obsTop = nightSky ? #060a26 : hour < 8 ? #d88a6a : hour >= 17 ? #b8605a : rainy || snowy ? #6a7890 : #3a88e0
@@ -2391,11 +2391,12 @@ widget "black mage" {
     let far = sqrt(dx * dx + dy * dy)
     let d = T - catAt.t
     if walking && abs(walkDX) > 4 && heelL != (walkDX > 0) { heelL = walkDX > 0 }
-    if catAt.t < 0 || d < 0 || d > 2 || mode == "adventure" {
+    // written only while it moves: a cat sitting still costs nothing
+    if catAt.t < 0 || d < 0 || d > 2 && catAt.v != 0 || mode == "adventure" && far >= 1 {
       catAt = {x: catTo[0], y: catTo[1], t: T, v: 0, left: false}
-    } else {
+    } else if far >= 1 || catAt.v != 0 {
       let v = far < 1 ? 0 : min(130, 12 + far * 3)
-      let k = far < 1 ? 1 : min(1, v * d / far)
+      let k = far < 1 ? 1 : min(1, v * (catAt.v == 0 ? 0 : d) / far)
       catAt = {x: catAt.x + dx * k, y: catAt.y + dy * k, t: T, v: v, left: abs(dx) > 1 ? dx < 0 : catAt.left}
     }
   }
@@ -7721,7 +7722,7 @@ widget "black mage" {
       // out there it goes under the hearts when they reach it
       let xpOut = q_mode == "adventure"
       let xpY = xpOut && q_fx + 2 + q_av.maxHp * q_heartStep > q_W / 2 - 60 ? 22 : 5
-      if q_roomy && q_sceneH >= 150 && (hudTall || !xpOut) && !(zEnding && !outThere) {
+      if q_sceneH >= 138 && (hudTall || !xpOut) && !(zEnding && !outThere) {
         let xpX = q_W / 2 - 54
         rect(xpX, xpY, 108, 18, radius: 5, fill: alpha(#0a0a24, 0.75))
         text(str.lvTight(level), xpX + 7, xpY + 9, size: 12, color: lvlFlash && floor(q_T * 8) % 2 == 0 ? #ffffff : #ffe070, align: start, font: pixfont)
