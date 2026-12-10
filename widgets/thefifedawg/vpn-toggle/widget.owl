@@ -1,8 +1,8 @@
-widget "tailscale" {
+widget "vpn toggle" {
   // One column, three rows. A tap connects or disconnects the Tailscale app.
   // Status is the phone's Tailscale address (100.64.0.0/10). The tap runs the
   // app's own Connect and Disconnect shortcuts, which start and stop its VPN.
-  meta { description: "Turn Tailscale on or off with one tap, and see at a glance whether the VPN is connected"; version: "1.0"; license: "MIT"; category: "system"; owl: 13 }
+  meta { description: "Turn Tailscale on or off with one tap, and see at a glance whether the VPN is connected"; version: "1.0.1"; license: "MIT"; category: "system"; owl: 13 }
   size: 1x3
   minSize: 1x3
   padding: 6
@@ -10,8 +10,8 @@ widget "tailscale" {
   requires { pacman: ["iproute2"] }
 
   source apps = android.apps
-  source link = cmd("ip -4 -o addr show | grep -Eq '^[0-9]+: tun[0-9]* +inet 100[.](6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])[.]' && echo on || echo off") every 2s
-  source now = clock every 2s
+  source link = cmd("ip -4 -o addr show | grep -Eq '^[0-9]+: tun[0-9]* +inet 100[.](6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])[.]' && echo on || echo off") every 10s
+  source now = clock every 5s
 
   state cuts = null
   state asked = false
@@ -43,7 +43,7 @@ widget "tailscale" {
     if want != "" && value == want { want = "" }
   }
   on now {
-    if want != "" && now - since >= 12 { want = "" }
+    if want != "" && now - since >= 20 { want = "" }
   }
 
   onTap: {
@@ -79,12 +79,7 @@ widget "tailscale" {
       } else {
         Text { text: "TS"; fontSize: 18; align: center; color: muted }
       }
-      Column {
-        gap: 0
-        align: center
-        Text { text: "tail"; fontSize: 13; align: center; color: shown ? accent : foreground }
-        Text { text: "scale"; fontSize: 13; align: center; color: shown ? accent : foreground }
-      }
+      Text { text: "vpn"; fontSize: 13; align: center; color: shown ? accent : foreground }
     }
 
     Column {
