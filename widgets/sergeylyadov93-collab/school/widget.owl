@@ -4,7 +4,7 @@ widget "School timetable" {
   meta {
     owl: 29
     description: "A weekly school timetable: the current lesson, what's next and an editor"
-    version: "1.0"
+    version: "1.0.1"
     license: "MIT"
     category: "productivity"
   }
@@ -59,7 +59,7 @@ widget "School timetable" {
   state draft = []
 
   // --- time helpers, all in minutes from midnight ---
-  let dow = num(fmtTime(now, "e")) // 1 = Monday .. 7 = Sunday
+  let dow = num(fmtTime(now, "e", "", "en-GB")) // 1 = Monday .. 7 = Sunday, whatever the phone's locale
   let todayIdx = dow - 1
   let nowMin = num(fmtTime(now, "H")) * 60 + num(fmtTime(now, "m"))
   let shortNames = [str.mondayShort, str.tuesdayShort, str.wednesdayShort, str.thursdayShort, str.fridayShort, str.saturdayShort, str.sundayShort]
@@ -92,12 +92,12 @@ widget "School timetable" {
   let autoDay = !hasAny ? todayIdx : ((len(todayLessons) == 0 || afterToday) ? nextDay : todayIdx)
 
   let shownDay = (autoDay + dayOffset + 700) % 7
-  let isAuto = dayOffset % 7 == 0
+  let isAuto = dayOffset == 0
   let viewingToday = isAuto && shownDay == todayIdx && !isDemo
   let autoLabel = shownDay == todayIdx ? str.today : (shownDay == (todayIdx + 1) % 7 ? str.tomorrow : get(shortNames, shownDay, ""))
   let labelDay = isAuto ? autoLabel : get(shortNames, shownDay, "")
-  let dateDelta = isAuto ? ((shownDay - todayIdx + 7) % 7) : dayOffset
-  let shownDate = fmtTime(now + dateDelta * 86400, "d MMMM")
+  let dateDelta = (autoDay - todayIdx + 7) % 7 + dayOffset
+  let shownDate = fmtTime(now + dateDelta * 86400, "d MMM")
   let shownDayName = get(fullNames, shownDay, "")
 
   // --- the shown day's lessons, in time order, numbered from 1 ---
@@ -136,7 +136,8 @@ widget "School timetable" {
   // the rows share the space between the header, the footer and the nav bar, so the text
   // shrinks to fit every lesson of a long day instead of being cut off
   let scaleN = n > 8 ? 8 : n
-  let fs = clamp((h - 56) / (scaleN * 2.2), 11, 16)
+  // each row has two lines: the subject, then the class, group and room
+  let fs = clamp(min((h - 64) / (scaleN * 2.9), w / 13), 10, 15)
   let fsSmall = clamp(fs - 1, 10, 13)
   let headFs = clamp(fs + 1, 12, 17)
   let padY = clamp(h * 0.006, 1, 3)
@@ -158,6 +159,14 @@ widget "School timetable" {
         align: center
         Text { text: shownDayName; color: foreground; font: mono; fontSize: headFs; bold: true; weight: 1; maxLines: 1 }
         Text { text: shownDate; color: alpha(foreground, 0.72); font: mono; fontSize: fsSmall; maxLines: 1; align: end }
+        Text {
+          text: "✎"
+          color: len(get(custom, "${shownDay}", [])) > 0 ? "#FF3333" : alpha(foreground, 0.5)
+          font: mono
+          fontSize: fsSmall + 1
+          padding: [4, 2]
+          onTap: { editDay = shownDay; draft = get(custom, "${shownDay}", []); screen() }
+        }
       }
 
       if len(lessons) == 0 {
@@ -189,9 +198,7 @@ widget "School timetable" {
             let isFocus = isCurrent || isNextUp
             let rowColor = isFocus ? "#FF3333" : (isPast ? alpha(foreground, 0.42) : foreground)
             let dimColor = isFocus ? alpha("#FF3333", 0.85) : (isPast ? alpha(foreground, 0.42) : alpha(foreground, 0.72))
-            let grpText = (lesson.grp ?? "") != "" ? " ${lesson.grp}" : ""
-            let roomText = (lesson.room ?? "") != "" ? " · ${lesson.room}" : ""
-            let subjText = "${lesson.subj ?? ""}${grpText}${roomText}"
+            let detailText = [lesson.cls ?? "", (lesson.grp ?? "") != "" ? "${str.groupLabel} ${lesson.grp}" : "", lesson.room ?? ""].filter(x => x != "").join(" · ")
             Box {
               weight: 1
               align: center
@@ -201,12 +208,16 @@ widget "School timetable" {
               Row {
                 gap: 5
                 align: center
-                // optical centering in the highlight: font ascent leaves more room above the caps
-                offset: [0, -fs * 0.12]
-                Text { text: "${lesson.n}"; color: isFocus ? "#FF3333" : dimColor; font: mono; fontSize: fs; width: 14; maxLines: 1 }
-                Text { text: startStr; color: dimColor; font: mono; fontSize: fs; width: clamp(w * 0.15, 38, 52); maxLines: 1 }
-                Text { text: lesson.cls ?? ""; color: rowColor; font: mono; fontSize: fs; width: clamp(w * 0.14, 30, 52); maxLines: 1 }
-                Text { text: subjText; color: rowColor; font: mono; fontSize: fs; weight: 1; maxLines: 1 }
+                Text { text: "${lesson.n}"; color: isFocus ? "#FF3333" : dimColor; font: mono; fontSize: fs; width: fs * 0.9; maxLines: 1 }
+                Text { text: startStr; color: dimColor; font: mono; fontSize: fs; width: fs * 3.2; maxLines: 1 }
+                Column {
+                  weight: 1
+                  gap: 0
+                  Text { text: lesson.subj ?? ""; color: rowColor; font: mono; fontSize: fs; maxLines: 1 }
+                  if detailText != "" {
+                    Text { text: detailText; color: dimColor; font: mono; fontSize: fsSmall - 1; maxLines: 1 }
+                  }
+                }
               }
             }
           }
@@ -251,13 +262,6 @@ widget "School timetable" {
         }
       }
     }
-
-    Box {
-      align: topEnd
-      padding: [2, 2]
-      onTap: { editDay = shownDay; draft = get(custom, "${shownDay}", []); screen() }
-      Text { text: "✎"; color: len(get(custom, "${shownDay}", [])) > 0 ? "#FF3333" : alpha(foreground, 0.28); font: mono; fontSize: 9 }
-    }
   }
 
   screen {
@@ -276,13 +280,13 @@ widget "School timetable" {
 
       Row {
         gap: 4
-        Box { padding: [6, 3]; radius: 6; background: editDay == 0 ? alpha("#FF3333", 0.18) : alpha(foreground, 0.08); onTap: { editDay = 0; draft = get(custom, "0", []) } Text { text: str.mondayShort; color: editDay == 0 ? "#FF3333" : foreground; font: mono; fontSize: 12; align: center } }
-        Box { padding: [6, 3]; radius: 6; background: editDay == 1 ? alpha("#FF3333", 0.18) : alpha(foreground, 0.08); onTap: { editDay = 1; draft = get(custom, "1", []) } Text { text: str.tuesdayShort; color: editDay == 1 ? "#FF3333" : foreground; font: mono; fontSize: 12; align: center } }
-        Box { padding: [6, 3]; radius: 6; background: editDay == 2 ? alpha("#FF3333", 0.18) : alpha(foreground, 0.08); onTap: { editDay = 2; draft = get(custom, "2", []) } Text { text: str.wednesdayShort; color: editDay == 2 ? "#FF3333" : foreground; font: mono; fontSize: 12; align: center } }
-        Box { padding: [6, 3]; radius: 6; background: editDay == 3 ? alpha("#FF3333", 0.18) : alpha(foreground, 0.08); onTap: { editDay = 3; draft = get(custom, "3", []) } Text { text: str.thursdayShort; color: editDay == 3 ? "#FF3333" : foreground; font: mono; fontSize: 12; align: center } }
-        Box { padding: [6, 3]; radius: 6; background: editDay == 4 ? alpha("#FF3333", 0.18) : alpha(foreground, 0.08); onTap: { editDay = 4; draft = get(custom, "4", []) } Text { text: str.fridayShort; color: editDay == 4 ? "#FF3333" : foreground; font: mono; fontSize: 12; align: center } }
-        Box { padding: [6, 3]; radius: 6; background: editDay == 5 ? alpha("#FF3333", 0.18) : alpha(foreground, 0.08); onTap: { editDay = 5; draft = get(custom, "5", []) } Text { text: str.saturdayShort; color: editDay == 5 ? "#FF3333" : foreground; font: mono; fontSize: 12; align: center } }
-        Box { padding: [6, 3]; radius: 6; background: editDay == 6 ? alpha("#FF3333", 0.18) : alpha(foreground, 0.08); onTap: { editDay = 6; draft = get(custom, "6", []) } Text { text: str.sundayShort; color: editDay == 6 ? "#FF3333" : foreground; font: mono; fontSize: 12; align: center } }
+        Box { weight: 1; padding: [2, 3]; radius: 6; background: editDay == 0 ? alpha("#FF3333", 0.18) : alpha(foreground, 0.08); onTap: { editDay = 0; draft = get(custom, "0", []) } Text { text: str.mondayShort; color: editDay == 0 ? "#FF3333" : foreground; font: mono; fontSize: 12; align: center } }
+        Box { weight: 1; padding: [2, 3]; radius: 6; background: editDay == 1 ? alpha("#FF3333", 0.18) : alpha(foreground, 0.08); onTap: { editDay = 1; draft = get(custom, "1", []) } Text { text: str.tuesdayShort; color: editDay == 1 ? "#FF3333" : foreground; font: mono; fontSize: 12; align: center } }
+        Box { weight: 1; padding: [2, 3]; radius: 6; background: editDay == 2 ? alpha("#FF3333", 0.18) : alpha(foreground, 0.08); onTap: { editDay = 2; draft = get(custom, "2", []) } Text { text: str.wednesdayShort; color: editDay == 2 ? "#FF3333" : foreground; font: mono; fontSize: 12; align: center } }
+        Box { weight: 1; padding: [2, 3]; radius: 6; background: editDay == 3 ? alpha("#FF3333", 0.18) : alpha(foreground, 0.08); onTap: { editDay = 3; draft = get(custom, "3", []) } Text { text: str.thursdayShort; color: editDay == 3 ? "#FF3333" : foreground; font: mono; fontSize: 12; align: center } }
+        Box { weight: 1; padding: [2, 3]; radius: 6; background: editDay == 4 ? alpha("#FF3333", 0.18) : alpha(foreground, 0.08); onTap: { editDay = 4; draft = get(custom, "4", []) } Text { text: str.fridayShort; color: editDay == 4 ? "#FF3333" : foreground; font: mono; fontSize: 12; align: center } }
+        Box { weight: 1; padding: [2, 3]; radius: 6; background: editDay == 5 ? alpha("#FF3333", 0.18) : alpha(foreground, 0.08); onTap: { editDay = 5; draft = get(custom, "5", []) } Text { text: str.saturdayShort; color: editDay == 5 ? "#FF3333" : foreground; font: mono; fontSize: 12; align: center } }
+        Box { weight: 1; padding: [2, 3]; radius: 6; background: editDay == 6 ? alpha("#FF3333", 0.18) : alpha(foreground, 0.08); onTap: { editDay = 6; draft = get(custom, "6", []) } Text { text: str.sundayShort; color: editDay == 6 ? "#FF3333" : foreground; font: mono; fontSize: 12; align: center } }
       }
 
       Text { text: "${get(fullNames, editDay, "")} · ${str.lessonCount(len(draft))}"; color: alpha(foreground, 0.7); font: mono; fontSize: 12; maxLines: 1 }
