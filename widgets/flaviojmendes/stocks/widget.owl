@@ -1,13 +1,11 @@
 widget "stocks" {
-  page: 2
-  order: 5
   size: 6x4
   minSize: 3x3
 
   meta {
     owl: 13
     description: "Prices for the tickers you pick (stocks, ETFs, crypto as BTC-USD), as a list, a heatmap or one big chart."
-    version: "1.0"
+    version: "1.0.1"
     license: "MIT"
     category: "finance"
   }
@@ -21,7 +19,7 @@ widget "stocks" {
 
   let iv = span == "1d" ? "5m" : span == "5d" ? "30m" : span == "1y" ? "1wk" : "1d"
   // Yahoo's spark endpoint answers for every symbol in one request; unknown ones are left out.
-  source q = http(len(tickers) == 0 ? null : "https://query1.finance.yahoo.com/v8/finance/spark?symbols=${enc(join(tickers, ","))}&range=${enc(span)}&interval=${enc(iv)}", {"User-Agent": "Mozilla/5.0"}) every 2m json status
+  source q = http(len(tickers) == 0 ? null : "https://query1.finance.yahoo.com/v8/finance/spark?symbols=${enc(join(tickers, ","))}&range=${enc(span)}&interval=${enc(iv)}", {"User-Agent": "stocks/1.0"}) every 2m json status
   let data = q.ok ? q.out : {}
   let fi = clamp(focus, 0, max(len(tickers) - 1, 0))
   let narrow = (tileWidth ?? 400) < 260
@@ -131,7 +129,7 @@ widget "stocks" {
             gap: 0
             weight: 1
             Text { text: t; bold: true; maxLines: 1 }
-            Text { text: pct == null ? "" : "${fmtNum(px - base, {digits: 2, sign: true})}  ${fmtNum(pct, {digits: 2, sign: true})}%"; style: small; color: up ? green : red; maxLines: 1 }
+            Text { text: pct == null ? "" : narrow ? "${fmtNum(pct, {digits: 2, sign: true})}%" : "${fmtNum(px - base, {digits: 2, sign: true})}  ${fmtNum(pct, {digits: 2, sign: true})}%"; style: small; color: up ? green : red; maxLines: 1 }
           }
           Text { text: px == null ? (d == null ? "not found" : "…") : px >= 10000 ? fmtNum(px) : fmtNum(px, 2); style: title }
           Text { text: "›"; style: title; color: muted; padding: [6, 0]; onTap: focus = (fi + 1) % len(tickers) }
