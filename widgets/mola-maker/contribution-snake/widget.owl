@@ -1,14 +1,14 @@
-// GitHub Contributions Snake — playable Snake game on your GitHub contribution grid.
+// Contribution Snake — playable Snake game on your GitHub contribution grid.
 // Contribution grid fetch script adapted from satwikgawand/github-contributions.
 
-widget "github contributions snake" {
+widget "contribution snake" {
   size: 6x4
   minSize: 6x3
   lock: gameState == "playing"
   fps: gameState == "playing" ? 20 : 1
   meta {
     description: "Play Snake on your GitHub contribution grid — eat your commit cells, swipe to steer, and beat your high score. Grid fetch script adapted from satwikgawand/github-contributions."
-    version: "1.0.0"
+    version: "1.0.1"
     license: "MIT"
     category: "games"
     owl: 22
