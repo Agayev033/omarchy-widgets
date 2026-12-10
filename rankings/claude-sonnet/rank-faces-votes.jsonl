@@ -684,3 +684,13 @@
 {"a": "monoidxs/ronin", "b": "omnium8/voice-full", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 35, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
 {"a": "monoidxs/ronin", "b": "hemendrasinghshekhawat/quick-draw", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 35, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
 {"a": "monoidxs/ronin", "b": "simonschubert/sleeve", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 35, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
+{"a": "agayev033/discover", "b": "jenskock/news", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 36, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "agayev033/discover", "b": "leprosmoar/vozdushnaya-trevoga", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 36, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "agayev033/discover", "b": "zachatrocity/feed", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 36, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "agayev033/discover", "b": "husseinelmotayam-alt/news", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 36, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "agayev033/discover", "b": "simonschubert/broadsheet", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 36, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "agayev033/discover", "b": "omnium8/voice-full", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 36, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "agayev033/discover", "b": "scarsface0/game-deals", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 36, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "agayev033/discover", "b": "hermes-os/arcade", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 36, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "agayev033/discover", "b": "simonschubert/bauhaus", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 36, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "agayev033/discover", "b": "simonschubert/sleeve", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 36, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}

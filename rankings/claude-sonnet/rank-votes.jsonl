@@ -5207,3 +5207,13 @@
 {"a": "tim-dev-py/flipclock", "b": "aypex-agent/cataclysm", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 64, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
 {"a": "tim-dev-py/flipclock", "b": "jeboaa/magic-globe", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 64, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
 {"a": "tim-dev-py/flipclock", "b": "simonschubert/today", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 64, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
+{"a": "v-yagutkin/sea-battle", "b": "aypex-agent/cataclysm", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 65, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "v-yagutkin/sea-battle", "b": "fresh3nough/card-releases", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 65, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "v-yagutkin/sea-battle", "b": "missingpackage/2048", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 65, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "v-yagutkin/sea-battle", "b": "qqq1ew/server-control", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 65, "model": "claude-sonnet", "looks": 0.5, "useful": 1.0}
+{"a": "v-yagutkin/sea-battle", "b": "rcrohmana/breakout", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "B"}, "round": 65, "model": "claude-sonnet", "looks": 1.0, "useful": 0.5}
+{"a": "v-yagutkin/sea-battle", "b": "netjabellan/fusion-4096", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 65, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
+{"a": "v-yagutkin/sea-battle", "b": "madhermit/black-mage", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 65, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
+{"a": "v-yagutkin/sea-battle", "b": "zachatrocity/herdr-control", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 65, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "v-yagutkin/sea-battle", "b": "qqq1ew/asf-control", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 65, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "v-yagutkin/sea-battle", "b": "mind-in-chaos/lcd-desk", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 65, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
