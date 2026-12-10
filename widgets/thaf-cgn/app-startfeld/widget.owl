@@ -1,7 +1,7 @@
-widget "app-startfeld-akzent" {
+widget "app-startfeld" {
   size: 6x4
   minSize: 3x2
-  meta { description: "Launch pad of your Android apps as accent-colored silhouettes, picked and ordered by you"; version: "1.2"; license: "MIT"; category: "productivity"; owl: 24 }
+  meta { description: "Launch pad of your Android apps as accent-colored silhouettes, picked and ordered by you"; version: "1.2.1"; license: "MIT"; category: "productivity"; owl: 24 }
 
   strings {
     en {
