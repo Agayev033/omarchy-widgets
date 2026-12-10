@@ -3480,6 +3480,14 @@
         "description": "Surround opposing dots on a grid. Play the built-in bot, or the Antigravity or Codex CLI if installed (the board is sent to that agent's service)."
       }
     },
+    "v-yagutkin/sea-battle": {
+      "name": "amiral battı",
+      "description": "Yerel bir bota karşı klasik 10x10 amiral battı; boşta animasyonlu deniz savaşı, rütbeler ve kaplamalar.",
+      "source": {
+        "name": "sea battle",
+        "description": "Classic 10x10 sea battle against a local bot with an animated idle battle scene, ranks, and skins."
+      }
+    },
     "vikrantpagare/buddha-meditation": {
       "name": "buda-meditasyonu",
       "description": "Ay ışığındaki bir gölün kıyısında meditasyon yapan huzurlu bir Buda; süzülen yıldızlar, kayan yıldızlar ve dalgalanan yansımalarla",
@@ -4476,6 +4484,14 @@
     }
   },
   "faces": {
+    "agayev033/discover": {
+      "name": "keşfet",
+      "description": "Canlı haber akışı, hava durumu, web araması ve Linux sistemi ile kodlama ajanları izleyicisi içeren günlük pano",
+      "source": {
+        "name": "discover",
+        "description": "Daily dashboard with a live news feed, weather, web search, and a Linux system and coding agent monitor"
+      }
+    },
     "aikudev/music-notification": {
       "name": "müzik bildirim",
       "description": "Tam ekran medya oynatıcı, ses & çıkış kontrolleri ve satır içi yanıt, erteleme ve uygulama filtreli etkileşimli bildirim yöneticisi",

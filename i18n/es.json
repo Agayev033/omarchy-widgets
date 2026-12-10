@@ -3480,6 +3480,14 @@
         "description": "Surround opposing dots on a grid. Play the built-in bot, or the Antigravity or Codex CLI if installed (the board is sent to that agent's service)."
       }
     },
+    "v-yagutkin/sea-battle": {
+      "name": "batalla naval",
+      "description": "Batalla naval clásica de 10x10 contra un bot local, con una batalla animada en reposo, rangos y skins.",
+      "source": {
+        "name": "sea battle",
+        "description": "Classic 10x10 sea battle against a local bot with an animated idle battle scene, ranks, and skins."
+      }
+    },
     "vikrantpagare/buddha-meditation": {
       "name": "meditación de buda",
       "description": "Un sereno Buda medita junto a un lago a la luz de la luna, con estrellas que flotan, estrellas fugaces y reflejos ondulantes",
@@ -4476,6 +4484,14 @@
     }
   },
   "faces": {
+    "agayev033/discover": {
+      "name": "descubrir",
+      "description": "Panel diario con noticias en vivo, el tiempo, búsqueda web y un monitor del sistema Linux y de los agentes de programación",
+      "source": {
+        "name": "discover",
+        "description": "Daily dashboard with a live news feed, weather, web search, and a Linux system and coding agent monitor"
+      }
+    },
     "aikudev/music-notification": {
       "name": "música y notificaciones",
       "description": "Reproductor multimedia a pantalla completa, controles de volumen y salida, y gestor de notificaciones interactivo con respuesta directa, posponer y filtros por app",

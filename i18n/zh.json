@@ -3480,6 +3480,14 @@
         "description": "Surround opposing dots on a grid. Play the built-in bot, or the Antigravity or Codex CLI if installed (the board is sent to that agent's service)."
       }
     },
+    "v-yagutkin/sea-battle": {
+      "name": "海战棋",
+      "description": "经典 10x10 海战棋，对战本地机器人，待机时有动画海战场景，还有军衔和皮肤。",
+      "source": {
+        "name": "sea battle",
+        "description": "Classic 10x10 sea battle against a local bot with an animated idle battle scene, ranks, and skins."
+      }
+    },
     "vikrantpagare/buddha-meditation": {
       "name": "佛陀冥想",
       "description": "佛陀在月光湖畔静坐冥想，星辰飘移、流星划过，倒影泛起涟漪",
@@ -4476,6 +4484,14 @@
     }
   },
   "faces": {
+    "agayev033/discover": {
+      "name": "发现",
+      "description": "每日仪表盘：实时新闻、天气、网页搜索，以及 Linux 系统和编程代理监控",
+      "source": {
+        "name": "discover",
+        "description": "Daily dashboard with a live news feed, weather, web search, and a Linux system and coding agent monitor"
+      }
+    },
     "aikudev/music-notification": {
       "name": "音乐与通知",
       "description": "全屏媒体播放器、音量和输出控制，以及可交互的通知管理器，支持直接回复、稍后提醒和应用筛选",
