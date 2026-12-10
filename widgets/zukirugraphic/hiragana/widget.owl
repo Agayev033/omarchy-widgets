@@ -1,5 +1,5 @@
-widget "Hiragana Chart" {
-  meta { owl: 10; description: "ひらがな gojūon chart with romaji; tap for voiced kana and yōon"; version: "1.1.3"; license: "MIT"; category: "productivity" }
+widget "hiragana" {
+  meta { owl: 10; description: "ひらがな gojūon chart with romaji; tap for voiced kana and yōon"; version: "1.1.4"; license: "MIT"; category: "productivity" }
   size: 6x4
   minSize: 3x2
   padding: 8
@@ -7,8 +7,9 @@ widget "Hiragana Chart" {
   // The whole chart is on the tile; a tap opens the full one with voiced kana and yōon.
   onTap: screen()
 
-  // Panel only: bigger text and row spacing so it fills the panel.
-  let ks = clamp((tileHeight ?? 734) / 17, 15, 48)
+  // Type follows the tile: tall enough for all eleven rows, and narrow enough
+  // that kana and romaji fit side by side in a fifth of the width.
+  let ks = clamp(min((tileHeight ?? 734) / 17, ((tileWidth ?? 400) / 5 - 8) / 2.1), 12, 48)
   let rs = clamp(ks * 0.58, 10, 24)
   let hs = clamp(ks * 0.9, 16, 32)
 
