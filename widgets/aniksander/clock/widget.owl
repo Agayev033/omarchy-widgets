@@ -3,7 +3,7 @@ widget "clock" {
   minSize: 3x2
   padding: 12
 
-  meta { owl: 18; description: "A Nothing OS-style clock: round dot-matrix numerals in the theme's colours, on a dot grid, with the date and next alarm. Tap the time to set an alarm, the date to open the calendar."; version: "2.3"; license: "MIT"; category: "productivity" }
+  meta { owl: 18; description: "A dot-matrix clock: round dot-matrix numerals in the theme's colours, on a dot grid, with the date and next alarm. Tap the time to set an alarm, the date to open the calendar."; version: "2.3.1"; license: "MIT"; category: "productivity" }
 
   strings {
     en { alarm: "ALARM" }
