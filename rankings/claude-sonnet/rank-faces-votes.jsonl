@@ -674,3 +674,13 @@
 {"a": "hermes-os/riso", "b": "madness807/servers", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 34, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
 {"a": "hermes-os/riso", "b": "zenodefault/night-city", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 34, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
 {"a": "hermes-os/riso", "b": "simonschubert/sleeve", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 34, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "monoidxs/ronin", "b": "futtawuh/klipper", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 35, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "monoidxs/ronin", "b": "devbitx/gita-sloka", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 35, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "monoidxs/ronin", "b": "dillacorn/omagara", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 35, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "monoidxs/ronin", "b": "im0001gt/window", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 35, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "monoidxs/ronin", "b": "maksonstrengler/angelos-pixel", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "A"}, "round": 35, "model": "claude-sonnet", "looks": 1.0, "useful": 0.5}
+{"a": "monoidxs/ronin", "b": "schwartztps/meine-apps", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 35, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
+{"a": "monoidxs/ronin", "b": "hermes-os/atelier", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 35, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "monoidxs/ronin", "b": "omnium8/voice-full", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 35, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "monoidxs/ronin", "b": "hemendrasinghshekhawat/quick-draw", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 35, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
+{"a": "monoidxs/ronin", "b": "simonschubert/sleeve", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 35, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}

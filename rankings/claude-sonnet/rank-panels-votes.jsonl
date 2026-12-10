@@ -46,3 +46,13 @@
 {"a": "thefifedawg/reclight-transport", "b": "simonschubert/spectrum", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 8, "model": "claude-sonnet", "looks": 0.5, "useful": 0.0}
 {"a": "thefifedawg/reclight-transport", "b": "simonschubert/sorted", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 8, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
 {"a": "thefifedawg/reclight-transport", "b": "simonschubert/day-ahead", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 8, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
+{"a": "dep/logical", "b": "thefifedawg/reclight-transport", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 9, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "dep/logical", "b": "simonschubert/hive", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 9, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "dep/logical", "b": "simonschubert/letters", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 9, "model": "claude-sonnet", "looks": 0.5, "useful": 1.0}
+{"a": "dep/logical", "b": "thefifedawg/reclight-deck", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 9, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "dep/logical", "b": "simonschubert/riffle", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 9, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "dep/logical", "b": "simonschubert/fan", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "A"}, "round": 9, "model": "claude-sonnet", "looks": 0.0, "useful": 0.5}
+{"a": "dep/logical", "b": "simonschubert/bloom", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 9, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "dep/logical", "b": "simonschubert/spectrum", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 9, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "dep/logical", "b": "simonschubert/day-ahead", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 9, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "dep/logical", "b": "simonschubert/sorted", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 9, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
