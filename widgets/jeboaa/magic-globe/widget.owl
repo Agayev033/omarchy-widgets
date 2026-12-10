@@ -4,9 +4,10 @@ widget "magic globe" {
   padding: 0
   // Hold home still while a finger is on the tile, so dragging never turns the page.
   lock: touching
-  fps: touching || mode != "free" ? 60 : 20
+  fps: touching || mode != "free" ? 60 : modes.saver ? 10 : 20
+  source modes = android.modes
 
-  meta { owl: 23; description: "Your apps on a 3D globe you spin with a finger. Let go and the front app comes to the middle; tap within 3 seconds to open it."; version: "1.2"; license: "MIT"; category: "drawer" }
+  meta { owl: 23; description: "Your apps on a 3D globe you spin with a finger. Let go and the front app comes to the middle; tap within 3 seconds to open it."; version: "1.2.1"; license: "MIT"; category: "drawer" }
 
   strings {
     en {
