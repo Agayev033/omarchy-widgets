@@ -16,7 +16,7 @@ face "riso" {
   meta {
     owl: 24
     description: "Home as a risograph zine: pink, blue and yellow ink on newsprint. A cover with your day, the weather and headlines, a question a day, the news and Basecamp."
-    version: "1.0"
+    version: "1.0.1"
     license: "MIT"
     category: "productivity"
   }
@@ -462,7 +462,7 @@ trap 'rm -f "$tmp"/*.xml "$tmp"/*.meta; rmdir "$tmp"' EXIT
 i=0
 while IFS='|' read -r cat src url; do
   i=$((i + 1))
-  ( curl -sL -m 20 -A 'Mozilla/5.0 (Linux; Android) riso-news' -o "$tmp/$i.xml" "$url" \
+  ( curl -sL -m 20 -A 'riso-news/1.0 (Omalauncher face; +https://github.com/SimonSchubert/omarchy-widgets)' -o "$tmp/$i.xml" "$url" \
       && printf '%s\n%s\n' "$cat" "$src" > "$tmp/$i.meta" ) &
 done <<< "$FEEDS"
 wait
@@ -556,7 +556,7 @@ if [ -n "$json" ]; then
   put "$OUT" "$json"
 fi
 """
-  source nwSetup = cmd(nwReady ? null : "d=~/.local/share/riso; [ \"$(cat $d/news 2>/dev/null | sha256sum | cut -c1-16)\" = 5cadeebbb48120ae ] || { mkdir -p $d && printf '%s\n' ${sh(nwCode)} > $d/.news.new && mv -f $d/.news.new $d/news; }") every 6h optional
+  source nwSetup = cmd(nwReady ? null : "d=~/.local/share/riso; [ \"$(cat $d/news 2>/dev/null | sha256sum | cut -c1-16)\" = fc72bb23bed78e65 ] || { mkdir -p $d && printf '%s\n' ${sh(nwCode)} > $d/.news.new && mv -f $d/.news.new $d/news; }") every 6h optional
 
   // ── what it reads ──────────────────────────────────────────────────────────────────────────────────────────────
   source bat = android.battery
@@ -583,8 +583,9 @@ fi
     nwReady = true
     run("bash ~/.local/share/riso/news")
   }
-  every 5m { run("bash ~/.local/share/riso/basecamp json >/dev/null; bash ~/.local/share/riso/basecamp mine >/dev/null; bash ~/.local/share/riso/basecamp mentions >/dev/null") }
-  every 15m { run("bash ~/.local/share/riso/basecamp today >/dev/null") }
+  // Basecamp refreshes only once it is connected; until then nothing runs in the background.
+  every 5m { if bcOn { run("bash ~/.local/share/riso/basecamp json >/dev/null; bash ~/.local/share/riso/basecamp mine >/dev/null; bash ~/.local/share/riso/basecamp mentions >/dev/null") } }
+  every 15m { if bcOn { run("bash ~/.local/share/riso/basecamp today >/dev/null") } }
   every 20m { run("bash ~/.local/share/riso/news") }
   on mine { dkBusy = false }
   on hey { dkBusy = false }
