@@ -1,5 +1,5 @@
 widget "Alphabet Menu" {
-  meta { owl: 24; description: "An alphabetical app menu with search, favorites, folders, and quick navigation from either edge"; version: "1.2.0"; license: "MIT"; category: "system" }
+  meta { owl: 24; description: "An alphabetical app menu with search, favorites, folders, and quick navigation from either edge"; version: "1.2.1"; license: "MIT"; category: "system" }
   size: 1x1
   minSize: 1x1
 
@@ -121,7 +121,7 @@ widget "Alphabet Menu" {
   let letters = unique(apps.map(a => upper(take(trim(a.name), 1)))).filter(c => c != "")
   state activeEdge = ""
   state edgeY = 0
-  let expanded = cols >= 5 && rows >= 6
+  let expanded = (tileWidth ?? 0) >= 340 && (tileHeight ?? 0) >= 480
   let term = trim(search)
   let choosingFolder = assigning != "" || (tab == "folders" && folder == "")
   let indexEnabled = tab == "all" && term == "" && !choosingFolder
@@ -145,7 +145,7 @@ widget "Alphabet Menu" {
 
   if expanded {
     MenuView { embedded: true; indexHeight: max(1, (tileHeight ?? 400) - 136) }
-  } else if cols < 4 {
+  } else if (tileWidth ?? 0) < 280 {
     Box {
       fill: true
       align: center
