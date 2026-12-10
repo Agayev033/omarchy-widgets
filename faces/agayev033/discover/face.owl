@@ -3,8 +3,8 @@ face "discover" {
 
   meta {
     owl: 29
-    description: "Google Discover-style daily dashboard with live news feed, weather, search, and Linux system & agent monitor"
-    version: "1.0"
+    description: "Daily dashboard with a live news feed, weather, web search, and a Linux system and coding agent monitor"
+    version: "1.0.1"
     license: "MIT"
     category: "news"
   }
@@ -244,7 +244,7 @@ print(json.dumps({
     "agents": agents
 }))
 '
-  """) every 5s json timeout 5s
+  """) every 15s json timeout 5s
 
   source pending = cmd("""
     t=/tmp/owl-discover-updates
@@ -252,7 +252,7 @@ print(json.dumps({
     ln -sfn /var/lib/pacman/local "$t/local"
     pacman -Sy --dbpath "$t" --logfile /dev/null >/dev/null 2>&1 || { echo error; exit; }
     pacman -Qu --dbpath "$t"
-  """) every 1h timeout 60s
+  """) every 6h timeout 60s
 
   state tab = "all"
   state showAll = false
@@ -397,7 +397,7 @@ print(json.dumps({
         }
       }
 
-      // Google-style search bar pill
+      // Web search bar pill
       Row {
         gap: 6
         align: center
@@ -407,9 +407,9 @@ print(json.dumps({
         radius: 26 * corners
         border: 1
         borderColor: cardBorder
-        Text { text: "G"; bold: true; fontSize: 18; color: accent; padding: [4, 2]; onTap: url("https://www.google.com") }
+        Text { text: "󰍉"; font: icon; fontSize: 20; color: accent; padding: [4, 2]; onTap: url("https://www.google.com") }
         Input {
-          placeholder: "Search Google…"
+          placeholder: "Search the web…"
           clear: true
           underline: false
           weight: 1
