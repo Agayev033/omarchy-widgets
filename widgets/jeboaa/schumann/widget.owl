@@ -2,10 +2,11 @@
 // The Tomsk station (sosrff.tsu.ru) has published no data since September 2025 and there is no live Schumann API,
 // so the graph shows the geomagnetic activity (NOAA's planetary Kp index) that drives disturbances in the Schumann signal.
 widget "schumann" {
-  meta { owl: 19; description: "Schumann resonance tracker: a colorful pixel graph of geomagnetic activity (NOAA Kp) over 3 days, what it means, and a note when Kp crosses 4 or 5"; version: "1.0"; license: "MIT"; category: "world" }
+  meta { owl: 19; description: "Geomagnetic activity (NOAA Kp) over 3 days as a colorful pixel graph, what it may mean for the Schumann resonance, and a note when Kp crosses 4 or 5"; version: "1.0.1"; license: "MIT"; category: "world" }
   size: 8x6
   minSize: 4x5
-  fps: 20   // for the rightmost column's slow breathing
+  fps: modes.saver ? 10 : 20   // for the rightmost column's slow breathing
+  source modes = android.modes
 
   // text: tr on a Turkish phone, en on any other
   strings {
@@ -86,7 +87,7 @@ widget "schumann" {
   let lvl = now == null ? -1 : now < 2 ? 0 : now < 4 ? 1 : now < 5 ? 2 : 3
   let trend = now == null || prev == null ? "" : now - prev > 0.6 ? str.rising : prev - now > 0.6 ? str.falling : str.steady
 
-  let tints = [#00d4ff, #22e04a, #ffaa00, #ff1f3d]
+  let tints = [blue, green, yellow, red]
 
   // threshold notifications: once per threshold, re-armed when Kp falls 0.5 below it
   state alerted = 0 persist   // the last threshold notified: 0, 4 or 5
@@ -140,7 +141,7 @@ widget "schumann" {
       }
       // threshold lines: Kp 4 active, Kp 5 storm (G1); they sit in the gap between cells
       let dash = 8
-      for t in [{kp: 4, label: str.lineActive, col: alpha(#ffaa00, 0.7), w: 1.5}, {kp: 5, label: str.lineStorm, col: #ff1f3d, w: 2}] {
+      for t in [{kp: 4, label: str.lineActive, col: alpha(yellow, 0.8), w: 1.5}, {kp: 5, label: str.lineStorm, col: red, w: 2}] {
         let ty = height - round(t.kp / top * R) * (ch + gap) + gap / 2
         for i in range(ceil(width / (dash * 2))) {
           line(i * dash * 2, ty, min(width, i * dash * 2 + dash), ty, stroke: t.col, width: t.w)
