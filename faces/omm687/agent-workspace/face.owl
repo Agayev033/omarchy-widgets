@@ -1,4 +1,4 @@
-face "opencode-workspace" {
+face "agent-workspace" {
   // A home page for a local opencode setup: service, version, sessions,
   // plugins, usage, agents, skills, models and the files worth editing,
   // with plugin and skill management, a default model, and a session one
@@ -6,7 +6,7 @@ face "opencode-workspace" {
   // keeps it alive in the background, and Stop ends it. Sans carries the
   // structure, mono only the data.
 
-    meta { owl: 29; description: "An opencode workspace: service, sessions, plugins, agents, skills, models, usage and config files, with plugin and skill management, a default model, a session one tap away, and a stop that ends it"; version: "1.0"; license: "MIT"; category: "dev" }
+    meta { owl: 29; description: "An opencode workspace: service, sessions, plugins, agents, skills, models, usage and config files, with plugin and skill management, a default model, a session one tap away, and a stop that ends it"; version: "1.0.1"; license: "MIT"; category: "dev" }
 
   requires { pacman: ["opencode", "python", "findutils"] }
 
@@ -15,7 +15,7 @@ face "opencode-workspace" {
   padding: 0
   background: frosted ? alpha(background, 0.6) : radial(0.18, 0.04, 1.3, [mix(background, surface, 0.42), background])
   // Frame budget: 12 in the Terminal, 10 while a spinner is showing (the
-  // config loading, or a session working in the background), 2 otherwise.
+  // config loading, or a session working in the background), 1 otherwise.
   // Tweens rise after a tap on their own; battery saver drops both to 5.
   fps: running ? (modes.saver ? 5 : 12) : (ws == null || (started && !running) ? (modes.saver ? 5 : 10) : 1)
 
@@ -1003,7 +1003,7 @@ face "opencode-workspace" {
   # Stop the opencode TUI that the agent-workspace face started, and only that process.
   #
   # The face's terminal command writes "pid starttime" to
-  # /tmp/opencode-face-session-<generation>.pid just before it execs opencode,
+  # /tmp/agent-workspace-session-<generation>.pid just before it execs opencode,
   # and passes that generation here. A start after Stop uses a new file, so it
   # can never be mistaken for the session this call is ending. This checks the
   # pid is still that same process (same start time), is still an opencode TUI
@@ -3959,7 +3959,7 @@ face "opencode-workspace" {
             Row {
               align: center
               gap: 6
-              Text { text: "opencode workspace"; font: sans; fontSize: 14; fontWeight: 600; color: ink; letterSpacing: -0.2; maxLines: 1 }
+              Text { text: "agent workspace"; font: sans; fontSize: 14; fontWeight: 600; color: ink; letterSpacing: -0.2; maxLines: 1 }
               Box { width: 6; height: 12; radius: 1; background: accent }
             }
             Text { text: "opencode config"; font: sans; fontSize: 9; color: dim; maxLines: 1 }
@@ -4129,7 +4129,7 @@ face "opencode-workspace" {
           Row {
             align: center
             gap: 6
-            Text { text: "opencode workspace"; font: sans; fontSize: 14; fontWeight: 600; color: ink; letterSpacing: -0.2; maxLines: 1 }
+            Text { text: "agent workspace"; font: sans; fontSize: 14; fontWeight: 600; color: ink; letterSpacing: -0.2; maxLines: 1 }
             Box { width: 5; height: 11; radius: 1; background: accent }
           }
           Text { text: "opencode config"; font: sans; fontSize: 9; color: dim; maxLines: 1 }
