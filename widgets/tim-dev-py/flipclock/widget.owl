@@ -4,7 +4,7 @@ widget "flipclock" {
   size: 6x3
   minSize: 3x2
   requires { pacman: [] }
-  meta { owl: 21; description: "Flip clock with the current weather and an hourly forecast"; version: "1.0"; license: "MIT"; category: "time" }
+  meta { owl: 21; description: "Flip clock with the current weather and an hourly forecast"; version: "1.0.1"; license: "MIT"; category: "time" }
   strings {
     en {
       tapHint: "Tap for forecast / settings"
@@ -116,6 +116,9 @@ widget "flipclock" {
   source now = clock every 1s
   source a = android.alarm
   source modes = android.modes
+  source apps = android.apps
+  // When no alarm names its app, a tap on the time opens the first clock app installed.
+  let clockApp = find(apps ?? [], p => contains(lower(p.package), "clock"))
 
   state owmKey = null secret
   state city = "" persist
@@ -326,7 +329,7 @@ widget "flipclock" {
 
     Box {
       weight: 1
-      onTap: { if a.app != null { androidApp(a.app) } else { androidApp("com.google.android.deskclock") } }
+      onTap: { if a.app != null { androidApp(a.app) } else if clockApp != null { androidApp(clockApp.key) } else { calendar("open") } }
       Canvas {
         fill: true
 
@@ -414,7 +417,7 @@ widget "flipclock" {
       Column {
         gap: 2
         fill: true
-        Text { text: capitalize(fmtTime(now, "EEEE, d MMMM")); style: small; color: muted; onTap: androidApp("com.google.android.calendar") }
+        Text { text: capitalize(fmtTime(now, "EEEE, d MMMM")); style: small; color: muted; onTap: calendar("open") }
         Box {
           fill: true
           onTap: { if (!saver) { wxT = 0 }; screenUp = true; screen() }
