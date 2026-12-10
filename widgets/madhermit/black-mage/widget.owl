@@ -1,5 +1,5 @@
 widget "black mage" {
-  meta { owl: 28; description: "A pixel-art role-playing game (RPG) for your home screen: a mage, archer, druid or knight walks a world map, raids dungeons and fights bosses. Home reacts to your weather, music, mail and calendar."; version: "10.0"; license: "MIT"; category: "games" }
+  meta { owl: 28; description: "A pixel-art role-playing game (RPG) for your home screen: a mage, archer, druid or knight walks a world map, raids dungeons and fights bosses. Home reacts to your weather, music, mail and calendar."; version: "10.0.1"; license: "MIT"; category: "games" }
   requires { pacman: [] }
   // Text a person reads. The phone uses this English set.
   strings {
@@ -234,7 +234,7 @@ widget "black mage" {
       pnNone: "nothing to pounce on"
       pnWait: "she's catching her breath"
       pnPurr: "prrr…"
-      coNames: ["Moogle Blast", "Falcon Dive", "Eagle Gale"]
+      coNames: ["Pom Blast", "Falcon Dive", "Eagle Gale"]
       coWait: "your companion is resting"
       woof: "woof!"
       recTonics: "Tonics"
