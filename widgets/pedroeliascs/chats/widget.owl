@@ -7,7 +7,7 @@ widget "chats" {
   meta {
     owl: 16
     description: "Your chats with Claude Code, Codex and opencode: pin the ones you keep coming back to, hide the rest, and pick a theme. A tap resumes a chat in a terminal."
-    version: "1.1.0"
+    version: "1.1.1"
     license: "MIT"
     category: "dev"
   }
@@ -267,7 +267,7 @@ widget "chats" {
   // The theme: "system" uses the launcher's own colors, so it follows it by default; the others
   // are fixed palettes: background, card, text, muted text, accent, live.
   // ids of the chats that have a claude, codex or opencode process open right now
-  source runs = cmd("ps -eo args | grep -oE '[0-9a-f]{8}-[0-9a-f-]{27}|ses_[A-Za-z0-9]+' | sort -u | jq -R . | jq -sc ." ) every 15s json timeout 10s
+  source runs = cmd("ps -eo args | grep -oE '[0-9a-f]{8}-[0-9a-f-]{27}|ses_[A-Za-z0-9]+' | sort -u | jq -R . | jq -sc ." ) every 1m json timeout 10s
   let runIds = runs ?? []
   let pals = {
     midnight: [#0f1220, #1a1e33, #e6e9f5, #7c84a8, #7aa2f7, #9ece6a],

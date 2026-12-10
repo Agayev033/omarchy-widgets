@@ -4,7 +4,7 @@ face "ai hub" {
   meta {
     owl: 24
     description: "A home page for your coding agents: tokens spent today, your chats with favorites and a long-press menu, the tmux terminals waiting to be reopened, and a theme that follows the launcher by default."
-    version: "1.1.0"
+    version: "1.1.1"
     license: "MIT"
     category: "dev"
   }
@@ -209,7 +209,7 @@ face "ai hub" {
     printf '{"claude":%s,"codex":%s,"opencode":%s,"running":%s}\n' "$claude" "$codex" "$oc" "$running"
   """) every 2m json timeout 30s
 
-  // The chats themselves: see the "conversas" widget for how these logs are read.
+  // The chats themselves: see the "chats" widget for how these logs are read.
   source h = cmd("""
     now=$(date +%s); day=$(date -d 00:00 +%s)
     cl='[]'
@@ -292,7 +292,7 @@ face "ai hub" {
   // The theme: "system" uses the launcher's own colors, so it follows it by default; the others
   // are fixed palettes: background, card, text, muted text, accent, live.
   // ids of the chats that have a claude, codex or opencode process open right now
-  source runs = cmd("ps -eo args | grep -oE '[0-9a-f]{8}-[0-9a-f-]{27}|ses_[A-Za-z0-9]+' | sort -u | jq -R . | jq -sc ." ) every 15s json timeout 10s
+  source runs = cmd("ps -eo args | grep -oE '[0-9a-f]{8}-[0-9a-f-]{27}|ses_[A-Za-z0-9]+' | sort -u | jq -R . | jq -sc ." ) every 1m json timeout 10s
   let runIds = runs ?? []
   let pals = {
     midnight: [#0f1220, #1a1e33, #e6e9f5, #7c84a8, #7aa2f7, #9ece6a],
