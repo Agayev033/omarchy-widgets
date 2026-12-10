@@ -1,5 +1,5 @@
-widget "nordvpn" {
-  meta { owl: 30; description: "NordVPN status at a glance: protected or not, public IP and location, quick connect and your NordVPN shortcuts"; version: "1.0"; license: "MIT"; category: "system" }
+widget "vpn shield" {
+  meta { owl: 30; description: "VPN status for the NordVPN app at a glance: protected or not, public IP and location, quick connect and your NordVPN shortcuts"; version: "1.1"; license: "MIT"; category: "system" }
   size: 6x3
   minSize: 2x2
 
@@ -7,7 +7,7 @@ widget "nordvpn" {
 
   // VPN up = a tun interface that is UP (NordVPN's NordLynx/OpenVPN tunnel)
   // always exits 0: a failing command would keep its last value and leave the tile green
-  source tun = cmd("if ip -o link 2>/dev/null | grep -qE '^[0-9]+: tun[0-9]*:.*UP'; then echo on; else echo off; fi") every 3s
+  source tun = cmd("if ip -o link 2>/dev/null | grep -qE '^[0-9]+: tun[0-9]*:.*UP'; then echo on; else echo off; fi") every 10s
   let on = tun == "on"
 
   // public IP and where it says we are; refetched whenever the tunnel goes up or down
@@ -18,7 +18,7 @@ widget "nordvpn" {
   state sc = []
   on apps first { if len(nord) > 0 { sc = shortcuts(nord[0].key) } }
 
-  let accent2 = on ? "#4ade80" : "#f87171"   // fixed colors: some themes (hackerman) make red green
+  let accent2 = on ? "#16a34a" : "#dc2626"   // fixed colors: some themes (hackerman) make red green
   let place = ipi == null ? "checking…" : join([ipi.city, ipi.country].filter(x => x), ", ")
   // where the tunnel comes out, as a flag inside the status dot (only while protected)
   let flag = on ? lower(ipi.country_code ?? "") : ""
