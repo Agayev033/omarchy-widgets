@@ -1,5 +1,5 @@
 app "widget control center" {
-  meta { owl: 16; description: "Widgets and apps taken off home wait here and go back to any page with one tap. Add the launcher's examples from here too, and delete what you don't want for good."; version: "1.2"; license: "MIT"; category: "home" }
+  meta { owl: 16; description: "Widgets and apps taken off home wait here and go back to any page with one tap. Add the launcher's examples from here too, and delete what you don't want for good."; version: "1.2.1"; license: "MIT"; category: "home" }
   title: str.title
   edge: true
   icon: """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
@@ -76,7 +76,7 @@ app "widget control center" {
     removed=$(for f in .removed/*.owl; do [ -f "$f" ] && info "$f"; done | jq -sc 'sort_by(-.t)')
     examples=$(for f in examples/*.owl; do [ -f "$f" ] && info "$f"; done | jq -sc 'map(select(.kind == "widget" or .kind == "app")) | sort_by(.name)')
     jq -nc --argjson r "$removed" --argjson e "$examples" --argjson p "${pages:-1}" '{removed: $r, examples: $e, pages: $p}'
-  """) every 10s json
+  """) every 5m json
 
   let list = tab == "removed" ? data.removed : data.examples
   let pages = max(data.pages ?? 1, 1)
