@@ -2584,6 +2584,14 @@
         "description": "Your next appointments from all of the phone's calendars, grouped by day, in calm colors."
       }
     },
+    "sergeylyadov93-collab/school": {
+      "name": "ders programı",
+      "description": "Haftalık okul ders programı: şu anki ders, sıradaki ders ve bir düzenleyici",
+      "source": {
+        "name": "School timetable",
+        "description": "A weekly school timetable: the current lesson, what's next and an editor"
+      }
+    },
     "setiapam/omaprayer": {
       "name": "omaprayer",
       "description": "Namaz vakitleri çizelgesi ve Horizon gün şeridi; Aladhan & Kemenag RI yöntemleri, mezhebe göre ikindi, ihtiyat ayarı, şehir arama ve 7 günlük program",
@@ -3238,6 +3246,14 @@
       "source": {
         "name": "xai",
         "description": "xAI subscription name, Cursor plan, X verification, and weekly usage from the local Grok and Cursor logins"
+      }
+    },
+    "thefifedawg/vpn-toggle": {
+      "name": "vpn anahtarı",
+      "description": "Tailscale'i tek dokunuşla açıp kapatın ve VPN'in bağlı olup olmadığını bir bakışta görün",
+      "source": {
+        "name": "vpn toggle",
+        "description": "Turn Tailscale on or off with one tap, and see at a glance whether the VPN is connected"
       }
     },
     "tim-dev-py/flipclock": {

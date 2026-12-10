@@ -2584,6 +2584,14 @@
         "description": "Your next appointments from all of the phone's calendars, grouped by day, in calm colors."
       }
     },
+    "sergeylyadov93-collab/school": {
+      "name": "课程表",
+      "description": "每周的学校课程表：当前的课、接下来的课，以及编辑器",
+      "source": {
+        "name": "School timetable",
+        "description": "A weekly school timetable: the current lesson, what's next and an editor"
+      }
+    },
     "setiapam/omaprayer": {
       "name": "omaprayer",
       "description": "礼拜时间表和地平线日间条，支持 Aladhan 和 Kemenag RI 算法、晡礼教法学派、ihtiyat 微调、城市搜索和 7 天时间表",
@@ -3238,6 +3246,14 @@
       "source": {
         "name": "xai",
         "description": "xAI subscription name, Cursor plan, X verification, and weekly usage from the local Grok and Cursor logins"
+      }
+    },
+    "thefifedawg/vpn-toggle": {
+      "name": "vpn 开关",
+      "description": "轻点一下即可开启或关闭 Tailscale，一眼看出 VPN 是否已连接",
+      "source": {
+        "name": "vpn toggle",
+        "description": "Turn Tailscale on or off with one tap, and see at a glance whether the VPN is connected"
       }
     },
     "tim-dev-py/flipclock": {

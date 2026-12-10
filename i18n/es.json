@@ -2584,6 +2584,14 @@
         "description": "Your next appointments from all of the phone's calendars, grouped by day, in calm colors."
       }
     },
+    "sergeylyadov93-collab/school": {
+      "name": "horario escolar",
+      "description": "Un horario escolar semanal: la clase en curso, lo que viene después y un editor",
+      "source": {
+        "name": "School timetable",
+        "description": "A weekly school timetable: the current lesson, what's next and an editor"
+      }
+    },
     "setiapam/omaprayer": {
       "name": "omaprayer",
       "description": "Horarios de oración y franja del día Horizon con métodos Aladhan y Kemenag RI, Asr según madhab, ajuste ihtiyat, búsqueda de ciudad y calendario de 7 días",
@@ -3238,6 +3246,14 @@
       "source": {
         "name": "xai",
         "description": "xAI subscription name, Cursor plan, X verification, and weekly usage from the local Grok and Cursor logins"
+      }
+    },
+    "thefifedawg/vpn-toggle": {
+      "name": "interruptor vpn",
+      "description": "Activa o desactiva Tailscale con un toque y comprueba de un vistazo si la VPN está conectada",
+      "source": {
+        "name": "vpn toggle",
+        "description": "Turn Tailscale on or off with one tap, and see at a glance whether the VPN is connected"
       }
     },
     "tim-dev-py/flipclock": {

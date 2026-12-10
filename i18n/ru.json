@@ -3248,6 +3248,14 @@
         "description": "xAI subscription name, Cursor plan, X verification, and weekly usage from the local Grok and Cursor logins"
       }
     },
+    "thefifedawg/vpn-toggle": {
+      "name": "переключатель vpn",
+      "description": "Включайте и выключайте Tailscale одним касанием и сразу видите, подключён ли VPN",
+      "source": {
+        "name": "vpn toggle",
+        "description": "Turn Tailscale on or off with one tap, and see at a glance whether the VPN is connected"
+      }
+    },
     "tim-dev-py/flipclock": {
       "name": "перекидные часы",
       "description": "Перекидные часы с текущей погодой и почасовым прогнозом",

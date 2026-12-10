@@ -2584,6 +2584,14 @@
         "description": "Your next appointments from all of the phone's calendars, grouped by day, in calm colors."
       }
     },
+    "sergeylyadov93-collab/school": {
+      "name": "jadwal pelajaran",
+      "description": "Jadwal pelajaran sekolah mingguan: pelajaran yang sedang berlangsung, berikutnya apa, dan editor",
+      "source": {
+        "name": "School timetable",
+        "description": "A weekly school timetable: the current lesson, what's next and an editor"
+      }
+    },
     "setiapam/omaprayer": {
       "name": "omaprayer",
       "description": "Jadwal salat dan strip hari Horizon dengan metode Aladhan & Kemenag RI, mazhab Asar, penyesuaian ihtiyat, pencarian kota, dan jadwal 7 hari",
@@ -3238,6 +3246,14 @@
       "source": {
         "name": "xai",
         "description": "xAI subscription name, Cursor plan, X verification, and weekly usage from the local Grok and Cursor logins"
+      }
+    },
+    "thefifedawg/vpn-toggle": {
+      "name": "sakelar vpn",
+      "description": "Nyalakan atau matikan Tailscale dengan sekali ketuk, dan lihat sekilas apakah VPN tersambung",
+      "source": {
+        "name": "vpn toggle",
+        "description": "Turn Tailscale on or off with one tap, and see at a glance whether the VPN is connected"
       }
     },
     "tim-dev-py/flipclock": {
