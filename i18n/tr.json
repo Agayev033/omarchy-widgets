@@ -680,6 +680,14 @@
         "description": "The NIV verse of the day. Tap for the full verse with copy and share. Needs no packages and keeps the last verse when offline."
       }
     },
+    "erickwendel/vpn-shield": {
+      "name": "vpn kalkanı",
+      "description": "NordVPN uygulaması için VPN durumu bir bakışta: korunuyor mu, genel IP ve konum, hızlı bağlanma ve NordVPN kısayolların",
+      "source": {
+        "name": "vpn shield",
+        "description": "VPN status for the NordVPN app at a glance: protected or not, public IP and location, quick connect and your NordVPN shortcuts"
+      }
+    },
     "erickwendel/world-clock": {
       "name": "dünya saati",
       "description": "Bulunduğun yer ve seçtiğin şehirler için analog saatler, şu anki hava durumu ve haftalık tahminle",
@@ -718,6 +726,14 @@
       "source": {
         "name": "caffeine",
         "description": "Caffeine tracker with personalized half-life based on gender, height, weight and age, quick coffee & energy drink logging, and live decay curve."
+      }
+    },
+    "flaviojmendes/stocks": {
+      "name": "hisseler",
+      "description": "Seçtiğin sembollerin fiyatları (hisse, ETF, BTC-USD gibi kripto) liste, ısı haritası ya da tek büyük grafik olarak.",
+      "source": {
+        "name": "stocks",
+        "description": "Prices for the tickers you pick (stocks, ETFs, crypto as BTC-USD), as a list, a heatmap or one big chart."
       }
     },
     "fortrest-jr/music-remote": {
@@ -1368,6 +1384,30 @@
         "description": "Upcoming SpaceX launches, booster landings, dockings and splashdowns, with the webcast when one is on."
       }
     },
+    "jeboaa/magic-globe": {
+      "name": "sihirli küre",
+      "description": "Uygulamaların, parmağınla çevirdiğin 3B bir kürede. Bırakınca öndeki uygulama ortaya gelir; açmak için 3 saniye içinde dokun.",
+      "source": {
+        "name": "magic globe",
+        "description": "Your apps on a 3D globe you spin with a finger. Let go and the front app comes to the middle; tap within 3 seconds to open it."
+      }
+    },
+    "jeboaa/pomodoro": {
+      "name": "pomodoro",
+      "description": "Tik tak eden metronomlu piksel sanatı pomodoro: süreyi oklarla ayarla, çalışırken tik tak eder, süre dolunca gong çalar",
+      "source": {
+        "name": "pomodoro",
+        "description": "Pixel-art pomodoro with a ticking metronome: set the time with the arrows, it ticks while it runs and rings a gong when the time is up"
+      }
+    },
+    "jeboaa/schumann": {
+      "name": "schumann rezonansı",
+      "description": "Jeomanyetik aktivitenin (NOAA Kp) 3 günlük renkli piksel grafiği, Schumann rezonansı için ne anlama gelebileceği ve Kp 4 ya da 5'i aşınca bildirim",
+      "source": {
+        "name": "schumann",
+        "description": "Geomagnetic activity (NOAA Kp) over 3 days as a colorful pixel graph, what it may mean for the Schumann resonance, and a note when Kp crosses 4 or 5"
+      }
+    },
     "jenekf/clock": {
       "name": "piksel saat",
       "description": "Piksel tarzı saat: isteğe bağlı saniyeli SS:dd, tarih satırı ve yazı rengi seçimi",
@@ -1658,10 +1698,10 @@
     },
     "madhermit/black-mage": {
       "name": "kara büyücü",
-      "description": "Ana ekranında piksel sanatlı bir RYO: büyücü, okçu, druid ya da şövalye sen yokken savaşır, balık tutar, zindanlara dalar. Hava wttr.in'den, postalar bildirimlerden, takvim etkinlikleri.",
+      "description": "Ana ekran için piksel sanatı RPG: bir büyücü, okçu, druid ya da şövalye dünya haritasında dolaşır, zindanlara dalar ve boss'larla savaşır. Ev; hava durumuna, müziğe, postaya ve takvime tepki verir.",
       "source": {
         "name": "black mage",
-        "description": "A pixel-art RPG on your home screen: a mage, archer, druid or knight fights monsters, fishes and raids dungeons while you're away. Weather from wttr.in, mail from notifications, calendar events."
+        "description": "A pixel-art role-playing game (RPG) for your home screen: a mage, archer, druid or knight walks a world map, raids dungeons and fights bosses. Home reacts to your weather, music, mail and calendar."
       }
     },
     "madmasx/dino": {
@@ -1888,6 +1928,14 @@
         "description": "Pixel-styled GitHub profile card with live stats, top repositories and username switcher"
       }
     },
+    "mola-maker/contribution-snake": {
+      "name": "katkı yılanı",
+      "description": "GitHub katkı tablonda Snake oyna: commit hücrelerini ye, yön için kaydır ve rekorunu geç. Tablo çekme betiği satwikgawand/github-contributions'tan uyarlandı.",
+      "source": {
+        "name": "contribution snake",
+        "description": "Play Snake on your GitHub contribution grid — eat your commit cells, swipe to steer, and beat your high score. Grid fetch script adapted from satwikgawand/github-contributions."
+      }
+    },
     "mola-maker/orca-hub": {
       "name": "orca hub",
       "description": "Orca × LayerFS-Arrow ile birden çok kodlama ajanı için piksel sanatı komuta merkezi, kendi deniz maskotlarıyla",
@@ -2104,6 +2152,14 @@
         "description": "Manga reading stats from Mihon backups (.tachibk): chapters read, reading time, 14-day activity, streaks, recent reads, and top series"
       }
     },
+    "pahtinovmn/hourly-frame": {
+      "name": "saatlik çerçeve",
+      "description": "Seçtiğin koleksiyondan her saat yeni bir illüstrasyon gösterir. Derin deniz canlılarından neon şehir sokaklarına yedi temayı keşfetmek için widget'a dokun.",
+      "source": {
+        "name": "Hourly Frame",
+        "description": "Hourly Frame shows a new illustration from your chosen collection every hour. Tap the widget to explore seven themes, from deep-sea creatures to neon city streets."
+      }
+    },
     "palvenok/app-folder": {
       "name": "uygulama klasörü",
       "description": "Seçtiğiniz uygulamaları ana ekranda özelleştirilebilir, aranabilir bir klasörde toplayın.",
@@ -2130,10 +2186,10 @@
     },
     "pedroeliascs/chats": {
       "name": "sohbetler",
-      "description": "Claude Code, Codex ve opencode ile sohbetlerin: kaç tane olduğu, hangilerinin canlı olduğu ve her birinde ne sorulduğu. Dokununca birini terminalde sürdürür.",
+      "description": "Claude Code, Codex ve opencode ile sohbetlerin: sık döndüklerini sabitle, gerisini gizle ve bir tema seç. Bir dokunuş sohbeti terminalde sürdürür.",
       "source": {
         "name": "chats",
-        "description": "Your chats with Claude Code, Codex and opencode: how many there are, which are live, and what was asked in each. A tap resumes one in a terminal."
+        "description": "Your chats with Claude Code, Codex and opencode: pin the ones you keep coming back to, hide the rest, and pick a theme. A tap resumes a chat in a terminal."
       }
     },
     "pedroeliascs/terminals": {
@@ -2154,10 +2210,10 @@
     },
     "petrzpav/snow": {
       "name": "kar",
-      "description": "Kayak için kar: bir merkezin zirvesinde ve eteğinde kar kalınlığı, 24 sa, 72 sa ve haftalık yeni kar, 0 °C seviyesi ve en iyi kayak günü, aradığın yer ya da bulunduğun yer için",
+      "description": "Herhangi bir kayak merkezi ya da konumun için kar tahmini: zirvede ve eteklerde kar kalınlığı, bir haftalık günlük yeni kar, her günün saatlik ayrıntısı ve kar, güneş ve rüzgârdan en iyi gün puanı",
       "source": {
         "name": "snow",
-        "description": "Snow for skiing: snow depth at the top and the base of a resort, new snow for 24 h, 72 h and the week, the freezing level and the best ski day, for a place you search or where you are"
+        "description": "Ski snow forecast for any resort or your location: snow depth at top and base, new snow per day for a week, an hour-by-hour detail of each day, and a best-day rating from snow, sun and wind"
       }
     },
     "petrzpav/wallswap": {
@@ -3642,18 +3698,18 @@
     },
     "zukirugraphic/hiragana": {
       "name": "hiragana",
-      "description": "Romaji ile hiragana gojūon tablosu; sesli kana ve yōon için dokun",
+      "description": "Romaji ile ひらがな gojūon tablosu; sesli kana ve yōon için dokun",
       "source": {
         "name": "hiragana",
-        "description": "Hiragana gojūon chart with romaji; tap for voiced kana and yōon"
+        "description": "ひらがな gojūon chart with romaji; tap for voiced kana and yōon"
       }
     },
     "zukirugraphic/katakana": {
       "name": "katakana",
-      "description": "Romaji ile katakana gojūon tablosu; sesli kana ve yōon için dokun",
+      "description": "Romaji ile カタカナ gojūon tablosu; sesli kana ve yōon için dokun",
       "source": {
         "name": "katakana",
-        "description": "Katakana gojūon chart with romaji; tap for voiced kana and yōon"
+        "description": "カタカナ gojūon chart with romaji; tap for voiced kana and yōon"
       }
     },
     "zyanmd/currency": {
@@ -3864,6 +3920,14 @@
       "source": {
         "name": "tetris",
         "description": "Touch Tetris with theme colors, ghost pieces, seven-bag randomizer and saved best score"
+      }
+    },
+    "jeboaa/widget-control-center": {
+      "name": "widget kontrol merkezi",
+      "description": "Ana sayfadan kaldırılan widget'lar ve uygulamalar burada saklanır, tek dokunuşla istediğin sayfaya geri eklenir. Örnekleri de buradan ekle, istemediğini kalıcı olarak sil.",
+      "source": {
+        "name": "widget control center",
+        "description": "Widgets and apps taken off home wait here and go back to any page with one tap. Add the launcher's examples from here too, and delete what you don't want for good."
       }
     },
     "kkoder-cyclone/dispatcher": {
@@ -4572,6 +4636,14 @@
         "description": "Frosted glass in your Omarchy theme's colours, three pages where every key does something: Linux, Claude Code and Codex sessions and limits; music, notifications, apps; battery, network, switches"
       }
     },
+    "hermes-os/riso": {
+      "name": "riso",
+      "description": "Risograf fanzini olarak ana ekran: gazete kâğıdına pembe, mavi ve sarı mürekkep. Günün, hava durumu ve manşetlerle bir kapak, günün sorusu, haberler ve Basecamp.",
+      "source": {
+        "name": "riso",
+        "description": "Home as a risograph zine: pink, blue and yellow ink on newsprint. A cover with your day, the weather and headlines, a question a day, the news and Basecamp."
+      }
+    },
     "hermes-os/t9": {
       "name": "t9",
       "description": "Modern telefonda klasik tuşlu telefon: kabarık lastik tuşlar, temanda film grenli renkli ekran. T9 uygulama yazar ve arar; Menü uygulamaları, takvimi, ajanları, görevleri, gelen kutusunu, Snake'i açar",
@@ -4708,6 +4780,14 @@
         "description": "Full-page currency converter for BRL, RUB, USD, EUR, AED, GEL, TRY and ARS: type in any row and all the others update at once"
       }
     },
+    "omm687/agent-workspace": {
+      "name": "ajan çalışma alanı",
+      "description": "Bir opencode çalışma alanı: servis, oturumlar, eklentiler, ajanlar, beceriler, modeller, kullanım ve ayar dosyaları; eklenti ve beceri yönetimi, varsayılan model, tek dokunuşla oturum ve durdurma",
+      "source": {
+        "name": "agent-workspace",
+        "description": "An opencode workspace: service, sessions, plugins, agents, skills, models, usage and config files, with plugin and skill management, a default model, a session one tap away, and a stop that ends it"
+      }
+    },
     "omnium8/voice-full": {
       "name": "tam ses",
       "description": "Ajanınla konuşmak için koca bir ana sayfa: yerleşik ses ekranını açmak için herhangi bir yere dokun",
@@ -4734,10 +4814,10 @@
     },
     "pedroeliascs/ai-hub": {
       "name": "yapay zekâ merkezi",
-      "description": "Kodlama ajanların için bir ana sayfa: bugün harcanan tokenlar, bir dokunuşla sürdürülen sohbetler ve yeniden açılmayı bekleyen tmux terminalleri.",
+      "description": "Kodlama ajanların için bir ana sayfa: bugün harcanan token'lar, favorili sohbetlerin ve uzun basma menüsü, yeniden açılmayı bekleyen tmux terminalleri ve varsayılan olarak launcher'ı izleyen bir tema.",
       "source": {
         "name": "ai hub",
-        "description": "A home page for your coding agents: tokens spent today, the chats you can resume with a tap, and the tmux terminals waiting to be reopened."
+        "description": "A home page for your coding agents: tokens spent today, your chats with favorites and a long-press menu, the tmux terminals waiting to be reopened, and a theme that follows the launcher by default."
       }
     },
     "petrzpav/snow-globe": {
