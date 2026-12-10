@@ -1,9 +1,9 @@
-widget "Battleship" {
+widget "sea battle" {
   meta {
     owl: 23
-    description: "Classic 10x10 Battleship against a local bot with an animated idle battle scene, ranks, and skins."
+    description: "Classic 10x10 sea battle against a local bot with an animated idle battle scene, ranks, and skins."
     category: "games"
-    version: "2.2.0"
+    version: "2.2.1"
     license: "MIT"
   }
   size: 3x2
@@ -12,7 +12,7 @@ widget "Battleship" {
 
   strings {
     en {
-      title: "Battleship"
+      title: "Sea battle"
       won: "You won"
       lost: "Bot won"
       setup: "Deploy fleet"
