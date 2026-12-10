@@ -3192,6 +3192,14 @@
         "description": "Live football scores, standings and fixtures for your favourite clubs and national teams — matchday browsing, rivals, Europe tabs, Top-5 leagues and match reminders (ESPN)."
       }
     },
+    "thaf-cgn/app-startfeld": {
+      "name": "landasan aplikasi",
+      "description": "Landasan peluncur aplikasi Android-mu sebagai siluet berwarna aksen, dipilih dan diurutkan olehmu",
+      "source": {
+        "name": "app-startfeld",
+        "description": "Launch pad of your Android apps as accent-colored silhouettes, picked and ordered by you"
+      }
+    },
     "thaf-cgn/country-radio": {
       "name": "radio country",
       "description": "Heartland Public Radio: siaran country klasik, Natal, dan gospel bluegrass dengan lagu yang sedang diputar, di latar belakang",
@@ -4530,6 +4538,14 @@
       "source": {
         "name": "glass system",
         "description": "Glass control center over ADB, root optional: a live feed of apps going online and settings they change, a terminal, firewall, log, settings."
+      }
+    },
+    "breakneck-git/phosphor-deck": {
+      "name": "dek fosfor",
+      "description": "Kalender, Gmail, sesi Claude Code dan OpenCode, pengukur ponsel, dan terminal di layar CRT komputer pergelangan yang menyala, dengan tab.",
+      "source": {
+        "name": "phosphor deck",
+        "description": "Calendar, Gmail, Claude Code and OpenCode sessions, phone gauges and a terminal on a glowing wrist-computer CRT with tabs."
       }
     },
     "codercat346/hex-nest": {
