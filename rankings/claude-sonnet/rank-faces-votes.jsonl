@@ -694,3 +694,13 @@
 {"a": "agayev033/discover", "b": "hermes-os/arcade", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 36, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
 {"a": "agayev033/discover", "b": "simonschubert/bauhaus", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 36, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
 {"a": "agayev033/discover", "b": "simonschubert/sleeve", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 36, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "breakneck-git/phosphor-deck", "b": "omnium8/voice-full", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 37, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "breakneck-git/phosphor-deck", "b": "paulohfs/leitor", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 37, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "breakneck-git/phosphor-deck", "b": "howieduhzit/daybook", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 37, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "breakneck-git/phosphor-deck", "b": "xtalia/empty", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 37, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "breakneck-git/phosphor-deck", "b": "zenodefault/night-city", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 37, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "breakneck-git/phosphor-deck", "b": "simonschubert/minimal", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 37, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
+{"a": "breakneck-git/phosphor-deck", "b": "hermes-os/riso", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 37, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
+{"a": "breakneck-git/phosphor-deck", "b": "madness807/servers", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 37, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "breakneck-git/phosphor-deck", "b": "hemendrasinghshekhawat/quick-draw", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 37, "model": "claude-sonnet", "looks": 1.0, "useful": 0.0}
+{"a": "breakneck-git/phosphor-deck", "b": "simonschubert/letterpress", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 37, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}

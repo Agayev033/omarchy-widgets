@@ -5237,3 +5237,13 @@
 {"a": "thefifedawg/vpn-toggle", "b": "aypex-agent/cataclysm", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 66, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
 {"a": "thefifedawg/vpn-toggle", "b": "audrius1986/danfoss-ally", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 66, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
 {"a": "thefifedawg/vpn-toggle", "b": "mind-in-chaos/lcd-desk", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 66, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
+{"a": "thaf-cgn/app-startfeld", "b": "bloknayrb/app-categories", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 67, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "thaf-cgn/app-startfeld", "b": "allapknoafk/kiwix", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 67, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "thaf-cgn/app-startfeld", "b": "simonschubert/todo", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 67, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "thaf-cgn/app-startfeld", "b": "petllama/gestures", "ab": {"looks": "A", "useful": "B"}, "ba": {"looks": "B", "useful": "B"}, "round": 67, "model": "claude-sonnet", "looks": 1.0, "useful": 0.5}
+{"a": "thaf-cgn/app-startfeld", "b": "jenekf/shift-calendar", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "B"}, "round": 67, "model": "claude-sonnet", "looks": 0.0, "useful": 1.0}
+{"a": "thaf-cgn/app-startfeld", "b": "marciobarrientos/folder", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "B", "useful": "A"}, "round": 67, "model": "claude-sonnet", "looks": 0.5, "useful": 0.0}
+{"a": "thaf-cgn/app-startfeld", "b": "aniksander/clock", "ab": {"looks": "B", "useful": "A"}, "ba": {"looks": "A", "useful": "A"}, "round": 67, "model": "claude-sonnet", "looks": 0.0, "useful": 0.5}
+{"a": "thaf-cgn/app-startfeld", "b": "aypex-agent/cataclysm", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 67, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "thaf-cgn/app-startfeld", "b": "mr-ples/script-launcher", "ab": {"looks": "A", "useful": "A"}, "ba": {"looks": "B", "useful": "B"}, "round": 67, "model": "claude-sonnet", "looks": 1.0, "useful": 1.0}
+{"a": "thaf-cgn/app-startfeld", "b": "mind-in-chaos/lcd-desk", "ab": {"looks": "B", "useful": "B"}, "ba": {"looks": "A", "useful": "A"}, "round": 67, "model": "claude-sonnet", "looks": 0.0, "useful": 0.0}
