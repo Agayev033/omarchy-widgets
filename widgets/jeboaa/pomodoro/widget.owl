@@ -1,9 +1,10 @@
 widget "pomodoro" {
   size: 4x5
   minSize: 4x4
-  fps: running ? 30 : 2
+  fps: running ? (modes.saver ? 10 : 30) : 2
+  source modes = android.modes
 
-  meta { owl: 21; description: "Pixel-art pomodoro with a ticking metronome: set the time with the arrows, it ticks while it runs and rings a gong when the time is up"; version: "1.0"; license: "MIT"; category: "productivity" }
+  meta { owl: 21; description: "Pixel-art pomodoro with a ticking metronome: set the time with the arrows, it ticks while it runs and rings a gong when the time is up"; version: "1.0.1"; license: "MIT"; category: "productivity" }
 
   // text: tr on a Turkish phone, en on any other (only letters the pixel font has)
   strings {
