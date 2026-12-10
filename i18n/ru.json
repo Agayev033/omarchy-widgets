@@ -178,10 +178,10 @@
     },
     "aniksander/clock": {
       "name": "часы",
-      "description": "Точечно-матричные часы: круглые цифры из точек в чёрном, белом и красном на точечной сетке, с датой и следующим будильником.",
+      "description": "Точечные часы: круглые точечные цифры в цветах темы на сетке из точек, с датой и ближайшим будильником. Нажмите на время, чтобы поставить будильник, на дату — чтобы открыть календарь.",
       "source": {
         "name": "clock",
-        "description": "A dot-matrix clock: round dot-matrix numerals in black, white and red on a dot grid, with the date and next alarm."
+        "description": "A dot-matrix clock: round dot-matrix numerals in the theme's colours, on a dot grid, with the date and next alarm. Tap the time to set an alarm, the date to open the calendar."
       }
     },
     "arbadacarbayk/nostr-apps": {
@@ -3240,6 +3240,14 @@
         "description": "xAI subscription name, Cursor plan, X verification, and weekly usage from the local Grok and Cursor logins"
       }
     },
+    "tim-dev-py/flipclock": {
+      "name": "перекидные часы",
+      "description": "Перекидные часы с текущей погодой и почасовым прогнозом",
+      "source": {
+        "name": "flipclock",
+        "description": "Flip clock with the current weather and an hourly forecast"
+      }
+    },
     "tim-dev-py/spider": {
       "name": "паук",
       "description": "Питомец-паук скакун: бродит по прокручиваемому лугу, чистится, озирается, ухаживает, моргает и прыгает на муху, которую вы бросаете нажатием. Оставшись один, засыпает; разбудите двойным нажатием.",
@@ -4780,6 +4788,14 @@
         "description": "Full-page currency converter for BRL, RUB, USD, EUR, AED, GEL, TRY and ARS: type in any row and all the others update at once"
       }
     },
+    "monoidxs/ronin": {
+      "name": "RONIN",
+      "description": "Настраиваемые часы, погода, обои и ярлыки приложений с настраиваемой кнопкой меню.",
+      "source": {
+        "name": "RONIN",
+        "description": "Customizable clock, weather, wallpaper and app shortcuts with a configurable menu button."
+      }
+    },
     "omm687/agent-workspace": {
       "name": "рабочее место агента",
       "description": "Рабочее место opencode: сервис, сессии, плагины, агенты, навыки, модели, использование и файлы настроек, с управлением плагинами и навыками, моделью по умолчанию, сессией в одно касание и кнопкой стоп",
@@ -5070,6 +5086,14 @@
     }
   },
   "panels": {
+    "dep/logical": {
+      "name": "logical",
+      "description": "Свайп вверх: самые используемые приложения, недавние, затем все по буквам, а избранное под рукой над панелью",
+      "source": {
+        "name": "logical",
+        "description": "Swipe up for most-used apps, recent ones, then every app by letter, with favs in reach above the bar"
+      }
+    },
     "simonschubert/bloom": {
       "name": "цветение",
       "description": "Меню приложений, где значки растут с использованием: самые открываемые приложения крупнее всех, неоткрытые — маленькие в конце. Следует за тем, чем вы пользуетесь сейчас",

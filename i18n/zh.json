@@ -178,10 +178,10 @@
     },
     "aniksander/clock": {
       "name": "时钟",
-      "description": "点阵时钟：点阵网格上的黑、白、红三色圆点数字，并显示日期和下一个闹钟。",
+      "description": "点阵时钟：主题配色的圆形点阵数字，铺在点阵网格上，附带日期和下一个闹钟。点按时间设置闹钟，点按日期打开日历。",
       "source": {
         "name": "clock",
-        "description": "A dot-matrix clock: round dot-matrix numerals in black, white and red on a dot grid, with the date and next alarm."
+        "description": "A dot-matrix clock: round dot-matrix numerals in the theme's colours, on a dot grid, with the date and next alarm. Tap the time to set an alarm, the date to open the calendar."
       }
     },
     "arbadacarbayk/nostr-apps": {
@@ -3240,6 +3240,14 @@
         "description": "xAI subscription name, Cursor plan, X verification, and weekly usage from the local Grok and Cursor logins"
       }
     },
+    "tim-dev-py/flipclock": {
+      "name": "翻页时钟",
+      "description": "显示当前天气和逐小时预报的翻页时钟",
+      "source": {
+        "name": "flipclock",
+        "description": "Flip clock with the current weather and an hourly forecast"
+      }
+    },
     "tim-dev-py/spider": {
       "name": "蜘蛛",
       "description": "一只宠物跳蛛：它在滚动的草地上漫步、梳理、张望、求偶、眨眼，并扑向你轻点投下的苍蝇。无人理会时它会睡着，双击唤醒。",
@@ -4780,6 +4788,14 @@
         "description": "Full-page currency converter for BRL, RUB, USD, EUR, AED, GEL, TRY and ARS: type in any row and all the others update at once"
       }
     },
+    "monoidxs/ronin": {
+      "name": "RONIN",
+      "description": "可自定义的时钟、天气、壁纸和应用快捷方式，附带可配置的菜单按钮。",
+      "source": {
+        "name": "RONIN",
+        "description": "Customizable clock, weather, wallpaper and app shortcuts with a configurable menu button."
+      }
+    },
     "omm687/agent-workspace": {
       "name": "智能体工作区",
       "description": "一个 opencode 工作区：服务、会话、插件、智能体、技能、模型、用量和配置文件，支持插件和技能管理、默认模型、一键会话以及结束它的停止按钮",
@@ -5070,6 +5086,14 @@
     }
   },
   "panels": {
+    "dep/logical": {
+      "name": "logical",
+      "description": "上滑查看最常用的应用、最近使用的应用，再按字母查看所有应用，收藏的应用就在栏上方",
+      "source": {
+        "name": "logical",
+        "description": "Swipe up for most-used apps, recent ones, then every app by letter, with favs in reach above the bar"
+      }
+    },
     "simonschubert/bloom": {
       "name": "绽放",
       "description": "一个图标随使用而长大的应用抽屉：最常打开的应用最大，从不打开的小小地排在最后。它跟着你现在的使用习惯走",

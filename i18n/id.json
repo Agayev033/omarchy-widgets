@@ -178,10 +178,10 @@
     },
     "aniksander/clock": {
       "name": "jam",
-      "description": "Jam dot-matrix: angka dot-matrix bulat berwarna hitam, putih, dan merah di grid titik, dengan tanggal dan alarm berikutnya.",
+      "description": "Jam dot-matrix: angka dot-matrix bulat dengan warna tema, di atas kisi titik, dengan tanggal dan alarm berikutnya. Ketuk jam untuk menyetel alarm, tanggal untuk membuka kalender.",
       "source": {
         "name": "clock",
-        "description": "A dot-matrix clock: round dot-matrix numerals in black, white and red on a dot grid, with the date and next alarm."
+        "description": "A dot-matrix clock: round dot-matrix numerals in the theme's colours, on a dot grid, with the date and next alarm. Tap the time to set an alarm, the date to open the calendar."
       }
     },
     "arbadacarbayk/nostr-apps": {
@@ -3240,6 +3240,14 @@
         "description": "xAI subscription name, Cursor plan, X verification, and weekly usage from the local Grok and Cursor logins"
       }
     },
+    "tim-dev-py/flipclock": {
+      "name": "jam flip",
+      "description": "Jam flip dengan cuaca saat ini dan prakiraan per jam",
+      "source": {
+        "name": "flipclock",
+        "description": "Flip clock with the current weather and an hourly forecast"
+      }
+    },
     "tim-dev-py/spider": {
       "name": "laba-laba",
       "description": "Laba-laba pelompat: menjelajah padang rumput bergulir, berdandan, melihat sekitar, merayu, berkedip, dan menerkam lalat yang kamu jatuhkan. Jika dibiarkan ia tidur; ketuk dua kali untuk bangun.",
@@ -4780,6 +4788,14 @@
         "description": "Full-page currency converter for BRL, RUB, USD, EUR, AED, GEL, TRY and ARS: type in any row and all the others update at once"
       }
     },
+    "monoidxs/ronin": {
+      "name": "RONIN",
+      "description": "Jam, cuaca, wallpaper, dan pintasan aplikasi yang bisa diatur, dengan tombol menu yang bisa dikonfigurasi.",
+      "source": {
+        "name": "RONIN",
+        "description": "Customizable clock, weather, wallpaper and app shortcuts with a configurable menu button."
+      }
+    },
     "omm687/agent-workspace": {
       "name": "ruang kerja agen",
       "description": "Ruang kerja opencode: layanan, sesi, plugin, agen, skill, model, penggunaan, dan konfigurasi, dengan pengelolaan plugin dan skill, model bawaan, sesi sekali ketuk, dan tombol stop",
@@ -5070,6 +5086,14 @@
     }
   },
   "panels": {
+    "dep/logical": {
+      "name": "logical",
+      "description": "Geser ke atas untuk aplikasi yang paling sering dipakai, yang terbaru, lalu semua aplikasi per huruf, dengan favorit dekat di atas bilah",
+      "source": {
+        "name": "logical",
+        "description": "Swipe up for most-used apps, recent ones, then every app by letter, with favs in reach above the bar"
+      }
+    },
     "simonschubert/bloom": {
       "name": "mekar",
       "description": "Laci aplikasi tempat ikon tumbuh seiring pemakaian: aplikasi yang paling sering kamu buka paling besar, yang tak pernah dibuka kecil di akhir. Mengikuti apa yang kamu pakai sekarang",

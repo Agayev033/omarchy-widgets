@@ -178,10 +178,10 @@
     },
     "aniksander/clock": {
       "name": "uhr",
-      "description": "Eine Punktmatrix-Uhr: runde Punktmatrix-Ziffern in Schwarz, Weiß und Rot auf einem Punktraster, mit Datum und nächstem Wecker.",
+      "description": "Eine Punktmatrix-Uhr: runde Punktziffern in den Farben des Themes auf einem Punktraster, mit Datum und nächstem Wecker. Uhrzeit antippen stellt einen Wecker, das Datum öffnet den Kalender.",
       "source": {
         "name": "clock",
-        "description": "A dot-matrix clock: round dot-matrix numerals in black, white and red on a dot grid, with the date and next alarm."
+        "description": "A dot-matrix clock: round dot-matrix numerals in the theme's colours, on a dot grid, with the date and next alarm. Tap the time to set an alarm, the date to open the calendar."
       }
     },
     "arbadacarbayk/nostr-apps": {
@@ -3240,6 +3240,14 @@
         "description": "xAI subscription name, Cursor plan, X verification, and weekly usage from the local Grok and Cursor logins"
       }
     },
+    "tim-dev-py/flipclock": {
+      "name": "klappuhr",
+      "description": "Klappuhr mit aktuellem Wetter und stündlicher Vorhersage",
+      "source": {
+        "name": "flipclock",
+        "description": "Flip clock with the current weather and an hourly forecast"
+      }
+    },
     "tim-dev-py/spider": {
       "name": "spinne",
       "description": "Eine Springspinne als Haustier: wandert über eine Wiese, putzt sich, schaut umher, balzt, blinzelt und springt auf die Fliege, die du per Tippen fallen lässt. Allein schläft sie ein; Doppeltipp weckt.",
@@ -4780,6 +4788,14 @@
         "description": "Full-page currency converter for BRL, RUB, USD, EUR, AED, GEL, TRY and ARS: type in any row and all the others update at once"
       }
     },
+    "monoidxs/ronin": {
+      "name": "RONIN",
+      "description": "Anpassbare Uhr, Wetter, Hintergrundbild und App-Verknüpfungen mit einstellbarer Menütaste.",
+      "source": {
+        "name": "RONIN",
+        "description": "Customizable clock, weather, wallpaper and app shortcuts with a configurable menu button."
+      }
+    },
     "omm687/agent-workspace": {
       "name": "agenten-arbeitsplatz",
       "description": "Ein opencode-Arbeitsplatz: Dienst, Sitzungen, Plugins, Agenten, Skills, Modelle, Nutzung und Konfiguration, mit Plugin- und Skill-Verwaltung, Standardmodell, Sitzung per Tippen und Stopp",
@@ -5070,6 +5086,14 @@
     }
   },
   "panels": {
+    "dep/logical": {
+      "name": "logical",
+      "description": "Nach oben wischen für die meistgenutzten Apps, die zuletzt genutzten, dann alle Apps nach Buchstaben, mit Favoriten griffbereit über der Leiste",
+      "source": {
+        "name": "logical",
+        "description": "Swipe up for most-used apps, recent ones, then every app by letter, with favs in reach above the bar"
+      }
+    },
     "simonschubert/bloom": {
       "name": "blüte",
       "description": "Eine App-Übersicht, in der Symbole mit der Nutzung wachsen: die Apps, die du am meisten öffnest, sind am größten, die nie geöffneten liegen klein am Ende. Sie folgt dem, was du gerade nutzt",

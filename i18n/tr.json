@@ -178,10 +178,10 @@
     },
     "aniksander/clock": {
       "name": "saat",
-      "description": "Nokta matris saat: nokta ızgarasında siyah, beyaz ve kırmızı yuvarlak nokta matris rakamlar; tarih ve sonraki alarmla.",
+      "description": "Nokta matrisli bir saat: temanın renklerinde yuvarlak nokta matrisli rakamlar, nokta ızgarası üzerinde, tarih ve sonraki alarmla. Alarm kurmak için saate, takvimi açmak için tarihe dokunun.",
       "source": {
         "name": "clock",
-        "description": "A dot-matrix clock: round dot-matrix numerals in black, white and red on a dot grid, with the date and next alarm."
+        "description": "A dot-matrix clock: round dot-matrix numerals in the theme's colours, on a dot grid, with the date and next alarm. Tap the time to set an alarm, the date to open the calendar."
       }
     },
     "arbadacarbayk/nostr-apps": {
@@ -3240,6 +3240,14 @@
         "description": "xAI subscription name, Cursor plan, X verification, and weekly usage from the local Grok and Cursor logins"
       }
     },
+    "tim-dev-py/flipclock": {
+      "name": "kayan saat",
+      "description": "Güncel hava durumu ve saatlik tahminli kayan saat",
+      "source": {
+        "name": "flipclock",
+        "description": "Flip clock with the current weather and an hourly forecast"
+      }
+    },
     "tim-dev-py/spider": {
       "name": "örümcek",
       "description": "Evcil bir zıplayan örümcek: kayan bir çayırda gezer, temizlenir, etrafına bakar, kur yapar, göz kırpar ve dokunarak bıraktığın sineğe atlar. Yalnız kalınca uyur, çift dokunuşla uyanır.",
@@ -4780,6 +4788,14 @@
         "description": "Full-page currency converter for BRL, RUB, USD, EUR, AED, GEL, TRY and ARS: type in any row and all the others update at once"
       }
     },
+    "monoidxs/ronin": {
+      "name": "RONIN",
+      "description": "Özelleştirilebilir saat, hava durumu, duvar kâğıdı ve uygulama kısayolları; ayarlanabilir menü düğmesiyle.",
+      "source": {
+        "name": "RONIN",
+        "description": "Customizable clock, weather, wallpaper and app shortcuts with a configurable menu button."
+      }
+    },
     "omm687/agent-workspace": {
       "name": "ajan çalışma alanı",
       "description": "Bir opencode çalışma alanı: servis, oturumlar, eklentiler, ajanlar, beceriler, modeller, kullanım ve ayar dosyaları; eklenti ve beceri yönetimi, varsayılan model, tek dokunuşla oturum ve durdurma",
@@ -5070,6 +5086,14 @@
     }
   },
   "panels": {
+    "dep/logical": {
+      "name": "logical",
+      "description": "En çok kullanılan uygulamalar, son kullanılanlar, ardından harfe göre tüm uygulamalar için yukarı kaydırın; favoriler çubuğun hemen üstünde",
+      "source": {
+        "name": "logical",
+        "description": "Swipe up for most-used apps, recent ones, then every app by letter, with favs in reach above the bar"
+      }
+    },
     "simonschubert/bloom": {
       "name": "çiçek",
       "description": "Simgelerin kullanımla büyüdüğü bir uygulama çekmecesi: en çok açtığın uygulamalar en büyük, hiç açmadıkların sonda küçük durur. Şu an kullandığını izler",

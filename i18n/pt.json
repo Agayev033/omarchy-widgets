@@ -178,10 +178,10 @@
     },
     "aniksander/clock": {
       "name": "relógio",
-      "description": "Um relógio de matriz de pontos: números redondos em preto, branco e vermelho sobre uma grade de pontos, com a data e o próximo alarme.",
+      "description": "Um relógio de matriz de pontos: números redondos nas cores do tema, sobre uma grade de pontos, com a data e o próximo alarme. Toque na hora para um alarme e na data para abrir o calendário.",
       "source": {
         "name": "clock",
-        "description": "A dot-matrix clock: round dot-matrix numerals in black, white and red on a dot grid, with the date and next alarm."
+        "description": "A dot-matrix clock: round dot-matrix numerals in the theme's colours, on a dot grid, with the date and next alarm. Tap the time to set an alarm, the date to open the calendar."
       }
     },
     "arbadacarbayk/nostr-apps": {
@@ -3240,6 +3240,14 @@
         "description": "xAI subscription name, Cursor plan, X verification, and weekly usage from the local Grok and Cursor logins"
       }
     },
+    "tim-dev-py/flipclock": {
+      "name": "relógio flip",
+      "description": "Relógio flip com o tempo atual e previsão por hora",
+      "source": {
+        "name": "flipclock",
+        "description": "Flip clock with the current weather and an hourly forecast"
+      }
+    },
     "tim-dev-py/spider": {
       "name": "aranha",
       "description": "Uma aranha saltadora de estimação: passeia por um prado rolante, se limpa, observa, corteja, pisca e ataca a mosca que você solta com um toque. Sozinha, dorme e acorda com dois toques.",
@@ -4780,6 +4788,14 @@
         "description": "Full-page currency converter for BRL, RUB, USD, EUR, AED, GEL, TRY and ARS: type in any row and all the others update at once"
       }
     },
+    "monoidxs/ronin": {
+      "name": "RONIN",
+      "description": "Relógio, tempo, papel de parede e atalhos de apps personalizáveis, com um botão de menu configurável.",
+      "source": {
+        "name": "RONIN",
+        "description": "Customizable clock, weather, wallpaper and app shortcuts with a configurable menu button."
+      }
+    },
     "omm687/agent-workspace": {
       "name": "espaço de agentes",
       "description": "Um espaço do opencode: serviço, sessões, plugins, agentes, skills, modelos, uso e configuração, com gestão de plugins e skills, modelo padrão, sessão a um toque e um stop que a encerra",
@@ -5070,6 +5086,14 @@
     }
   },
   "panels": {
+    "dep/logical": {
+      "name": "logical",
+      "description": "Deslize para cima para ver os apps mais usados, os recentes e depois todos por letra, com favoritos à mão acima da barra",
+      "source": {
+        "name": "logical",
+        "description": "Swipe up for most-used apps, recent ones, then every app by letter, with favs in reach above the bar"
+      }
+    },
     "simonschubert/bloom": {
       "name": "florescer",
       "description": "Uma gaveta de apps onde os ícones crescem com o uso: os apps que você mais abre são os maiores, os que nunca abre ficam pequenos no fim. Acompanha o que você usa agora",
